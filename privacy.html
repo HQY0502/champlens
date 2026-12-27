@@ -36,7 +36,7 @@
       <h2>1. Local Screen Capture, Video Feed &amp; Visual Recognition</h2>
       <ul>
         <li><strong>Android User-Initiated Capture:</strong> On Android, ChampLens requests standard screen capture permission (<code>MediaProjection</code>) and overlay permission (<code>SYSTEM_ALERT_WINDOW</code>) solely to read on-screen matchup layouts when you explicitly tap the floating scan button.</li>
-        <li><strong>Windows Desktop Video Input:</strong> On Windows PC, the Desktop Companion reads frames solely from a user-selected USB screen-mirroring window or standard UVC/HDMI video capture device. It does not inspect, hook, or read memory from any third-party game or application.</li>
+        <li><strong>Windows Desktop Video &amp; scrcpy Mirroring Input:</strong> On Windows PC, the Desktop Companion reads visual frames solely from a user-launched open-source <code>scrcpy</code> USB screen-mirroring window (via standard Android USB Debugging), user-imported screenshots, or standard UVC/HDMI capture feeds. It does not inspect, hook, inject inputs into, or read memory from any third-party game or application.</li>
         <li><strong>100% Local RAM Processing:</strong> Captured frames on both platforms are processed strictly locally in volatile device memory (RAM) for template and optical character recognition, and are immediately discarded once calculations complete.</li>
         <li><strong>Zero Automatic Storage or Cloud Uploads:</strong> ChampLens <strong>never</strong> uploads, transmits, or shares your screen images, video feeds, or audio to our servers or any third party. Optional session matchup logs saved by you on desktop remain exclusively on your local drive.</li>
       </ul>

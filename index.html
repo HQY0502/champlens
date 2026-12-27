@@ -83,7 +83,7 @@
           </span>
           <h1 data-i18n-html="hero.title">Precision Matchup Math, Speed Tiers &amp; <span class="grad-text">Dual&#8209;Screen Companion.</span></h1>
           <p class="hero-lead" data-i18n="hero.lead">
-            ChampLens is a turn-based strategy calculator toolbox built for both mobile and desk setups. Run a lightweight floating overlay on Android or plug your phone or console via USB mirroring / HDMI capture card into the Windows Desktop Companion for full 6v6 coverage matrices, damage ranges, and speed-control ladders.
+            ChampLens is a turn-based strategy calculator toolbox built for both mobile and desk setups. Run a lightweight floating overlay directly on Android, or link your phone to a Windows PC over USB via scrcpy for an auto-docked 3-column tactical cockpit with 4-move KO trials, opponent build inference, and speed-tier math.
           </p>
           <div class="hero-terms" data-i18n-html="hero.terms">
             <strong>One Universal Key · $9.90 One-Time (v1.x)</strong>
@@ -150,11 +150,11 @@
                     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
                   </span>
                   <span>
-                    <span class="pm-title" data-i18n="heroCard.pcTitle">Desktop USB / Capture Companion</span>
-                    <span class="pm-sub" data-i18n="heroCard.pcSub">6v6 matchup desk · Damage matrix &amp; speed ladder</span>
+                    <span class="pm-title" data-i18n="heroCard.pcTitle">Desktop scrcpy USB Companion</span>
+                    <span class="pm-sub" data-i18n="heroCard.pcSub">3-column cockpit · 4-move trial &amp; build inference</span>
                   </span>
                 </span>
-                <span class="pm-metric" data-i18n="heroCard.pcMetric">6v6</span>
+                <span class="pm-metric" data-i18n="heroCard.pcMetric">scrcpy</span>
               </button>
             </div>
 
@@ -202,7 +202,7 @@
             </button>
             <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="desktop">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-              <span data-i18n="eco.tabDesktop">PC USB / Capture Card Desk</span>
+              <span data-i18n="eco.tabDesktop">PC scrcpy USB Companion</span>
             </button>
           </div>
         </div>
@@ -306,104 +306,234 @@
             </div>
           </div>
 
-          <!-- TAB 2: DESKTOP USB / CAPTURE CARD COMPANION -->
+          <!-- TAB 2: DESKTOP SCRCPY 3-COLUMN TACTICAL COCKPIT -->
           <div class="tab-panel" data-panel="desktop" role="tabpanel">
-            <div class="desktop-window" aria-label="Windows Desktop Companion 6v6 Matchup Desk Mockup">
+            <div class="desktop-window" aria-label="Windows Desktop scrcpy 3-Column Tactical Cockpit Preview">
               <div class="win-chrome">
                 <span class="win-title">
                   <span class="console-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span data-i18n="desk.winTitle">ChampLens Desktop Companion — 6v6 Matchup Desk</span>
+                  <span data-i18n="desk.winTitle">ChampLens Desktop — 3-Column Tactical Cockpit (6-Pick-3 / 6-Pick-4)</span>
                 </span>
-                <span class="win-source-pill" data-i18n="desk.sourcePill">USB-C / HDMI UVC · 60 FPS</span>
+                <span class="win-chrome-right">
+                  <span class="win-mini-btn" data-i18n="desk.btnImport">Import Screenshot</span>
+                  <span class="win-mini-btn" data-i18n="desk.btnReview">Match Review</span>
+                  <span class="win-source-pill" data-i18n="desk.sourcePill">scrcpy USB Auto-Dock</span>
+                </span>
               </div>
 
-              <div class="win-body">
-                <!-- Left Pane: Live Capture Preview + Damage Roll Estimator -->
-                <div class="desk-pane">
-                  <div class="desk-pane-title">
-                    <span data-i18n="desk.feedTitle">Live Video Feed &amp; 6-Slot ROI</span>
-                    <span class="mono" style="color: var(--brand);">1080p</span>
-                  </div>
-                  <div class="capture-preview-box">
-                    <div class="roi-grid" role="group" aria-label="Opponent Roster Selector">
-                      <button type="button" class="roi-cell selected" data-foe="drake">
-                        <span data-i18n="foe.drakeShort">Drake</span><small>SPD 155</small>
-                      </button>
-                      <button type="button" class="roi-cell" data-foe="owl">
-                        <span data-i18n="foe.owlShort">Owl</span><small>SPD 134</small>
-                      </button>
-                      <button type="button" class="roi-cell" data-foe="fox">
-                        <span data-i18n="foe.foxShort">Fox</span><small>SPD 172</small>
-                      </button>
-                      <button type="button" class="roi-cell" data-foe="golem">
-                        <span data-i18n="foe.golemShort">Golem</span><small>SPD 92</small>
-                      </button>
-                      <button type="button" class="roi-cell" data-foe="serpent">
-                        <span data-i18n="foe.serpentShort">Serpent</span><small>SPD 121</small>
-                      </button>
-                      <button type="button" class="roi-cell" data-foe="raven">
-                        <span data-i18n="foe.ravenShort">Raven</span><small>SPD 184</small>
-                      </button>
-                    </div>
-                    <div class="capture-caption" data-i18n="desk.clickHint">Click any opponent slot above to inspect resistance &amp; KO bracket</div>
+              <div class="cockpit-grid">
+                <!-- Column 1: Ally Command & Turn Simulation -->
+                <div class="ck-col">
+                  <div class="ck-col-head">
+                    <span class="ck-col-title ally-accent" data-i18n="desk.colAlly">Ally Command</span>
+                    <span class="ck-pill-muted" data-i18n="desk.lockView">Lock View</span>
                   </div>
 
-                  <div class="ko-card">
-                    <div class="ko-head">
-                      <span><strong data-i18n="unit.wyvern">Solar Wyvern</strong> &rarr; <span id="ko-target">Obsidian Drake</span></span>
-                      <span id="ko-range" class="ko-range">79.4% – 93.8%</span>
+                  <div class="ck-subhead">
+                    <span data-i18n="desk.allyLineup">Brought Lineup 3 / 6</span>
+                    <span class="mono">100%</span>
+                  </div>
+
+                  <div class="ally-stack">
+                    <div class="ally-hp-card active">
+                      <div class="ally-hp-top">
+                        <span><span class="ally-role" data-i18n="desk.tagActive">Active</span><strong data-i18n="unit.wyvern">Solar Wyvern</strong></span>
+                        <span class="mono">130 / 187</span>
+                      </div>
+                      <div class="hp-track"><div class="hp-fill" style="width: 70%;"></div></div>
                     </div>
-                    <div class="ko-bar-track">
-                      <div id="ko-bar-fill" class="ko-bar-fill" style="width: 84%;"></div>
+                    <div class="ally-hp-card">
+                      <div class="ally-hp-top">
+                        <span><span class="ally-role back" data-i18n="desk.tagBack">Back</span><span data-i18n="unit.stag">Tidal Stag</span></span>
+                        <span class="mono">187 / 187</span>
+                      </div>
+                      <div class="hp-track"><div class="hp-fill" style="width: 100%;"></div></div>
                     </div>
-                    <div class="ko-meta">
-                      <span id="ko-note" data-i18n="ko.drakeNote">Guaranteed 2HKO · Spread Adjusted</span>
-                      <span class="mono" data-i18n="desk.offlineCalc">LOCAL MATH</span>
+                    <div class="ally-hp-card">
+                      <div class="ally-hp-top">
+                        <span><span class="ally-role back" data-i18n="desk.tagBack">Back</span><span data-i18n="unit.lynx">Volt Lynx</span></span>
+                        <span class="mono">155 / 155</span>
+                      </div>
+                      <div class="hp-track"><div class="hp-fill" style="width: 100%;"></div></div>
                     </div>
+                  </div>
+
+                  <div class="ck-subhead" style="margin-top: 2px;">
+                    <span data-i18n="desk.turnAdvTitle">Turn Simulation</span>
+                    <span style="color: var(--sky);" data-i18n="desk.switchRisk">Switch Risk 18%</span>
+                  </div>
+
+                  <div class="ck-rec-box">
+                    <div class="ck-rec-top">
+                      <span><span class="ally-role" data-i18n="desk.safePlay">Safe Line</span> <span id="ck-rec-move">Solar Lance</span></span>
+                      <span class="mono" style="font-size: 0.65rem; color: var(--brand);" data-i18n="desk.preselected">Selected</span>
+                    </div>
+                    <div id="ck-rec-dmg" class="ck-rec-dmg">79–94% · Guaranteed 2HKO</div>
+                    <div id="ck-rec-note" class="ck-rec-note">Covers both stay-in and bench switch-in safely.</div>
+                  </div>
+
+                  <div id="ck-spd-line" class="ck-spd-banner">ALLY 167 vs OPP 155 · Ally Moves 1st (100%)</div>
+
+                  <div class="ck-eot-box">
+                    <span style="color: var(--muted);" data-i18n="desk.eotTitle">End-of-Turn Net HP</span>
+                    <span id="ck-eot-val" class="mono" style="color: var(--text-secondary);">Ally 0 · Opp +6%</span>
                   </div>
                 </div>
 
-                <!-- Right Pane: 6v6 Inspector + Live Sorted Speed Ladder -->
-                <div class="desk-pane">
-                  <div class="desk-pane-title">
-                    <span data-i18n="desk.matrixTitle">Resistance Matrix &amp; Live Speed Ladder</span>
-                    <span class="mono" style="color: var(--gold);">PRO 6v6</span>
-                  </div>
-
-                  <div class="matrix-subgrid">
-                    <div class="inspect-box">
-                      <span class="desk-pane-title" style="margin-bottom: 6px;" data-i18n="desk.inspLabel">Selected Target</span>
-                      <div class="inspect-name">
-                        <span id="insp-name">Obsidian Drake</span>
-                        <span id="insp-spd" class="mono" style="font-size: 0.74rem; color: var(--brand);">SPD 155</span>
-                      </div>
-                      <div id="insp-types" class="os-tags"></div>
-                      <div id="insp-mults" class="mult-row"></div>
+                <!-- Column 2: 4-Move Damage Trial & scrcpy USB Dock -->
+                <div class="ck-col">
+                  <div class="ck-active-hero">
+                    <div class="ck-active-top">
+                      <span class="ck-active-name"><span class="ally-role" data-i18n="desk.allyBadge">Ally</span> <span data-i18n="unit.wyvern">Solar Wyvern</span></span>
+                      <span class="ck-active-hp">130 / 187</span>
                     </div>
-
-                    <div class="inspect-box">
-                      <span class="desk-pane-title" style="margin-bottom: 6px;" data-i18n="desk.covLabel">Preset Coverage Alert</span>
-                      <div style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 6px;" data-i18n="desk.covText">
-                        Shared vulnerability detected across 2 lead candidates.
-                      </div>
-                      <div class="mult-row">
-                        <span class="mult-chip mult-4x" data-i18n="mult.rock4x">Rock 4x</span>
-                        <span class="mult-chip mult-2x" data-i18n="mult.water2x">Water 2x</span>
-                        <span class="mult-chip mult-res" data-i18n="desk.safePivot">Safe Pivot: Stag</span>
-                      </div>
+                    <div class="hp-track"><div class="hp-fill" style="width: 70%;"></div></div>
+                    <div class="ck-active-meta">
+                      <span><span data-i18n="desk.vsTargetLabel">Target:</span> <strong id="ck-vs-target" style="color: var(--text);">Obsidian Drake (SPD 155)</strong></span>
+                      <span data-i18n="desk.fieldNeutral">Field: Neutral</span>
                     </div>
                   </div>
 
-                  <div class="desk-pane-title" style="margin-bottom: 7px;">
-                    <span data-i18n="desk.ladderTitle">Dynamic Turn-Order Ladder (Toggles Apply to Ally Team)</span>
+                  <div class="ck-subhead">
+                    <span data-i18n="desk.moveCalcTitle">4-Move Damage Trial</span>
+                    <span data-i18n="desk.moveHint">Click any move to preview line</span>
                   </div>
-                  <div id="speed-ladder" class="speed-ladder"></div>
+
+                  <div class="moves-grid" role="group" aria-label="4-Move Damage Trial">
+                    <button type="button" class="move-card selected" data-move-idx="0">
+                      <span class="move-name-row">
+                        <span data-i18n="move.m1">Solar Lance</span>
+                        <span class="tag tag-fire" data-i18n="tag.fire">Fire</span>
+                      </span>
+                      <span class="move-roll">79–94% · Guaranteed 2HKO</span>
+                    </button>
+                    <button type="button" class="move-card" data-move-idx="1">
+                      <span class="move-name-row">
+                        <span data-i18n="move.m2">Seismic Pulse</span>
+                        <span class="tag tag-terra" data-i18n="tag.terra">Terra</span>
+                      </span>
+                      <span class="move-roll">0% · Immune</span>
+                    </button>
+                    <button type="button" class="move-card" data-move-idx="2">
+                      <span class="move-name-row">
+                        <span data-i18n="move.m3">Tempest Wing</span>
+                        <span class="tag tag-wind" data-i18n="tag.wind">Wind</span>
+                      </span>
+                      <span class="move-roll">44–52% · 3HKO</span>
+                    </button>
+                    <button type="button" class="move-card" data-move-idx="3">
+                      <span class="move-name-row">
+                        <span data-i18n="move.m4">Quick Shard</span>
+                        <span class="tag tag-ice" data-i18n="tag.ice">Ice</span>
+                      </span>
+                      <span class="move-roll">21–25% · Priority +1</span>
+                    </button>
+                  </div>
+
+                  <div class="phase-strip" aria-label="Battle Phase Views">
+                    <span class="phase-pill" data-i18n="desk.ph1">Preview</span>
+                    <span class="phase-pill" data-i18n="desk.ph2">Battle</span>
+                    <span class="phase-pill active" data-i18n="desk.ph3">Move Calc</span>
+                    <span class="phase-pill" data-i18n="desk.ph4">Switch</span>
+                    <span class="phase-pill" data-i18n="desk.ph5">Log</span>
+                  </div>
+
+                  <div class="scrcpy-dock">
+                    <div>
+                      <span class="scrcpy-title" data-i18n="desk.scrcpyTitle">USB Screen Mirroring (scrcpy)</span>
+                      <span class="scrcpy-sub1" data-i18n="desk.scrcpySub1">Auto-connects to scrcpy via Android USB Debugging</span>
+                      <span class="scrcpy-sub2" data-i18n="desk.scrcpySub2">Already mirroring? ChampLens auto-docks beside your scrcpy window.</span>
+                    </div>
+                    <button type="button" id="scrcpy-demo-btn" class="scrcpy-btn" data-i18n="desk.scrcpyBtn">Launch scrcpy</button>
+                  </div>
+
+                  <div class="hotkey-bar" data-i18n="desk.hotkeys">
+                    F2 Capture · F3 Local Advisor · F9 Sidebars · Ctrl+Shift+Z Undo
+                  </div>
+                </div>
+
+                <!-- Column 3: Opponent 6-Slot Deck Tracker & Build Inference -->
+                <div class="ck-col">
+                  <div class="ck-col-head">
+                    <span class="ck-col-title foe-accent" data-i18n="desk.colFoe">Opponent Tracker</span>
+                    <span class="ck-pill-muted" data-i18n="desk.newMatch">New Match</span>
+                  </div>
+
+                  <div class="ck-subhead">
+                    <span data-i18n="desk.foeRoster">Opponent 6 · Revealed 1 / 3</span>
+                    <span data-i18n="desk.clickSlotHint">Click to inspect</span>
+                  </div>
+
+                  <div class="foe-roster-list" role="group" aria-label="Opponent 6-Slot Tracker">
+                    <button type="button" class="foe-slot-btn selected" data-foe="drake">
+                      <span class="foe-slot-left">
+                        <span class="foe-idx">01</span>
+                        <span class="foe-slot-name" data-i18n="foe.drake">Obsidian Drake</span>
+                      </span>
+                      <span class="foe-status-pill onfield" data-i18n="desk.stActive">56% · Active</span>
+                    </button>
+                    <button type="button" class="foe-slot-btn" data-foe="owl">
+                      <span class="foe-slot-left">
+                        <span class="foe-idx">02</span>
+                        <span class="foe-slot-name" data-i18n="foe.owl">Frost Owl</span>
+                      </span>
+                      <span class="foe-status-pill" data-i18n="desk.stUnseen">Unseen</span>
+                    </button>
+                    <button type="button" class="foe-slot-btn verify" data-foe="fox">
+                      <span class="foe-slot-left">
+                        <span class="foe-idx">03</span>
+                        <span class="foe-slot-name verify-text" data-i18n="foe.foxVerify">Ember Fox · Verify</span>
+                      </span>
+                      <span class="foe-status-pill" data-i18n="desk.stUnseen">Unseen</span>
+                    </button>
+                    <button type="button" class="foe-slot-btn" data-foe="golem">
+                      <span class="foe-slot-left">
+                        <span class="foe-idx">04</span>
+                        <span class="foe-slot-name" data-i18n="foe.golem">Quartz Golem</span>
+                      </span>
+                      <span class="foe-status-pill" data-i18n="desk.stUnseen">Unseen</span>
+                    </button>
+                    <button type="button" class="foe-slot-btn" data-foe="serpent">
+                      <span class="foe-slot-left">
+                        <span class="foe-idx">05</span>
+                        <span class="foe-slot-name" data-i18n="foe.serpent">Coral Serpent</span>
+                      </span>
+                      <span class="foe-status-pill" data-i18n="desk.stUnseen">Unseen</span>
+                    </button>
+                    <button type="button" class="foe-slot-btn" data-foe="raven">
+                      <span class="foe-slot-left">
+                        <span class="foe-idx">06</span>
+                        <span class="foe-slot-name" data-i18n="foe.raven">Storm Raven</span>
+                      </span>
+                      <span class="foe-status-pill" data-i18n="desk.stUnseen">Unseen</span>
+                    </button>
+                  </div>
+
+                  <div class="infer-card">
+                    <div class="ck-subhead">
+                      <span><strong id="insp-name" style="color: var(--text);">Obsidian Drake</strong> · <span data-i18n="desk.infTitle">Build Inference</span></span>
+                    </div>
+                    <div id="insp-mults" class="mult-row"></div>
+                    <div id="insp-items" class="infer-bars"></div>
+                    <div id="insp-spread" class="infer-spread">Calm 252 HP / 180 Def · SPD 155 · Thermal Ward 74%</div>
+                  </div>
+
+                  <div class="ck-subhead">
+                    <span data-i18n="desk.seenMoves">Revealed Moves 0 / 4</span>
+                    <span style="color: var(--gold);" data-i18n="desk.backCalc">Damage Back-Calc</span>
+                  </div>
+                  <div class="seen-moves-grid" aria-hidden="true">
+                    <span class="seen-slot">+</span>
+                    <span class="seen-slot">+</span>
+                    <span class="seen-slot">+</span>
+                    <span class="seen-slot">+</span>
+                  </div>
                 </div>
               </div>
             </div>
 
             <div class="desk-foot-strip">
-              <span data-i18n-html="desk.footNote"><strong>Plug &amp; Play Connection:</strong> Mirror your smartphone via USB cable or connect any handheld console through a standard UVC / HDMI capture card. No rooting, modding, or cloud streaming required.</span>
+              <span data-i18n-html="desk.footNote"><strong>One-Click scrcpy USB Connection:</strong> Connect your Android phone via USB cable with standard USB Debugging enabled—ChampLens launches and auto-docks beside <code>scrcpy</code> (also supports screenshot import &amp; capture feeds). Zero root, zero game modding, zero automated input.</span>
               <span class="plat-badge gold" data-i18n="desk.includedBadge">Included in Same $9.90 Pro Key</span>
             </div>
           </div>
@@ -444,17 +574,17 @@
             <span class="card-icon gold" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
             </span>
-            <h3 data-i18n="calc.c3Title">Damage Roll &amp; KO Estimator</h3>
-            <p data-i18n="calc.c3Desc">Calculate exact damage ranges, OHKO / 2HKO thresholds, and spread-move modifiers across full 6v6 team sheets offline on your desktop screen.</p>
+            <h3 data-i18n="calc.c3Title">4-Move Trial &amp; Switch-Risk Sim</h3>
+            <p data-i18n="calc.c3Desc">Preview all 4 move damage rolls, KO odds, priority brackets, opponent switch-risk %, and end-of-turn net HP recovery offline in one click.</p>
           </article>
 
           <article class="card">
-            <span class="card-tag dual" data-i18n="tag.dual">Both</span>
+            <span class="card-tag pc" data-i18n="tag.pc">Desktop</span>
             <span class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
             </span>
-            <h3 data-i18n="calc.c4Title">Roster Import &amp; Team Presets</h3>
-            <p data-i18n="calc.c4Desc">Paste standard plain-text team stat sheets to benchmark your exact speed investments, defensive spreads, and offensive coverage in seconds.</p>
+            <h3 data-i18n="calc.c4Title">Opponent Tracker &amp; Build Inference</h3>
+            <p data-i18n="calc.c4Desc">Track revealed 6-slot lineups and 0/4 enemy moves while viewing statistical item/trait probability bars and damage back-calculations.</p>
           </article>
 
           <article class="card">
@@ -471,8 +601,8 @@
             <span class="card-icon sky" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 9l3 3-3 3M13 15h4"/></svg>
             </span>
-            <h3 data-i18n="calc.c6Title">USB / Capture Card Multi-Pane Desk</h3>
-            <p data-i18n="calc.c6Desc">View live video input beside full 6v6 opposing team cards, matchup heatmaps, and custom ROI presets for phones and console docks alike.</p>
+            <h3 data-i18n="calc.c6Title">One-Click scrcpy USB Auto-Dock</h3>
+            <p data-i18n="calc.c6Desc">Plug your Android phone into PC via USB Debugging—click Launch scrcpy to mirror and auto-dock the 3-column cockpit with F2 instant capture.</p>
           </article>
         </div>
       </div>
@@ -491,12 +621,12 @@
           <div class="step-card">
             <span class="step-num">01</span>
             <h3 data-i18n="wf.s1Title">Choose Your Screen Setup</h3>
-            <p data-i18n="wf.s1Desc">Launch the Android overlay directly on your phone, or connect your phone via USB mirroring / console via HDMI capture card to the Windows Desktop Companion.</p>
+            <p data-i18n="wf.s1Desc">Run the Android floating overlay standalone, or plug your phone into a Windows PC over USB and click Launch scrcpy to mirror and auto-dock.</p>
           </div>
           <div class="step-card">
             <span class="step-num">02</span>
             <h3 data-i18n="wf.s2Title">Run Local Single-Frame Analysis</h3>
-            <p data-i18n="wf.s2Desc">Tap to scan on Android or align the ROI preset on PC. Built-in templates compute resistances, speed lines, and damage estimates solely in local RAM.</p>
+            <p data-i18n="wf.s2Desc">Tap to scan on Android or press F2 beside scrcpy on PC. Local templates compute resistances, 4-move KO rolls, and build odds strictly in RAM.</p>
           </div>
           <div class="step-card">
             <span class="step-num">03</span>
@@ -534,7 +664,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
             </span>
             <h3 data-i18n="safety.s1Title">Standard OS APIs Only</h3>
-            <p data-i18n-html="safety.s1Desc">Android uses user-initiated <code>MediaProjection</code> single-frame capture. Windows reads standard USB mirroring windows or UVC/HDMI capture card video feeds. Zero packet sniffing, injection, or memory hooks.</p>
+            <p data-i18n-html="safety.s1Desc">Android uses user-initiated <code>MediaProjection</code> single-frame capture. Windows reads your standard <code>scrcpy</code> USB screen-mirroring window (or imported screenshots / capture feeds). Zero packet sniffing, memory hooks, or automated input injection.</p>
           </div>
           <div class="card">
             <span class="card-icon sky" aria-hidden="true">
@@ -749,44 +879,44 @@
 
               <!-- Group 3: Windows Desktop Companion -->
               <tr class="tool-section-row">
-                <th colspan="3" data-i18n="cmp.g3">Windows Desktop Companion (USB Mirroring &amp; Capture Card)</th>
+                <th colspan="3" data-i18n="cmp.g3">Windows Desktop Companion (scrcpy USB Mirroring &amp; 3-Pane Cockpit)</th>
               </tr>
               <tr>
                 <td>
-                  <span data-i18n="cmp.r10Name">USB Phone Mirroring &amp; UVC / HDMI Capture Feed</span>
-                  <span class="feat-sub" data-i18n="cmp.r10Sub">Preview smartphone or console output directly on your PC monitor</span>
+                  <span data-i18n="cmp.r10Name">One-Click scrcpy USB Mirroring &amp; Auto-Dock</span>
+                  <span class="feat-sub" data-i18n="cmp.r10Sub">Connect Android over USB Debugging; also supports screenshot import &amp; UVC feeds</span>
                 </td>
                 <td class="tool-cell"><span class="tick" aria-label="Included">&#10003;</span></td>
                 <td class="tool-cell col-pro"><span class="tick" aria-label="Included">&#10003;</span></td>
               </tr>
               <tr>
                 <td>
-                  <span data-i18n="cmp.r11Name">Full 6v6 Matchup Overview &amp; Resistance Heatmap</span>
-                  <span class="feat-sub" data-i18n="cmp.r11Sub">Side-by-side roster grid with clickable target inspection</span>
+                  <span data-i18n="cmp.r11Name">3-Column Tactical Cockpit &amp; 4-Move KO Trial</span>
+                  <span class="feat-sub" data-i18n="cmp.r11Sub">Ally HP lineup, 2×2 move damage %, switch-risk % &amp; end-of-turn net HP</span>
                 </td>
                 <td class="tool-cell"><span class="tool-limited" data-i18n="cmp.basic">Basic</span></td>
-                <td class="tool-cell col-pro"><span class="tool-pro-badge" data-i18n="cmp.fullDesk">Full 6v6 Desk</span></td>
+                <td class="tool-cell col-pro"><span class="tool-pro-badge" data-i18n="cmp.fullDesk">Full 3-Pane Cockpit</span></td>
               </tr>
               <tr>
                 <td>
-                  <span data-i18n="cmp.r12Name">Live Real-Time Team Preview Recognition</span>
-                  <span class="feat-sub" data-i18n="cmp.r12Sub">Reads opposing slots locally from your mirrored or capture feed</span>
+                  <span data-i18n="cmp.r12Name">F2 Instant scrcpy Frame Capture &amp; 1-Click Candidate Fix</span>
+                  <span class="feat-sub" data-i18n="cmp.r12Sub">Recognizes mirrored screen locally with yellow candidate quick-confirm</span>
                 </td>
                 <td class="tool-cell"><span class="tool-limited" data-i18n="cmp.3day">3 / day</span></td>
                 <td class="tool-cell col-pro"><span class="tool-pro-badge" data-i18n="cmp.unlimited">Unlimited</span></td>
               </tr>
               <tr>
                 <td>
-                  <span data-i18n="cmp.r13Name">Dynamic Turn-Order &amp; Speed-Control Board</span>
-                  <span class="feat-sub" data-i18n="cmp.r13Sub">Live-sorted ladder reacting to Scarf, Tailwind &amp; Trick Room toggles</span>
+                  <span data-i18n="cmp.r13Name">Opponent 6-Slot Tracker, Build Inference &amp; Back-Calc</span>
+                  <span class="feat-sub" data-i18n="cmp.r13Sub">Item/trait probability bars, 0/4 revealed move tracker &amp; spread back-calculation</span>
                 </td>
                 <td class="tool-cell"><span class="cross" aria-label="Not included">&#10007;</span></td>
                 <td class="tool-cell col-pro"><span class="tick" aria-label="Included">&#10003;</span></td>
               </tr>
               <tr>
                 <td>
-                  <span data-i18n="cmp.r14Name">Session Matchup Snapshots &amp; Export Notes</span>
-                  <span class="feat-sub" data-i18n="cmp.r14Sub">Save local text logs of completed sets for post-match review</span>
+                  <span data-i18n="cmp.r14Name">Post-Match Review Timeline &amp; State Undo History</span>
+                  <span class="feat-sub" data-i18n="cmp.r14Sub">Review full match turns locally with Ctrl+Shift+Z state rollback</span>
                 </td>
                 <td class="tool-cell"><span class="cross" aria-label="Not included">&#10007;</span></td>
                 <td class="tool-cell col-pro"><span class="tick" aria-label="Included">&#10003;</span></td>
@@ -853,7 +983,7 @@
             </div>
             <ul class="req-list">
               <li><span data-i18n="req.os">Operating System</span><span>Windows 10 / 11 (64-bit)</span></li>
-              <li><span data-i18n="req.inputs">Video Inputs</span><span data-i18n="req.pcInputs">USB Mirroring · UVC / HDMI Card</span></li>
+              <li><span data-i18n="req.inputs">Connection Mode</span><span data-i18n="req.pcInputs">scrcpy USB (ADB) · Screenshot / UVC</span></li>
               <li><span data-i18n="req.res">Recommended Output</span><span>1080p / 720p (30 or 60 FPS)</span></li>
               <li><span data-i18n="req.mem">Memory Footprint</span><span data-i18n="req.pcMem">8 GB RAM recommended</span></li>
             </ul>
@@ -904,11 +1034,11 @@
 
           <details class="faq-item">
             <summary>
-              <span data-i18n="faq.q4">How does the Desktop Companion read my phone or console screen?</span>
+              <span data-i18n="faq.q4">How does the Windows Desktop Companion connect via scrcpy?</span>
               <span class="faq-plus" aria-hidden="true">+</span>
             </summary>
-            <div class="faq-body" data-i18n="faq.a4">
-              It reads standard video frames only—either a USB screen-mirroring window from your smartphone or a standard UVC/HDMI capture card connected to your handheld console. There is zero rooting, jailbreaking, packet sniffing, or game modification involved.
+            <div class="faq-body" data-i18n-html="faq.a4">
+              Connect your Android phone to your PC with a USB cable, enable standard Android <strong>USB Debugging</strong>, and click <strong>Launch scrcpy</strong> inside ChampLens Desktop. The companion automatically connects to <code>scrcpy</code>, docks beside your mirrored window, and reads visual pixels locally on <code>F2</code> capture (manual screenshot import and UVC/HDMI feeds are also supported). Zero root, zero game modding, and zero automated touch injection.
             </div>
           </details>
 

@@ -1,111 +1,189 @@
 // ChampLens Interactive Showcase Controller (Zero Dependencies)
+// Strictly original abstract strategy unit/skill/item data — zero third-party IP.
 (function () {
   var state = {
     mode: "android",
     scarf: false,
     tailwind: false,
     trickroom: false,
-    selectedFoeId: "drake"
+    selectedFoeId: "drake",
+    selectedMoveIdx: 0,
+    scrcpyConnected: false
   };
 
-  // Strictly original abstract strategy unit data (no third-party IP)
-  var ALLIES = [
-    { id: "wyvern", nameKey: "unit.wyvern", baseSpd: 167, side: "ally" },
-    { id: "lynx", nameKey: "unit.lynx", baseSpd: 148, side: "ally" },
-    { id: "stag", nameKey: "unit.stag", baseSpd: 152, side: "ally" }
+  var ALLY_ACTIVE = { id: "wyvern", nameKey: "unit.wyvern", baseSpd: 167 };
+
+  var MOVES = [
+    { id: "m1", nameKey: "move.m1", prio: false },
+    { id: "m2", nameKey: "move.m2", prio: false },
+    { id: "m3", nameKey: "move.m3", prio: false },
+    { id: "m4", nameKey: "move.m4", prio: true }
   ];
 
   var FOES = [
     {
       id: "drake",
+      idx: "01",
       nameKey: "foe.drake",
+      statusKey: "desk.stActive",
+      statusCls: "onfield",
       baseSpd: 155,
-      types: [{ k: "tag.fire", c: "tag-fire" }, { k: "tag.wind", c: "tag-wind" }],
       mults: [
         { k: "mult.rock4x", c: "mult-4x" },
         { k: "mult.water2x", c: "mult-2x" },
         { k: "mult.elec2x", c: "mult-2x" },
-        { k: "mult.grass025", c: "mult-res" },
         { k: "mult.ground0", c: "mult-imm" }
       ],
-      koPct: 84,
-      koRange: "79.4% – 93.8%",
-      koNoteKey: "ko.drakeNote"
+      rolls: [
+        { range: "79–94%", koKey: "roll.ko2", noteKey: "rec.drakeM1" },
+        { range: "0%", koKey: "roll.imm", noteKey: "rec.immNote" },
+        { range: "44–52%", koKey: "roll.ko3", noteKey: "rec.neutralNote" },
+        { range: "21–25%", koKey: "roll.prio", noteKey: "rec.prioNote" }
+      ],
+      items: [
+        { k: "item.regen", pct: "58.2%", w: 58 },
+        { k: "item.vest", pct: "23.3%", w: 23 },
+        { k: "item.berry", pct: "7.3%", w: 10 }
+      ],
+      spreadKey: "inf.drakeSpread",
+      eotKey: "eot.drake"
     },
     {
       id: "owl",
+      idx: "02",
       nameKey: "foe.owl",
+      statusKey: "desk.stUnseen",
+      statusCls: "",
       baseSpd: 134,
-      types: [{ k: "tag.ice", c: "tag-ice" }, { k: "tag.wind", c: "tag-wind" }],
       mults: [
         { k: "mult.rock4x", c: "mult-4x" },
         { k: "mult.fire2x", c: "mult-2x" },
         { k: "mult.steel2x", c: "mult-2x" },
         { k: "mult.ground0", c: "mult-imm" }
       ],
-      koPct: 100,
-      koRange: "106.2% – 125.0%",
-      koNoteKey: "ko.owlNote"
+      rolls: [
+        { range: "106–125%", koKey: "roll.ko1", noteKey: "rec.owlM1" },
+        { range: "0%", koKey: "roll.imm", noteKey: "rec.immNote" },
+        { range: "52–61%", koKey: "roll.ko2", noteKey: "rec.neutralNote" },
+        { range: "28–34%", koKey: "roll.prio", noteKey: "rec.prioNote" }
+      ],
+      items: [
+        { k: "item.boots", pct: "64.0%", w: 64 },
+        { k: "item.sash", pct: "21.5%", w: 22 },
+        { k: "item.berry", pct: "9.1%", w: 11 }
+      ],
+      spreadKey: "inf.owlSpread",
+      eotKey: "eot.neutral"
     },
     {
       id: "fox",
-      nameKey: "foe.fox",
+      idx: "03",
+      nameKey: "foe.foxVerify",
+      cleanNameKey: "foe.fox",
+      statusKey: "desk.stVerify",
+      statusCls: "",
+      verify: true,
       baseSpd: 172,
-      types: [{ k: "tag.fire", c: "tag-fire" }, { k: "tag.dark", c: "tag-dark" }],
       mults: [
         { k: "mult.water2x", c: "mult-2x" },
         { k: "mult.ground2x", c: "mult-2x" },
         { k: "mult.rock2x", c: "mult-2x" },
         { k: "mult.fire05", c: "mult-res" }
       ],
-      koPct: 68,
-      koRange: "62.5% – 73.6%",
-      koNoteKey: "ko.foxNote"
+      rolls: [
+        { range: "34–41%", koKey: "roll.ko3", noteKey: "rec.neutralNote" },
+        { range: "88–104%", koKey: "roll.ko1r", noteKey: "rec.foxM2" },
+        { range: "62–73%", koKey: "roll.ko2", noteKey: "rec.neutralNote" },
+        { range: "31–37%", koKey: "roll.prio", noteKey: "rec.prioNote" }
+      ],
+      items: [
+        { k: "item.sash", pct: "51.4%", w: 51 },
+        { k: "item.orb", pct: "29.8%", w: 30 },
+        { k: "item.boots", pct: "12.0%", w: 14 }
+      ],
+      spreadKey: "inf.foxSpread",
+      eotKey: "eot.neutral"
     },
     {
       id: "golem",
+      idx: "04",
       nameKey: "foe.golem",
+      statusKey: "desk.stUnseen",
+      statusCls: "",
       baseSpd: 92,
-      types: [{ k: "tag.steel", c: "tag-steel" }, { k: "tag.terra", c: "tag-terra" }],
       mults: [
         { k: "mult.fire2x", c: "mult-2x" },
         { k: "mult.water2x", c: "mult-2x" },
         { k: "mult.ground2x", c: "mult-2x" },
         { k: "mult.elec0", c: "mult-imm" }
       ],
-      koPct: 54,
-      koRange: "48.1% – 57.2%",
-      koNoteKey: "ko.golemNote"
+      rolls: [
+        { range: "68–81%", koKey: "roll.ko2", noteKey: "rec.golemM1" },
+        { range: "74–88%", koKey: "roll.ko2", noteKey: "rec.golemM1" },
+        { range: "22–27%", koKey: "roll.res", noteKey: "rec.neutralNote" },
+        { range: "12–15%", koKey: "roll.prio", noteKey: "rec.prioNote" }
+      ],
+      items: [
+        { k: "item.regen", pct: "61.7%", w: 62 },
+        { k: "item.vest", pct: "24.9%", w: 25 },
+        { k: "item.helm", pct: "8.4%", w: 11 }
+      ],
+      spreadKey: "inf.golemSpread",
+      eotKey: "eot.drake"
     },
     {
       id: "serpent",
+      idx: "05",
       nameKey: "foe.serpent",
+      statusKey: "desk.stUnseen",
+      statusCls: "",
       baseSpd: 121,
-      types: [{ k: "tag.water", c: "tag-water" }],
       mults: [
         { k: "mult.elec2x", c: "mult-2x" },
         { k: "mult.grass2x", c: "mult-2x" },
         { k: "mult.fire05", c: "mult-res" },
         { k: "mult.water05", c: "mult-res" }
       ],
-      koPct: 76,
-      koRange: "71.8% – 84.5%",
-      koNoteKey: "ko.serpentNote"
+      rolls: [
+        { range: "29–35%", koKey: "roll.res", noteKey: "rec.neutralNote" },
+        { range: "54–64%", koKey: "roll.ko2", noteKey: "rec.serpentM2" },
+        { range: "58–69%", koKey: "roll.ko2", noteKey: "rec.serpentM2" },
+        { range: "14–17%", koKey: "roll.prio", noteKey: "rec.prioNote" }
+      ],
+      items: [
+        { k: "item.regen", pct: "54.6%", w: 55 },
+        { k: "item.berry", pct: "27.1%", w: 27 },
+        { k: "item.helm", pct: "11.8%", w: 14 }
+      ],
+      spreadKey: "inf.serpentSpread",
+      eotKey: "eot.drake"
     },
     {
       id: "raven",
+      idx: "06",
       nameKey: "foe.raven",
+      statusKey: "desk.stUnseen",
+      statusCls: "",
       baseSpd: 184,
-      types: [{ k: "tag.elec", c: "tag-elec" }, { k: "tag.wind", c: "tag-wind" }],
       mults: [
         { k: "mult.ice2x", c: "mult-2x" },
         { k: "mult.rock2x", c: "mult-2x" },
         { k: "mult.ground0", c: "mult-imm" },
         { k: "mult.steel05", c: "mult-res" }
       ],
-      koPct: 91,
-      koRange: "86.0% – 101.2%",
-      koNoteKey: "ko.ravenNote"
+      rolls: [
+        { range: "86–101%", koKey: "roll.ko1r", noteKey: "rec.ravenM1" },
+        { range: "0%", koKey: "roll.imm", noteKey: "rec.immNote" },
+        { range: "39–46%", koKey: "roll.ko3", noteKey: "rec.neutralNote" },
+        { range: "48–57%", koKey: "roll.prio2", noteKey: "rec.prioNote" }
+      ],
+      items: [
+        { k: "item.orb", pct: "46.5%", w: 47 },
+        { k: "item.boots", pct: "33.2%", w: 33 },
+        { k: "item.sash", pct: "14.1%", w: 16 }
+      ],
+      spreadKey: "inf.ravenSpread",
+      eotKey: "eot.neutral"
     }
   ];
 
@@ -116,27 +194,20 @@
     return fallback;
   }
 
-  function calcEffectiveSpeed(unit) {
-    var spd = unit.baseSpd;
-    // Apply field toggles to Ally side for speed-control comparison demo
-    if (unit.side === "ally") {
-      if (state.scarf) spd = Math.floor(spd * 1.5);
-      if (state.tailwind) spd = spd * 2;
-    }
+  function calcAllySpeed(baseSpd) {
+    var spd = baseSpd;
+    if (state.scarf) spd = Math.floor(spd * 1.5);
+    if (state.tailwind) spd = spd * 2;
     return spd;
   }
 
   function renderAndroidOverlay() {
     var overlaySlots = [
-      { id: "slot1", base: 155, weakKey: "mock.weak1", cls: "spd-fast" },
-      { id: "slot2", base: 134, weakKey: "mock.weak2", cls: "spd-warn" },
-      { id: "slot3", base: 121, weakKey: "mock.weak3", cls: "spd-fast" }
+      { id: "slot1", base: 155 },
+      { id: "slot2", base: 134 },
+      { id: "slot3", base: 121 }
     ];
-    // Compare against Ally reference speed 152 (Tidal Stag)
-    var refBase = 152;
-    var refSpd = refBase;
-    if (state.scarf) refSpd = Math.floor(refSpd * 1.5);
-    if (state.tailwind) refSpd = refSpd * 2;
+    var refSpd = calcAllySpeed(152);
 
     overlaySlots.forEach(function (slot) {
       var spdEl = document.getElementById("and-" + slot.id + "-spd");
@@ -173,77 +244,93 @@
   }
 
   function renderDesktopCompanion() {
-    // 1. Update ROI selected state
-    document.querySelectorAll(".roi-cell[data-foe]").forEach(function (cell) {
-      var id = cell.getAttribute("data-foe");
-      cell.classList.toggle("selected", id === state.selectedFoeId);
+    var foe = FOES.find(function (f) { return f.id === state.selectedFoeId; }) || FOES[0];
+    var foeCleanName = t(foe.cleanNameKey || foe.nameKey, foe.id);
+
+    // 1. Update 6-slot opponent deck list active state
+    document.querySelectorAll(".foe-slot-btn[data-foe]").forEach(function (btn) {
+      btn.classList.toggle("selected", btn.getAttribute("data-foe") === foe.id);
     });
 
-    // 2. Render selected foe inspector
-    var foe = FOES.find(function (f) { return f.id === state.selectedFoeId; }) || FOES[0];
-    var nameEl = document.getElementById("insp-name");
-    var typesEl = document.getElementById("insp-types");
-    var multsEl = document.getElementById("insp-mults");
-    var spdEl = document.getElementById("insp-spd");
-    var koFill = document.getElementById("ko-bar-fill");
-    var koRange = document.getElementById("ko-range");
-    var koNote = document.getElementById("ko-note");
-    var koTarget = document.getElementById("ko-target");
+    // 2. Update 2x2 Move Trial cards
+    MOVES.forEach(function (mv, idx) {
+      var card = document.querySelector('.move-card[data-move-idx="' + idx + '"]');
+      var rollData = foe.rolls[idx] || foe.rolls[0];
+      if (card) {
+        card.classList.toggle("selected", idx === state.selectedMoveIdx);
+        var rollEl = card.querySelector(".move-roll");
+        if (rollEl) {
+          rollEl.textContent = rollData.range + " · " + t(rollData.koKey, "");
+        }
+      }
+    });
 
-    if (nameEl) nameEl.textContent = t(foe.nameKey, foe.id);
-    if (spdEl) spdEl.textContent = "SPD " + foe.baseSpd;
-    if (typesEl) {
-      typesEl.innerHTML = foe.types.map(function (tp) {
-        return '<span class="tag ' + tp.c + '">' + t(tp.k, tp.k) + "</span>";
-      }).join("");
-    }
+    // 3. Update Center Target Banner & Right Build Inference
+    var targetBanner = document.getElementById("ck-vs-target");
+    if (targetBanner) targetBanner.textContent = foeCleanName + " (SPD " + foe.baseSpd + ")";
+
+    var inspName = document.getElementById("insp-name");
+    if (inspName) inspName.textContent = foeCleanName;
+
+    var multsEl = document.getElementById("insp-mults");
     if (multsEl) {
       multsEl.innerHTML = foe.mults.map(function (m) {
         return '<span class="mult-chip ' + m.c + '">' + t(m.k, m.k) + "</span>";
       }).join("");
     }
-    if (koFill) koFill.style.width = Math.min(100, foe.koPct) + "%";
-    if (koRange) koRange.textContent = foe.koRange;
-    if (koNote) koNote.textContent = t(foe.koNoteKey, "Estimated roll");
-    if (koTarget) koTarget.textContent = t(foe.nameKey, foe.id);
 
-    // 3. Render live sorted speed ladder (Top 6 combined)
-    var ladderEl = document.getElementById("speed-ladder");
-    if (!ladderEl) return;
+    var itemsEl = document.getElementById("insp-items");
+    if (itemsEl) {
+      itemsEl.innerHTML = foe.items.map(function (it) {
+        return (
+          '<div class="infer-row">' +
+          '<div class="infer-row-top"><span>' + t(it.k, it.k) + '</span><span class="infer-pct">' + it.pct + "</span></div>" +
+          '<div class="infer-track"><div class="infer-fill" style="width:' + it.w + '%"></div></div>' +
+          "</div>"
+        );
+      }).join("");
+    }
 
-    var combined = [];
-    ALLIES.forEach(function (a) {
-      combined.push({
-        name: t(a.nameKey, a.id),
-        side: "ally",
-        spd: calcEffectiveSpeed(a)
-      });
-    });
-    FOES.slice(0, 3).forEach(function (f) {
-      combined.push({
-        name: t(f.nameKey, f.id),
-        side: "foe",
-        spd: f.baseSpd
-      });
-    });
+    var spreadEl = document.getElementById("insp-spread");
+    if (spreadEl) spreadEl.textContent = t(foe.spreadKey, "");
 
-    combined.sort(function (a, b) {
-      return state.trickroom ? a.spd - b.spd : b.spd - a.spd;
-    });
+    // 4. Update Left Column Turn Simulation & Speed Line
+    var chosenMove = MOVES[state.selectedMoveIdx] || MOVES[0];
+    var chosenRoll = foe.rolls[state.selectedMoveIdx] || foe.rolls[0];
 
-    var allyLabel = t("dyn.ally", "ALLY");
-    var foeLabel = t("dyn.foe", "OPP");
+    var recMoveEl = document.getElementById("ck-rec-move");
+    var recDmgEl = document.getElementById("ck-rec-dmg");
+    var recNoteEl = document.getElementById("ck-rec-note");
+    if (recMoveEl) recMoveEl.textContent = t(chosenMove.nameKey, chosenMove.id);
+    if (recDmgEl) recDmgEl.textContent = chosenRoll.range + " · " + t(chosenRoll.koKey, "");
+    if (recNoteEl) recNoteEl.textContent = t(chosenRoll.noteKey, "");
 
-    ladderEl.innerHTML = combined.map(function (row, idx) {
-      return (
-        '<div class="ladder-row ' + row.side + '">' +
-        '<span class="ladder-rank">#' + (idx + 1) + "</span>" +
-        '<span class="ladder-name">' + row.name + "</span>" +
-        '<span class="ladder-side ' + row.side + '">' + (row.side === "ally" ? allyLabel : foeLabel) + "</span>" +
-        '<span class="ladder-spd">' + row.spd + "</span>" +
-        "</div>"
-      );
-    }).join("");
+    var allySpd = calcAllySpeed(ALLY_ACTIVE.baseSpd);
+    var foeSpd = foe.baseSpd;
+    var allyFirst = chosenMove.prio ? true : (state.trickroom ? allySpd < foeSpd : allySpd > foeSpd);
+    var isTie = !chosenMove.prio && allySpd === foeSpd;
+
+    var spdLineEl = document.getElementById("ck-spd-line");
+    if (spdLineEl) {
+      var orderText = isTie
+        ? t("dyn.spdTie", "50% Speed Tie")
+        : (allyFirst ? t("dyn.allyFirst", "Ally Moves 1st (100%)") : t("dyn.foeFirst", "Opp Moves 1st"));
+      spdLineEl.textContent =
+        t("dyn.ally", "ALLY") + " " + allySpd + " vs " +
+        t("dyn.foe", "OPP") + " " + foeSpd + " · " + orderText;
+    }
+
+    var eotEl = document.getElementById("ck-eot-val");
+    if (eotEl) eotEl.textContent = t(foe.eotKey, "");
+
+    // 5. Update scrcpy button state
+    var scrcpyBtn = document.getElementById("scrcpy-demo-btn");
+    if (scrcpyBtn) {
+      scrcpyBtn.classList.toggle("connected", state.scrcpyConnected);
+      scrcpyBtn.textContent = state.scrcpyConnected
+        ? t("desk.scrcpyDocked", "scrcpy Auto-Docked ✓")
+        : t("desk.scrcpyBtn", "Launch scrcpy");
+    }
   }
 
   function setMode(nextMode) {
@@ -280,14 +367,12 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    // Mode tab buttons
     document.querySelectorAll(".mode-tab").forEach(function (btn) {
       btn.addEventListener("click", function () {
         setMode(btn.getAttribute("data-mode"));
       });
     });
 
-    // Hero mini-cards switch mode & smoothly scroll to workbench
     document.querySelectorAll(".platform-mini-card[data-jump-mode]").forEach(function (card) {
       card.addEventListener("click", function () {
         var targetMode = card.getAttribute("data-jump-mode");
@@ -299,7 +384,6 @@
       });
     });
 
-    // Field condition toggles (Base / Scarf / Tailwind / Trick Room)
     document.querySelectorAll(".field-btn[data-field]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var f = btn.getAttribute("data-field");
@@ -314,15 +398,30 @@
       });
     });
 
-    // Clickable 6v6 opponent roster in Desktop Companion preview
-    document.querySelectorAll(".roi-cell[data-foe]").forEach(function (cell) {
-      cell.addEventListener("click", function () {
-        state.selectedFoeId = cell.getAttribute("data-foe");
+    document.querySelectorAll(".foe-slot-btn[data-foe]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.selectedFoeId = btn.getAttribute("data-foe");
+        // Pick optimal default move against this target
+        state.selectedMoveIdx = (state.selectedFoeId === "fox" || state.selectedFoeId === "serpent") ? 1 : 0;
         renderDesktopCompanion();
       });
     });
 
-    // Mobile nav toggle
+    document.querySelectorAll(".move-card[data-move-idx]").forEach(function (card) {
+      card.addEventListener("click", function () {
+        state.selectedMoveIdx = parseInt(card.getAttribute("data-move-idx"), 10) || 0;
+        renderDesktopCompanion();
+      });
+    });
+
+    var scrcpyBtn = document.getElementById("scrcpy-demo-btn");
+    if (scrcpyBtn) {
+      scrcpyBtn.addEventListener("click", function () {
+        state.scrcpyConnected = !state.scrcpyConnected;
+        renderDesktopCompanion();
+      });
+    }
+
     var menuBtn = document.getElementById("menu-toggle");
     var mobileMenu = document.getElementById("mobile-menu");
     if (menuBtn && mobileMenu) {
@@ -338,7 +437,6 @@
       });
     }
 
-    // Hook for i18n language switches
     window.CHAMPLENS_ON_LANG_CHANGE = function () {
       renderAll();
     };
