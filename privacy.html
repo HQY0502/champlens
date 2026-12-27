@@ -11,7 +11,13 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
-        <span class="brand-icon">CL</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#58dcc4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="6.5" />
+            <circle cx="11" cy="11" r="2.2" fill="#58dcc4" stroke="none" />
+            <path d="M16.2 16.2L20.5 20.5" />
+          </svg>
+        </span>
         <span>ChampLens</span>
       </a>
       <a href="index.html" class="btn btn-secondary btn-sm">&larr; Back to Home</a>
@@ -19,50 +25,53 @@
   </header>
 
   <main class="legal-wrapper">
-    <h1>Privacy Policy</h1>
-    <p class="legal-meta">Last Updated: December 27, 2026</p>
+    <div class="legal-card">
+      <h1>Privacy Policy</h1>
+      <p class="legal-meta">Last Updated: December 27, 2026</p>
 
-    <p>
-      ChampLens ("we", "our", or "us") develops and operates the ChampLens Android utility application and website. We built ChampLens with a strict privacy-first, on-device architecture. This Privacy Policy explains what minimal data is processed when you purchase or use ChampLens.
-    </p>
+      <p>
+        ChampLens ("we", "our", or "us") develops and operates the ChampLens cross-platform strategy analytics suite—comprising the <strong>ChampLens Android Floating Overlay App</strong>, the <strong>ChampLens Windows Desktop Companion</strong> (for USB screen-mirroring and UVC/HDMI capture cards), and this website. We built ChampLens with a strict privacy-first, local-only architecture. This Privacy Policy explains what minimal data is processed when you purchase or use ChampLens.
+      </p>
 
-    <h2>1. On-Device Screen Capture &amp; Visual Recognition</h2>
-    <ul>
-      <li><strong>User-Initiated Only:</strong> ChampLens requests Android's standard screen capture permission (<code>MediaProjection</code>) and overlay permission (<code>SYSTEM_ALERT_WINDOW</code>) solely to read on-screen matchup information when you tap the floating scan button.</li>
-      <li><strong>100% Local RAM Processing:</strong> Captured screen frames are processed strictly locally in volatile device memory (RAM) for optical character and template recognition, and are discarded immediately once calculation completes (typically within 1–2 seconds).</li>
-      <li><strong>Zero Storage or Upload:</strong> ChampLens <strong>never</strong> saves your screen frames to persistent disk storage and <strong>never</strong> transmits, uploads, or shares your screen images or audio to our servers or any third party.</li>
-    </ul>
+      <h2>1. Local Screen Capture, Video Feed &amp; Visual Recognition</h2>
+      <ul>
+        <li><strong>Android User-Initiated Capture:</strong> On Android, ChampLens requests standard screen capture permission (<code>MediaProjection</code>) and overlay permission (<code>SYSTEM_ALERT_WINDOW</code>) solely to read on-screen matchup layouts when you explicitly tap the floating scan button.</li>
+        <li><strong>Windows Desktop Video Input:</strong> On Windows PC, the Desktop Companion reads frames solely from a user-selected USB screen-mirroring window or standard UVC/HDMI video capture device. It does not inspect, hook, or read memory from any third-party game or application.</li>
+        <li><strong>100% Local RAM Processing:</strong> Captured frames on both platforms are processed strictly locally in volatile device memory (RAM) for template and optical character recognition, and are immediately discarded once calculations complete.</li>
+        <li><strong>Zero Automatic Storage or Cloud Uploads:</strong> ChampLens <strong>never</strong> uploads, transmits, or shares your screen images, video feeds, or audio to our servers or any third party. Optional session matchup logs saved by you on desktop remain exclusively on your local drive.</li>
+      </ul>
 
-    <h2>2. License Key Activation &amp; Payment Processing</h2>
-    <p>
-      When you purchase ChampLens Pro, checkout, tax compliance, and billing are handled by our Merchant of Record, <strong>Polar Software Inc. (Polar.sh)</strong>, and its payment processor Stripe.
-    </p>
-    <ul>
-      <li><strong>Billing Details:</strong> We do not collect or store your credit card numbers or bank details. Payment credentials are processed directly by Polar.sh and Stripe in accordance with PCI-DSS standards.</li>
-      <li><strong>Order &amp; License Metadata:</strong> Through Polar.sh, we receive basic order metadata (such as your email address, country/region for tax compliance, order ID, and issued license key) strictly to deliver your license and provide customer support.</li>
-      <li><strong>Device Activation Verification:</strong> When you activate a Pro license key inside the Android app, the app sends your license key string and a non-sensitive device label (such as Android model name and an app-scoped instance identifier) to Polar's License Key API (<code>api.polar.sh</code>) to verify validity and enforce the 2-device activation limit.</li>
-    </ul>
+      <h2>2. Universal License Key Activation &amp; Payment Processing</h2>
+      <p>
+        When you purchase a ChampLens Universal Pro License Key, checkout, invoicing, and tax compliance are handled by our Merchant of Record, <strong>Polar Software Inc. (Polar.sh)</strong>, and its payment processor Stripe.
+      </p>
+      <ul>
+        <li><strong>Billing Details:</strong> We do not collect or store credit card numbers or banking credentials. Payment details are handled exclusively by Polar.sh and Stripe in accordance with PCI-DSS standards.</li>
+        <li><strong>Order &amp; License Metadata:</strong> Through Polar.sh, we receive basic order metadata (email address, country/region for tax compliance, order ID, and issued license key) strictly to deliver your license and provide customer support.</li>
+        <li><strong>Cross-Platform Device Verification:</strong> When you activate your Pro key inside the Android app or Windows Desktop Companion, the application sends the license key string and a non-sensitive device label (such as model/OS label and an app-scoped instance ID) to Polar's License Key API (<code>api.polar.sh</code>) to verify validity and enforce the 2-device activation limit.</li>
+      </ul>
 
-    <h2>3. Static Rule Updates</h2>
-    <p>
-      The app may periodically fetch static, read-only JSON configuration files (such as updated strategy statistics or speed-tier reference tables) over HTTPS. These requests do not transmit personal identifiers.
-    </p>
+      <h2>3. Static Rule &amp; Reference Updates</h2>
+      <p>
+        Both applications may periodically fetch static, read-only JSON configuration files (such as updated speed-tier reference tables or elemental statistics) over HTTPS. These requests do not transmit personal identifiers or screen data.
+      </p>
 
-    <h2>4. Data Sharing &amp; Third-Party Trackers</h2>
-    <p>
-      We do not sell, rent, or trade user data. ChampLens contains no third-party advertising SDKs or behavioral tracking pixels.
-    </p>
+      <h2>4. Data Sharing &amp; Third-Party Trackers</h2>
+      <p>
+        We do not sell, rent, or trade user data. ChampLens applications contain no third-party advertising SDKs, analytics trackers, or behavioral profiling pixels.
+      </p>
 
-    <h2>5. Your Rights &amp; Data Deletion</h2>
-    <p>
-      You may revoke screen capture or overlay permissions at any time via Android System Settings, or uninstall the app to erase all locally cached settings. To deactivate devices linked to your license key or request deletion of support correspondence, visit the Polar Customer Portal from your receipt email or contact us directly.
-    </p>
+      <h2>5. Your Rights &amp; Data Deletion</h2>
+      <p>
+        You may revoke Android screen capture or overlay permissions at any time in Android System Settings, disconnect any USB/capture source on Windows, or uninstall the software to erase all locally cached preferences. To deactivate devices linked to your license key or request deletion of support correspondence, visit the <a href="https://polar.sh/champlens/portal" data-portal-link>Polar Customer Portal</a> or contact us directly.
+      </p>
 
-    <h2>6. Contact Us</h2>
-    <p>
-      If you have any questions about this Privacy Policy, please contact us at:
-      <a href="mailto:jpkiwihe5611@gmail.com" data-support-email>jpkiwihe5611@gmail.com</a>.
-    </p>
+      <h2>6. Contact Us</h2>
+      <p>
+        If you have any questions about this Privacy Policy, please contact us at:
+        <a href="mailto:jpkiwihe5611@gmail.com" data-support-email>jpkiwihe5611@gmail.com</a>.
+      </p>
+    </div>
   </main>
 
   <footer>
@@ -72,6 +81,7 @@
         <a href="index.html">Home</a>
         <a href="terms.html">Terms of Service</a>
         <a href="refund.html">Refund Policy</a>
+        <a href="https://polar.sh/champlens/portal" data-portal-link>Customer Portal</a>
       </div>
     </div>
   </footer>

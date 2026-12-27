@@ -3,26 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ChampLens — On-Device Tactical Matchup Overlay for Android</title>
-  <meta name="description" content="ChampLens is a privacy-first, 100% on-device Android screen overlay utility for real-time turn-based strategy matchup calculation, speed tiers, and resistance charts." />
+  <title>ChampLens — Strategy Analytics Toolbox, Android Overlay &amp; Desktop Companion</title>
+  <meta name="description" content="ChampLens is a privacy-first turn-based strategy calculator toolbox with an Android floating overlay and a Windows USB mirroring / capture card desktop companion. One universal Pro key activates up to 2 devices." />
   <link rel="stylesheet" href="styles.css" />
   <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
   <script src="i18n.js" defer></script>
 </head>
 <body>
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
-        <span class="brand-icon">CL</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="url(#clGrad)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <defs>
+              <linearGradient id="clGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#58dcc4" />
+                <stop offset="1" stop-color="#55befc" />
+              </linearGradient>
+            </defs>
+            <circle cx="11" cy="11" r="6.5" />
+            <circle cx="11" cy="11" r="2.2" fill="#58dcc4" stroke="none" />
+            <path d="M16.2 16.2L20.5 20.5" />
+            <path d="M11 2v2M11 18v2M2 11h2M18 11h2" stroke-opacity="0.55" />
+          </svg>
+        </span>
         <span>ChampLens</span>
       </a>
-      <nav class="nav-links">
-        <a href="#features" data-i18n="nav.features">Features</a>
-        <a href="#privacy-design" data-i18n="nav.privacyDesign">On-Device Safety</a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#ecosystem" data-i18n="nav.ecosystem">Dual Platforms</a>
+        <a href="#calculators" data-i18n="nav.calculators">Calculators</a>
+        <a href="#workflow" data-i18n="nav.workflow">How It Works</a>
+        <a href="#compare" data-i18n="nav.compare">Compare</a>
         <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
         <a href="#faq" data-i18n="nav.faq">FAQ</a>
-        <a href="https://polar.sh/champlens/portal" data-portal-link data-i18n="nav.manageLicense">Manage License</a>
+        <a href="https://polar.sh/champlens/portal" data-portal-link class="nav-portal" data-i18n="nav.manageLicense">Manage License</a>
       </nav>
+
       <div class="nav-actions">
         <select id="lang-switcher" class="lang-select" aria-label="Select Language">
           <option value="en">English</option>
@@ -31,178 +49,906 @@
           <option value="fr">Français</option>
           <option value="es">Español</option>
         </select>
-        <a href="#pricing" class="btn btn-primary btn-sm" data-i18n="nav.cta">Get Pro — $9.90</a>
+        <a href="#pricing" class="btn btn-primary btn-sm nav-cta-desktop" data-i18n="nav.cta">Get Pro — $9.90</a>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="mobile-menu">
+      <div class="mobile-menu-links">
+        <a href="#ecosystem" data-i18n="nav.ecosystem">Dual Platforms</a>
+        <a href="#calculators" data-i18n="nav.calculators">Calculators</a>
+        <a href="#workflow" data-i18n="nav.workflow">How It Works</a>
+        <a href="#compare" data-i18n="nav.compare">Compare</a>
+        <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="https://polar.sh/champlens/portal" data-portal-link data-i18n="nav.manageLicense">Manage License</a>
+        <a href="https://buy.polar.sh/polar_cl_zXC95QsPSsngX0DfcpVqW9rTpdHmJ8KFpxDQZ45v2Bd" data-checkout-link data-i18n="nav.cta">Get Pro — $9.90</a>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <div class="hero">
-      <div>
-        <span class="badge" data-i18n="hero.badge">Android Utility · 100% Local On-Device Vision</span>
-        <h1 data-i18n="hero.title">Instant Tactical Matchups &amp; Speed Tiers in One Tap.</h1>
-        <p class="lead" data-i18n="hero.lead">
-          ChampLens adds a lightweight floating overlay to your Android device. Tap once during team preview to run local OCR &amp; visual recognition and view type resistances, speed benchmarks, and lead synergy in under 1.5 seconds.
-        </p>
-        <div class="hero-actions">
-          <a href="https://buy.polar.sh/polar_cl_zXC95QsPSsngX0DfcpVqW9rTpdHmJ8KFpxDQZ45v2Bd" data-checkout-link class="btn btn-primary" data-i18n="hero.buyBtn">
-            Buy Pro v1.x License — $9.90
-          </a>
-          <a href="#pricing" data-apk-link class="btn btn-secondary" data-i18n="hero.tryBtn">
-            Try Free Starter Edition
-          </a>
+  <main>
+    <!-- HERO -->
+    <div class="hero-wrap">
+      <div class="container hero">
+        <div class="hero-copy">
+          <span class="badge-pill">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.badge">Cross-Platform Strategy Analytics · 100% Local Processing</span>
+          </span>
+          <h1 data-i18n-html="hero.title">Precision Matchup Math, Speed Tiers &amp; <span class="grad-text">Dual&#8209;Screen Companion.</span></h1>
+          <p class="hero-lead" data-i18n="hero.lead">
+            ChampLens is a turn-based strategy calculator toolbox built for both mobile and desk setups. Run a lightweight floating overlay on Android or plug your phone or console via USB mirroring / HDMI capture card into the Windows Desktop Companion for full 6v6 coverage matrices, damage ranges, and speed-control ladders.
+          </p>
+          <div class="hero-terms" data-i18n-html="hero.terms">
+            <strong>One Universal Key · $9.90 One-Time (v1.x)</strong>
+            <span>Unlocks Android Overlay &amp; Desktop Companion across up to 2 devices. No monthly subscription.</span>
+          </div>
+          <div class="hero-actions">
+            <a href="https://buy.polar.sh/polar_cl_zXC95QsPSsngX0DfcpVqW9rTpdHmJ8KFpxDQZ45v2Bd" data-checkout-link class="btn btn-primary" data-i18n="hero.buyBtn">
+              Buy Universal Pro Key — $9.90
+            </a>
+            <a href="#pricing" class="btn btn-secondary" data-i18n="hero.tryBtn">
+              Try Free Starter Edition
+            </a>
+            <a href="#compare" class="btn btn-ghost" data-i18n="hero.compareBtn">
+              Compare Free vs. Pro &darr;
+            </a>
+          </div>
+          <div class="hero-trust-grid">
+            <div class="trust-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span data-i18n="hero.t1">100% Local RAM Vision</span>
+            </div>
+            <div class="trust-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span data-i18n="hero.t2">Zero Cloud Uploads</span>
+            </div>
+            <div class="trust-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="14" height="10" rx="2"/><rect x="16" y="8" width="6" height="12" rx="1.5"/></svg>
+              <span data-i18n="hero.t3">Android + Windows PC Included</span>
+            </div>
+            <div class="trust-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              <span data-i18n="hero.t4">14-Day Refund Guarantee</span>
+            </div>
+          </div>
         </div>
-        <p class="hero-note" data-i18n="hero.note">
-          One-time purchase for v1.x · Activates up to 2 Android devices · Instant license delivery via Polar
-        </p>
-      </div>
 
-      <div class="mockup-card" aria-label="ChampLens Floating Overlay UI Preview">
-        <div class="mockup-header">
-          <span data-i18n-html="mockup.headerTitle"><strong>ChampLens Overlay</strong> · 1.1s Local Scan</span>
-          <span class="status-pill" data-i18n="mockup.ramPill">ON-DEVICE RAM ONLY</span>
-        </div>
-        <div class="roster-row">
-          <div>
-            <span class="unit-title" data-i18n="mockup.slot1Name">Slot 1 · Solar Wyvern</span>
-            <div class="unit-tags">
-              <span class="tag tag-fire" data-i18n="mockup.tagFire">Fire</span>
-              <span class="tag tag-wind" data-i18n="mockup.tagWind">Wind</span>
+        <div class="hero-visual">
+          <div class="hero-console" aria-label="ChampLens Dual-Platform Architecture Summary">
+            <div class="console-topbar">
+              <div class="console-title">
+                <span class="console-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span data-i18n="heroCard.title">ChampLens v1.x Suite</span>
+              </div>
+              <span class="live-pill" data-i18n="heroCard.pill">Local Engine</span>
             </div>
-          </div>
-          <div class="spd-metric">
-            <div class="spd-fast">SPD 167 (+12)</div>
-            <div data-i18n="mockup.slot1Weak">Weak: Rock 4x · Water 2x</div>
-          </div>
-        </div>
-        <div class="roster-row">
-          <div>
-            <span class="unit-title" data-i18n="mockup.slot2Name">Slot 2 · Iron Sentinel</span>
-            <div class="unit-tags">
-              <span class="tag tag-steel" data-i18n="mockup.tagSteel">Steel</span>
+
+            <div class="hero-platform-stack">
+              <button type="button" class="platform-mini-card active" data-jump-mode="android">
+                <span class="pm-left">
+                  <span class="pm-icon" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+                  </span>
+                  <span>
+                    <span class="pm-title" data-i18n="heroCard.androidTitle">Android Floating Overlay</span>
+                    <span class="pm-sub" data-i18n="heroCard.androidSub">MediaProjection single-frame · Edge-docked card</span>
+                  </span>
+                </span>
+                <span class="pm-metric" data-i18n="heroCard.androidMetric">~1.1s</span>
+              </button>
+
+              <button type="button" class="platform-mini-card" data-jump-mode="desktop">
+                <span class="pm-left">
+                  <span class="pm-icon pc" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                  </span>
+                  <span>
+                    <span class="pm-title" data-i18n="heroCard.pcTitle">Desktop USB / Capture Companion</span>
+                    <span class="pm-sub" data-i18n="heroCard.pcSub">6v6 matchup desk · Damage matrix &amp; speed ladder</span>
+                  </span>
+                </span>
+                <span class="pm-metric" data-i18n="heroCard.pcMetric">6v6</span>
+              </button>
             </div>
-          </div>
-          <div class="spd-metric">
-            <div class="spd-warn" data-i18n="mockup.slot2Spd">SPD 134 (Tie Risk)</div>
-            <div data-i18n="mockup.slot2Weak">Weak: Fire 2x · Ground 2x</div>
-          </div>
-        </div>
-        <div class="roster-row" style="margin-bottom: 0;">
-          <div>
-            <span class="unit-title" data-i18n="mockup.slot3Name">Slot 3 · Tidal Stag</span>
-            <div class="unit-tags">
-              <span class="tag tag-water" data-i18n="mockup.tagWater">Water</span>
+
+            <div class="universal-key-banner">
+              <div>
+                <span class="uk-label" data-i18n="heroCard.keyLabel">Universal License Key</span>
+                <span class="uk-value" data-i18n="heroCard.keySub">2 active devices · Self-service swap via Polar</span>
+              </div>
+              <span class="uk-code">CLI-XXXX</span>
             </div>
-          </div>
-          <div class="spd-metric">
-            <div class="spd-fast" data-i18n="mockup.slot3Spd">SPD 152 (Tailwind: 304)</div>
-            <div data-i18n="mockup.slot3Weak">Weak: Electric 2x · Grass 2x</div>
+
+            <div class="hero-metrics-bar">
+              <div class="metric-box">
+                <span class="metric-num">$9.90</span>
+                <span class="metric-cap" data-i18n="heroCard.m1">One-Time v1.x</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-num">0 KB</span>
+                <span class="metric-cap" data-i18n="heroCard.m2">Images Uploaded</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-num">2x</span>
+                <span class="metric-cap" data-i18n="heroCard.m3">Device Seats</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
 
-    <section id="features">
-      <div class="section-header">
-        <h2 data-i18n="features.title">Built for Fast Turn-Based Strategy Decisions</h2>
-        <p data-i18n="features.sub">Designed specifically for mobile players who want desktop-grade calculator insights without switching apps mid-match.</p>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <h3 data-i18n="features.f1Title">One-Tap Floating Overlay</h3>
-          <p data-i18n="features.f1Desc">Stays docked unobtrusively at the screen edge with touch-passthrough enabled so it never blocks your controls. Tap to expand, tap to collapse.</p>
+    <!-- INTERACTIVE DUAL-PLATFORM WORKBENCH -->
+    <section id="ecosystem" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="eco.eyebrow">Interactive Preview</span>
+          <h2 data-i18n="eco.title">Two Form Factors. One Calculation Engine.</h2>
+          <p data-i18n="eco.sub">Switch between the compact Android Floating Overlay and the full-width Windows Desktop Companion. Toggle live field modifiers below to test real-time speed recalculations.</p>
         </div>
-        <div class="card">
-          <h3 data-i18n="features.f2Title">Speed Tier &amp; Field Toggles</h3>
-          <p data-i18n="features.f2Desc">Compare base, invested, Scarf, Tailwind, and Trick Room speed benchmarks side-by-side against your imported roster paste.</p>
+
+        <div class="mode-tabs-wrap">
+          <div class="mode-tabs" role="tablist" aria-label="ChampLens Platform Preview Mode">
+            <button type="button" class="mode-tab active" role="tab" aria-selected="true" data-mode="android">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+              <span data-i18n="eco.tabAndroid">Android Floating Overlay</span>
+            </button>
+            <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="desktop">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              <span data-i18n="eco.tabDesktop">PC USB / Capture Card Desk</span>
+            </button>
+          </div>
         </div>
-        <div class="card">
-          <h3 data-i18n="features.f3Title">1-Second Manual Quick-Fix</h3>
-          <p data-i18n="features.f3Desc">Unusual aspect ratio or glare? Tap any detected slot in the overlay to override it in one second or adjust your screen ROI calibration frame.</p>
+
+        <div class="workbench-shell">
+          <div class="workbench-toolbar">
+            <span class="tb-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#58dcc4" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              <span data-i18n="eco.toolbarLabel">Interactive Speed-Condition Simulator:</span>
+            </span>
+            <div class="field-toggles" role="group" aria-label="Speed modifiers">
+              <button type="button" class="field-btn active" data-field="base" data-i18n="field.base">Base</button>
+              <button type="button" class="field-btn" data-field="scarf" data-i18n="field.scarf">Speed Item (1.5×)</button>
+              <button type="button" class="field-btn" data-field="tailwind" data-i18n="field.tailwind">Tailwind (2×)</button>
+              <button type="button" class="field-btn" data-field="trickroom" data-i18n="field.trickroom">Trick Room</button>
+            </div>
+          </div>
+
+          <!-- TAB 1: ANDROID FLOATING OVERLAY -->
+          <div class="tab-panel active" data-panel="android" role="tabpanel">
+            <div class="android-showcase">
+              <div class="phone-frame" aria-label="Android Landscape Floating Overlay Mockup">
+                <div class="phone-screen">
+                  <span class="phone-camera-dot" aria-hidden="true"></span>
+                  <div class="floating-edge-pill">
+                    <span class="badge-dot" aria-hidden="true"></span>
+                    <span id="android-field-state" data-i18n="field.baseShort">Base Speeds</span>
+                  </div>
+
+                  <div class="abstract-arena">
+                    <span class="arena-badge" data-i18n="eco.andArena">Team Preview · Local ROI</span>
+                    <div class="arena-slots">
+                      <div class="arena-slot"><strong>S1</strong><span data-i18n="eco.andScan">Scanned</span></div>
+                      <div class="arena-slot"><strong>S2</strong><span data-i18n="eco.andScan">Scanned</span></div>
+                      <div class="arena-slot"><strong>S3</strong><span data-i18n="eco.andScan">Scanned</span></div>
+                      <div class="arena-slot"><strong>S4</strong><span data-i18n="eco.andTap">Tap Fix</span></div>
+                    </div>
+                  </div>
+
+                  <div class="overlay-panel">
+                    <div class="overlay-head">
+                      <span data-i18n-html="mockup.headerTitle"><strong>ChampLens Overlay</strong> · 1.1s Local Scan</span>
+                      <span class="mono" style="color: var(--soft);">REF 152</span>
+                    </div>
+
+                    <div class="overlay-slot">
+                      <div>
+                        <span class="os-name" data-i18n="foe.drake">Slot 1 · Obsidian Drake</span>
+                        <div class="os-tags">
+                          <span class="tag tag-fire" data-i18n="tag.fire">Fire</span>
+                          <span class="tag tag-wind" data-i18n="tag.wind">Wind</span>
+                        </div>
+                      </div>
+                      <div class="os-right">
+                        <span id="and-slot1-spd" class="os-spd spd-warn">SPD 155</span>
+                        <span class="os-weak" data-i18n="mockup.slot1Weak">Weak: Rock 4x · Water 2x</span>
+                      </div>
+                    </div>
+
+                    <div class="overlay-slot">
+                      <div>
+                        <span class="os-name" data-i18n="foe.owl">Slot 2 · Frost Owl</span>
+                        <div class="os-tags">
+                          <span class="tag tag-ice" data-i18n="tag.ice">Ice</span>
+                          <span class="tag tag-wind" data-i18n="tag.wind">Wind</span>
+                        </div>
+                      </div>
+                      <div class="os-right">
+                        <span id="and-slot2-spd" class="os-spd spd-fast">SPD 134</span>
+                        <span class="os-weak" data-i18n="mockup.slot2Weak">Weak: Rock 4x · Fire 2x</span>
+                      </div>
+                    </div>
+
+                    <div class="overlay-slot">
+                      <div>
+                        <span class="os-name" data-i18n="foe.serpent">Slot 3 · Coral Serpent</span>
+                        <div class="os-tags">
+                          <span class="tag tag-water" data-i18n="tag.water">Water</span>
+                        </div>
+                      </div>
+                      <div class="os-right">
+                        <span id="and-slot3-spd" class="os-spd spd-fast">SPD 121</span>
+                        <span class="os-weak" data-i18n="mockup.slot3Weak">Weak: Electric 2x · Grass 2x</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="showcase-notes">
+                <span class="eyebrow" style="margin-bottom: 6px;" data-i18n="eco.andEyebrow">Mobile On-the-Go</span>
+                <h3 data-i18n="eco.andTitle">Edge-Docked Overlay. Zero App Switching.</h3>
+                <p data-i18n="eco.andDesc">Ideal for pure mobile play. ChampLens docks as a translucent pill along the edge of your Android screen with touch-passthrough enabled so controls stay unobstructed.</p>
+                <ul class="check-points">
+                  <li data-i18n="eco.andL1">Explicit tap triggers single-frame Android MediaProjection capture</li>
+                  <li data-i18n="eco.andL2">Instant type resistances, speed comparisons, and lead-pair alerts</li>
+                  <li data-i18n="eco.andL3">Tap any detected slot to manually override in 1 second or adjust ROI</li>
+                  <li data-i18n="eco.andL4">Works 100% offline — templates &amp; formulas stay inside local storage</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: DESKTOP USB / CAPTURE CARD COMPANION -->
+          <div class="tab-panel" data-panel="desktop" role="tabpanel">
+            <div class="desktop-window" aria-label="Windows Desktop Companion 6v6 Matchup Desk Mockup">
+              <div class="win-chrome">
+                <span class="win-title">
+                  <span class="console-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span data-i18n="desk.winTitle">ChampLens Desktop Companion — 6v6 Matchup Desk</span>
+                </span>
+                <span class="win-source-pill" data-i18n="desk.sourcePill">USB-C / HDMI UVC · 60 FPS</span>
+              </div>
+
+              <div class="win-body">
+                <!-- Left Pane: Live Capture Preview + Damage Roll Estimator -->
+                <div class="desk-pane">
+                  <div class="desk-pane-title">
+                    <span data-i18n="desk.feedTitle">Live Video Feed &amp; 6-Slot ROI</span>
+                    <span class="mono" style="color: var(--brand);">1080p</span>
+                  </div>
+                  <div class="capture-preview-box">
+                    <div class="roi-grid" role="group" aria-label="Opponent Roster Selector">
+                      <button type="button" class="roi-cell selected" data-foe="drake">
+                        <span data-i18n="foe.drakeShort">Drake</span><small>SPD 155</small>
+                      </button>
+                      <button type="button" class="roi-cell" data-foe="owl">
+                        <span data-i18n="foe.owlShort">Owl</span><small>SPD 134</small>
+                      </button>
+                      <button type="button" class="roi-cell" data-foe="fox">
+                        <span data-i18n="foe.foxShort">Fox</span><small>SPD 172</small>
+                      </button>
+                      <button type="button" class="roi-cell" data-foe="golem">
+                        <span data-i18n="foe.golemShort">Golem</span><small>SPD 92</small>
+                      </button>
+                      <button type="button" class="roi-cell" data-foe="serpent">
+                        <span data-i18n="foe.serpentShort">Serpent</span><small>SPD 121</small>
+                      </button>
+                      <button type="button" class="roi-cell" data-foe="raven">
+                        <span data-i18n="foe.ravenShort">Raven</span><small>SPD 184</small>
+                      </button>
+                    </div>
+                    <div class="capture-caption" data-i18n="desk.clickHint">Click any opponent slot above to inspect resistance &amp; KO bracket</div>
+                  </div>
+
+                  <div class="ko-card">
+                    <div class="ko-head">
+                      <span><strong data-i18n="unit.wyvern">Solar Wyvern</strong> &rarr; <span id="ko-target">Obsidian Drake</span></span>
+                      <span id="ko-range" class="ko-range">79.4% – 93.8%</span>
+                    </div>
+                    <div class="ko-bar-track">
+                      <div id="ko-bar-fill" class="ko-bar-fill" style="width: 84%;"></div>
+                    </div>
+                    <div class="ko-meta">
+                      <span id="ko-note" data-i18n="ko.drakeNote">Guaranteed 2HKO · Spread Adjusted</span>
+                      <span class="mono" data-i18n="desk.offlineCalc">LOCAL MATH</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right Pane: 6v6 Inspector + Live Sorted Speed Ladder -->
+                <div class="desk-pane">
+                  <div class="desk-pane-title">
+                    <span data-i18n="desk.matrixTitle">Resistance Matrix &amp; Live Speed Ladder</span>
+                    <span class="mono" style="color: var(--gold);">PRO 6v6</span>
+                  </div>
+
+                  <div class="matrix-subgrid">
+                    <div class="inspect-box">
+                      <span class="desk-pane-title" style="margin-bottom: 6px;" data-i18n="desk.inspLabel">Selected Target</span>
+                      <div class="inspect-name">
+                        <span id="insp-name">Obsidian Drake</span>
+                        <span id="insp-spd" class="mono" style="font-size: 0.74rem; color: var(--brand);">SPD 155</span>
+                      </div>
+                      <div id="insp-types" class="os-tags"></div>
+                      <div id="insp-mults" class="mult-row"></div>
+                    </div>
+
+                    <div class="inspect-box">
+                      <span class="desk-pane-title" style="margin-bottom: 6px;" data-i18n="desk.covLabel">Preset Coverage Alert</span>
+                      <div style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 6px;" data-i18n="desk.covText">
+                        Shared vulnerability detected across 2 lead candidates.
+                      </div>
+                      <div class="mult-row">
+                        <span class="mult-chip mult-4x" data-i18n="mult.rock4x">Rock 4x</span>
+                        <span class="mult-chip mult-2x" data-i18n="mult.water2x">Water 2x</span>
+                        <span class="mult-chip mult-res" data-i18n="desk.safePivot">Safe Pivot: Stag</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="desk-pane-title" style="margin-bottom: 7px;">
+                    <span data-i18n="desk.ladderTitle">Dynamic Turn-Order Ladder (Toggles Apply to Ally Team)</span>
+                  </div>
+                  <div id="speed-ladder" class="speed-ladder"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="desk-foot-strip">
+              <span data-i18n-html="desk.footNote"><strong>Plug &amp; Play Connection:</strong> Mirror your smartphone via USB cable or connect any handheld console through a standard UVC / HDMI capture card. No rooting, modding, or cloud streaming required.</span>
+              <span class="plat-badge gold" data-i18n="desk.includedBadge">Included in Same $9.90 Pro Key</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="privacy-design">
-      <div class="section-header">
-        <h2 data-i18n="safety.title">Strict On-Device Visual Architecture</h2>
-        <p data-i18n="safety.sub">ChampLens acts strictly as a digital reference calculator—just like looking up a matchup chart on a second screen.</p>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <h3 data-i18n="safety.s1Title">No Memory or Packet Access</h3>
-          <p data-i18n-html="safety.s1Desc">Uses only standard Android <code>MediaProjection</code> single-frame capture when you explicitly tap the floating button. Zero packet sniffing, hooking, or process inspection.</p>
+    <!-- CALCULATOR TOOLBOX GRID -->
+    <section id="calculators" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="calc.eyebrow">Strategy Data Toolbox</span>
+          <h2 data-i18n="calc.title">Built Like a Serious Analytics Workstation</h2>
+          <p data-i18n="calc.sub">Beyond screen overlays, ChampLens packs the core calculators competitive turn-based strategists keep open during preparation and live play.</p>
         </div>
-        <div class="card">
-          <h3 data-i18n="safety.s2Title">Zero Cloud Image Uploads</h3>
-          <p data-i18n="safety.s2Desc">Every frame is analyzed locally in device RAM and immediately discarded. Screenshots are never saved to storage or uploaded to any server.</p>
-        </div>
-        <div class="card">
-          <h3 data-i18n="safety.s3Title">Works Offline Anywhere</h3>
-          <p data-i18n="safety.s3Desc">All recognition templates, elemental tables, and speed formulas live locally on your phone so calculations work reliably even on subway or airplane Wi-Fi.</p>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="card-tag dual" data-i18n="tag.dual">Both</span>
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            </span>
+            <h3 data-i18n="calc.c1Title">Resistance &amp; Coverage Matrix</h3>
+            <p data-i18n="calc.c1Desc">Compute stacked 4x, 2x, 0.5x, 0.25x, and immunity multipliers for single or dual-type rosters at a glance, flagging shared defensive holes instantly.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag dual" data-i18n="tag.dual">Both</span>
+            <span class="card-icon sky" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+            </span>
+            <h3 data-i18n="calc.c2Title">Speed-Tier &amp; Field Calculator</h3>
+            <p data-i18n="calc.c2Desc">Compare base, max-invested, speed-boost item, Tailwind, paralysis, and Trick Room turn order side-by-side against your imported roster.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag pc" data-i18n="tag.pc">Desktop</span>
+            <span class="card-icon gold" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </span>
+            <h3 data-i18n="calc.c3Title">Damage Roll &amp; KO Estimator</h3>
+            <p data-i18n="calc.c3Desc">Calculate exact damage ranges, OHKO / 2HKO thresholds, and spread-move modifiers across full 6v6 team sheets offline on your desktop screen.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag dual" data-i18n="tag.dual">Both</span>
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </span>
+            <h3 data-i18n="calc.c4Title">Roster Import &amp; Team Presets</h3>
+            <p data-i18n="calc.c4Desc">Paste standard plain-text team stat sheets to benchmark your exact speed investments, defensive spreads, and offensive coverage in seconds.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag mob" data-i18n="tag.android">Android</span>
+            <span class="card-icon gold" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M9 7h6M9 11h4"/></svg>
+            </span>
+            <h3 data-i18n="calc.c5Title">Anti-Misclick Floating Card</h3>
+            <p data-i18n="calc.c5Desc">Docked unobtrusively at the screen edge with touch-passthrough enabled. Tap to expand matchups in 1.1s; tap anywhere else to collapse instantly.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag pc" data-i18n="tag.pc">Desktop</span>
+            <span class="card-icon sky" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 9l3 3-3 3M13 15h4"/></svg>
+            </span>
+            <h3 data-i18n="calc.c6Title">USB / Capture Card Multi-Pane Desk</h3>
+            <p data-i18n="calc.c6Desc">View live video input beside full 6v6 opposing team cards, matchup heatmaps, and custom ROI presets for phones and console docks alike.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="pricing">
-      <div class="section-header">
-        <h2 data-i18n="pricing.title">Simple, Transparent Pricing</h2>
-        <p data-i18n="pricing.sub">Test device compatibility for free first, then unlock unlimited usage with a single one-time purchase. No recurring monthly subscriptions.</p>
-      </div>
-
-      <div class="pricing-grid">
-        <div class="price-card">
-          <div class="price-title" data-i18n="pricing.freeTitle">Starter Edition</div>
-          <div class="price-amount">$0</div>
-          <div class="price-sub" data-i18n="pricing.freeSub">Free forever · No credit card required</div>
-          <ul class="feature-list">
-            <li data-i18n="pricing.freeL1">3 free on-device team preview scans per day</li>
-            <li data-i18n="pricing.freeL2">Unlimited manual matchup &amp; speed calculator lookup</li>
-            <li data-i18n="pricing.freeL3">Standard roster text paste import</li>
-            <li data-i18n="pricing.freeL4">Multi-resolution ROI calibration tool</li>
-          </ul>
-          <a href="#pricing" data-apk-link class="btn btn-secondary" data-i18n="pricing.freeBtn">Download Android APK</a>
+    <!-- WORKFLOW & UNIVERSAL LICENSE DIAGRAM -->
+    <section id="workflow" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="wf.eyebrow">Simple 3-Step Workflow</span>
+          <h2 data-i18n="wf.title">From Setup to Live Analytics in Under Two Minutes</h2>
+          <p data-i18n="wf.sub">Zero accounts required to start calculating. Purchase once and activate across your phone and workstation with the exact same key.</p>
         </div>
 
-        <div class="price-card featured">
-          <div class="price-title" data-i18n="pricing.proTitle">ChampLens Pro (v1.x)</div>
-          <div class="price-amount"><span class="strike">$19.90</span>$9.90</div>
-          <div class="price-sub" data-i18n="pricing.proSub">Early-bird one-time purchase · Taxes calculated at checkout</div>
-          <ul class="feature-list">
-            <li><span data-i18n-html="pricing.proL1"><strong>Unlimited</strong> on-device floating overlay scans</span></li>
-            <li data-i18n="pricing.proL2">Full Doubles / Duo format synergy &amp; speed-control matrix</li>
-            <li data-i18n="pricing.proL3">Priority cloud meta-stat &amp; rule JSON updates</li>
-            <li><span data-i18n-html="pricing.proL4">Valid on up to <strong>2 Android devices</strong> simultaneously</span></li>
-            <li data-i18n="pricing.proL5">Self-service device unbinding via Polar Customer Portal</li>
-            <li data-i18n="pricing.proL6">All v1.x updates included + 14-day refund guarantee</li>
-          </ul>
-          <a href="https://buy.polar.sh/polar_cl_zXC95QsPSsngX0DfcpVqW9rTpdHmJ8KFpxDQZ45v2Bd" data-checkout-link class="btn btn-primary" data-i18n="pricing.proBtn">
-            Buy Pro License Key — $9.90
-          </a>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3 data-i18n="wf.s1Title">Choose Your Screen Setup</h3>
+            <p data-i18n="wf.s1Desc">Launch the Android overlay directly on your phone, or connect your phone via USB mirroring / console via HDMI capture card to the Windows Desktop Companion.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3 data-i18n="wf.s2Title">Run Local Single-Frame Analysis</h3>
+            <p data-i18n="wf.s2Desc">Tap to scan on Android or align the ROI preset on PC. Built-in templates compute resistances, speed lines, and damage estimates solely in local RAM.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3 data-i18n="wf.s3Title">Unlock Both With One Key</h3>
+            <p data-i18n-html="wf.s3Desc">Paste your Polar license key (<code>CLI-XXXX-...</code>) under Settings &rarr; Activate Pro on Android and/or Windows PC. Manage or unbind devices anytime.</p>
+          </div>
+        </div>
+
+        <div class="seat-diagram">
+          <div>
+            <h3 data-i18n="wf.seatTitle">One Universal License Key = Up to 2 Active Devices</h3>
+            <p data-i18n="wf.seatDesc">Mix and match Android phones, tablets, and Windows PCs freely. Upgrading hardware later? Deactivate the old device in one click via the Polar Customer Portal.</p>
+          </div>
+          <div class="seat-combos">
+            <span class="combo-chip"><strong>1</strong> <span data-i18n="wf.combo1">Android + 1 Windows PC</span></span>
+            <span class="combo-chip"><strong>2</strong> <span data-i18n="wf.combo2">Android Devices</span></span>
+            <span class="combo-chip"><strong>2</strong> <span data-i18n="wf.combo3">Windows PCs</span></span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="faq">
-      <div class="section-header">
-        <h2 data-i18n="faq.title">Frequently Asked Questions</h2>
+    <!-- PRIVACY & COMPLIANCE ARCHITECTURE -->
+    <section id="privacy-design" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="safety.eyebrow">Architecture &amp; Compliance</span>
+          <h2 data-i18n="safety.title">Strictly Visual, Local-Only Reference Software</h2>
+          <p data-i18n="safety.sub">ChampLens functions strictly as a digital strategy spreadsheet and calculator—never touching game files, memory, or network traffic.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            <h3 data-i18n="safety.s1Title">Standard OS APIs Only</h3>
+            <p data-i18n-html="safety.s1Desc">Android uses user-initiated <code>MediaProjection</code> single-frame capture. Windows reads standard USB mirroring windows or UVC/HDMI capture card video feeds. Zero packet sniffing, injection, or memory hooks.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon sky" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+            </span>
+            <h3 data-i18n="safety.s2Title">Zero Cloud Image Uploads</h3>
+            <p data-i18n="safety.s2Desc">Every video frame is analyzed locally inside volatile memory (RAM) and immediately discarded. Screenshots are never written to disk or transmitted to any remote server.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon gold" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            </span>
+            <h3 data-i18n="safety.s3Title">Offline Core Calculation</h3>
+            <p data-i18n="safety.s3Desc">Recognition templates, elemental multiplier matrices, and speed/damage formulas reside locally so both apps stay responsive even without Wi-Fi.</p>
+          </div>
+        </div>
       </div>
-      <div class="faq-list">
-        <div class="faq-item">
-          <h3 data-i18n="faq.q1">How do I receive and activate my Pro License Key?</h3>
-          <p data-i18n-html="faq.a1">Immediately after completing checkout via our Merchant of Record (Polar.sh), your unique license key (e.g., <code>CLI-XXXX-...</code>) is displayed on the confirmation screen and emailed to you. Open ChampLens on your Android device, go to Settings &rarr; Activate Pro, and paste your key.</p>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="pricing.eyebrow">Plans &amp; Pricing</span>
+          <h2 data-i18n="pricing.title">One Honest Price. No Monthly Subscriptions.</h2>
+          <p data-i18n="pricing.sub">Verify device and capture-card compatibility for free first, then unlock unlimited Android Overlay &amp; Windows Desktop Companion features with a single v1.x purchase.</p>
         </div>
-        <div class="faq-item">
-          <h3 data-i18n="faq.q2">What if I buy a new Android phone later?</h3>
-          <p data-i18n="faq.a2">Each Pro license key allows up to 2 active devices at once. When you switch phones, simply open the Polar Customer Portal link in your receipt email to deactivate your old device in one click, then activate your new phone.</p>
+
+        <div class="plan-grid">
+          <article class="plan-card">
+            <header>
+              <p class="eyebrow eyebrow-free" data-i18n="pricing.freeEyebrow">Free Forever · Test First</p>
+              <div class="plan-name" data-i18n="pricing.freeTitle">Starter Edition</div>
+              <div class="plan-price">
+                <span class="plan-amount">$0</span>
+                <span class="plan-period" data-i18n="pricing.freePeriod">forever</span>
+              </div>
+              <p class="plan-price-note" data-i18n="pricing.freeSub">No account or credit card required</p>
+            </header>
+
+            <div class="platform-badges-row">
+              <span class="plat-badge" data-i18n="plat.android">Android App</span>
+              <span class="plat-badge" data-i18n="plat.windows">Windows Companion</span>
+            </div>
+
+            <ul class="plan-list">
+              <li data-i18n="pricing.freeL1">3 free on-device team preview scans per day (Android &amp; PC)</li>
+              <li data-i18n="pricing.freeL2">Unlimited manual type resistance &amp; speed-tier calculators</li>
+              <li data-i18n="pricing.freeL3">Basic damage range estimator &amp; plain-text roster import</li>
+              <li data-i18n="pricing.freeL4">USB mirroring &amp; capture card preview check before upgrading</li>
+              <li data-i18n="pricing.freeL5">Multi-resolution ROI calibration &amp; 1-sec manual slot override</li>
+            </ul>
+
+            <a href="#requirements" data-apk-link data-apk-mode="anchor" class="btn btn-secondary btn-block" data-i18n="pricing.freeBtn">View Installers &amp; Requirements</a>
+            <p class="plan-foot" data-i18n="pricing.freeFoot">Confirm your phone or capture card works smoothly before buying.</p>
+          </article>
+
+          <article class="plan-card plan-card-featured">
+            <span class="plan-flag" data-i18n="pricing.proFlag">Best Value · 2-Device Universal Key</span>
+            <header>
+              <p class="eyebrow eyebrow-pro" data-i18n="pricing.proEyebrow">Early-Bird One-Time Buyout</p>
+              <div class="plan-name" data-i18n="pricing.proTitle">ChampLens Universal Pro (v1.x)</div>
+              <div class="plan-price">
+                <span class="plan-strike">$19.90</span>
+                <span class="plan-amount">$9.90</span>
+                <span class="plan-period" data-i18n="pricing.proPeriod">one-time</span>
+              </div>
+              <p class="plan-price-note" data-i18n="pricing.proSub">Taxes / VAT calculated at checkout · No recurring renewal</p>
+            </header>
+
+            <div class="platform-badges-row">
+              <span class="plat-badge gold" data-i18n="plat.android">Android App</span>
+              <span class="plat-badge gold" data-i18n="plat.windows">Windows Companion</span>
+              <span class="plat-badge gold" data-i18n="plat.twoDevices">Up to 2 Devices</span>
+            </div>
+
+            <ul class="plan-list">
+              <li><span data-i18n-html="pricing.proL1"><strong>Unlimited</strong> local scans on Android Overlay &amp; PC Companion</span></li>
+              <li data-i18n="pricing.proL2">Full 6v6 Desktop matchup heatmap, KO odds &amp; speed ladder</li>
+              <li data-i18n="pricing.proL3">Doubles / Duo lead synergy &amp; shared-weakness alerting</li>
+              <li data-i18n="pricing.proL4">Priority static meta-stat &amp; rule JSON dataset updates</li>
+              <li><span data-i18n-html="pricing.proL5">One key activates up to <strong>2 devices</strong> (Android &amp; PC mix-and-match)</span></li>
+              <li class="bonus" data-i18n="pricing.proL6">Self-service unbinding via Polar Portal + all v1.x updates + 14-day refund</li>
+            </ul>
+
+            <a href="https://buy.polar.sh/polar_cl_zXC95QsPSsngX0DfcpVqW9rTpdHmJ8KFpxDQZ45v2Bd" data-checkout-link class="btn btn-primary btn-block" data-i18n="pricing.proBtn">
+              Buy Universal Pro Key — $9.90
+            </a>
+            <p class="plan-foot" data-i18n="pricing.proFoot">Instant key delivery by email via Merchant of Record (Polar.sh / Stripe).</p>
+          </article>
         </div>
-        <div class="faq-item">
-          <h3 data-i18n="faq.q3">What Android versions are supported?</h3>
-          <p data-i18n="faq.a3">ChampLens supports Android 10 (API 29) and newer, including Android 14/15/16 split-screen, punch-hole displays, and tablets.</p>
+
+        <div class="pricing-notes-bar">
+          <div class="pnote-item">
+            <strong data-i18n="pnote.1Title">Merchant of Record: Polar.sh</strong>
+            <span data-i18n="pnote.1Desc">Secure card, Apple Pay &amp; regional VAT/tax invoicing handled via Polar &amp; Stripe.</span>
+          </div>
+          <div class="pnote-item">
+            <strong data-i18n="pnote.2Title">Pay Once vs. Monthly Fees</strong>
+            <span data-i18n="pnote.2Desc">Costs less than ~1 month of typical $9/mo companion subscriptions, covering all v1.x updates.</span>
+          </div>
+          <div class="pnote-item">
+            <strong data-i18n="pnote.3Title">14-Day Refund Protection</strong>
+            <span data-i18n="pnote.3Desc">Unresolved device or capture-card compatibility issues qualify for a full refund within 14 days.</span>
+          </div>
         </div>
-        <div class="faq-item">
-          <h3 data-i18n="faq.q4">What if ChampLens doesn't work properly on my phone?</h3>
-          <p><span data-i18n="faq.a4Prefix">We encourage trying the Free Starter quota first. In addition, every Pro purchase is backed by our 14-day compatibility refund policy—just contact </span><a href="mailto:jpkiwihe5611@gmail.com" data-support-email>jpkiwihe5611@gmail.com</a><span data-i18n="faq.a4Suffix"> with your order email.</span></p>
+      </div>
+    </section>
+
+    <!-- DETAILED FREE VS PRO FEATURE MATRIX TABLE -->
+    <section id="compare" class="section">
+      <div class="container">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow" data-i18n="cmp.eyebrow">Feature Comparison</span>
+            <h2 data-i18n="cmp.title">What Each Edition Includes</h2>
+          </div>
+          <p data-i18n="cmp.sub">Everything in Free stays free forever. Upgrading with one universal key removes scan limits and unlocks full 6v6 tactical desk workflows across both platforms.</p>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="tool-table">
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="cmp.colFeature">Capability / Module</th>
+                <th scope="col" class="col-tier" data-i18n="cmp.colFree">Starter (Free)</th>
+                <th scope="col" class="col-tier col-pro" data-i18n="cmp.colPro">Universal Pro ($9.90)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Group 1: Core Calculators -->
+              <tr class="tool-section-row">
+                <th colspan="3" data-i18n="cmp.g1">Core Strategy Calculators (Offline Engine)</th>
+              </tr>
+              <tr>
+                <td>
+                  <span data-i18n="cmp.r1Name">Elemental Resistance &amp; Type Coverage Matrix</span>
+                  <span class="feat-sub" data-i18n="cmp.r1Sub">4x / 2x / 0.5x / 0.25x / immunity stacking for single &amp; dual types</span>
+                </td>
+                <td class="tool-cell"><span class="tick" aria-label="Included">&#10003;</span></td>
+                <td class="tool-cell col-pro"><span class="tick" aria-label="Included">&#10003;</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-i18n="cmp.r2Name">Speed-Tier &amp; Field Modifier Calculator</span>
+                  <span class="feat-sub" data-i18n="cmp.r2Sub">Base, invested, speed item (1.5×), Tailwind (2×), and Trick Room</span>
+                </td>
+                <td class="tool-cell"><span class="tick" aria-label="Included">&#10003;</span></td>
+                <td class="tool-cell col-pro"><span class="tick" aria-label="Included">&#10003;</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-i18n="cmp.r3Name">Damage Range &amp; KO-Threshold Estimator</span>
+                  <span class="feat-sub" data-i18n="cmp.r3Sub">Single-target vs. full spread &amp; multi-modifier field calculations</span>
+                </td>
+                <td class="tool-cell"><span class="tool-limited" data-i18n="cmp.basic">Basic</span></td>
+                <td class="tool-cell col-pro"><span class="tool-pro-badge" data-i18n="cmp.fullMulti">Full Multi-Target</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-i18n="cmp.r4Name">Plain-Text Roster Paste Import &amp; Presets</span>
+                  <span class="feat-sub" data-i18n="cmp.r4Sub">Save multiple team configs for instant speed &amp; weakness comparison</span>
+                </td>
+                <td class="tool-cell"><span class="tool-limited" data-i18n="cmp.standard">Standard</span></td>
+                <td class="tool-cell col-pro"><span class="tool-pro-badge" data-i18n="cmp.unlimitedLib">Unlimited Library</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-i18n="cmp.r5Name">Static Rule &amp; Meta-Stat JSON Updates</span>
+                  <span class="feat-sub" data-i18n="cmp.r5Sub">Updated benchmark speed tiers &amp; balance tables</span>
+                </td>
+                <td class="tool-cell"><span class="tool-muted" data-i18n="cmp.monthly">Monthly</span></td>
+                <td class="tool-cell col-pro"><span class="tool-pro-badge" data-i18n="cmp.priority">Priority Hot-Updates</span></td>
+              </tr>
+
+              <!-- Group 2: Android App -->
+              <tr class="tool-section-row">
+                <th colspan="3" data-i18n="cmp.g2">Android Floating Overlay App</th>
+              </tr>
+              <tr>
+                <td>
+                  <span data-i18n="cmp.r6Name">Edge-Docked Touch-Passthrough Overlay</span>
+                  <span class="feat-sub" data-i18n="cmp.r6Sub">Stays minimized at screen edge; never blocks gameplay inputs</span>
+                </td>
+                <td class="tool-cell"><span class="tick" aria-label="Included">&#10003;</span></td>
+                <td class="tool-cell col-pro"><span class="tick" aria-label="Included">&#10003;</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-i18n="cmp.r7Name">ROI Calibration &amp; 1-Second Manual Slot Override</span>
+                  <span class="feat-sub" data-i18n="cmp.r7Sub">Supports punch-hole, foldable, split-screen, and tablet aspect ratios</span>
+                </td>
+                <td class="tool-cell"><span class="tick" aria-label="Included">&#10003;</span></td>
+                <td class="tool-cell col-pro"><span class="tick" aria-label="Included">&#10003;</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-i18n="cmp.r8Name">Local MediaProjection Team Preview Scans</span>
+                  <span class="feat-sub" data-i18n="cmp.r8Sub">100% RAM-only frame capture, instant discard</span>
+                </td>
+                <td class="tool-cell"><span class="tool-limited" data-i18n="cmp.3day">3 / day</span></td>
+                <td class="tool-cell col-pro"><span class="tool-pro-badge" data-i18n="cmp.unlimited">Unlimited</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-i18n="cmp.r9Name">Doubles / Duo Lead Synergy &amp; Alert Matrix</span>
+                  <span class="feat-sub" data-i18n="cmp.r9Sub">Flags shared weaknesses &amp; speed-control pairs automatically</span>
+                </td>
+                <td class="tool-cell"><span class="cross" aria-label="Not included">&#10007;</span></td>
+                <td class="tool-cell col-pro"><span class="tick" aria-label="Included">&#10003;</span></td>
+              </tr>
+
+              <!-- Group 3: Windows Desktop Companion -->
+              <tr class="tool-section-row">
+                <th colspan="3" data-i18n="cmp.g3">Windows Desktop Companion (USB Mirroring &amp; Capture Card)</th>
+              </tr>
+              <tr>
+                <td>
+                  <span data-i18n="cmp.r10Name">USB Phone Mirroring &amp; UVC / HDMI Capture Feed</span>
+                  <span class="feat-sub" data-i18n="cmp.r10Sub">Preview smartphone or console output directly on your PC monitor</span>
+                </td>
+                <td class="tool-cell"><span class="tick" aria-label="Included">&#10003;</span></td>
+                <td class="tool-cell col-pro"><span class="tick" aria-label="Included">&#10003;</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-i18n="cmp.r11Name">Full 6v6 Matchup Overview &amp; Resistance Heatmap</span>
+                  <span class="feat-sub" data-i18n="cmp.r11Sub">Side-by-side roster grid with clickable target inspection</span>
+                </td>
+                <td class="tool-cell"><span class="tool-limited" data-i18n="cmp.basic">Basic</span></td>
+                <td class="tool-cell col-pro"><span class="tool-pro-badge" data-i18n="cmp.fullDesk">Full 6v6 Desk</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-i18n="cmp.r12Name">Live Real-Time Team Preview Recognition</span>
+                  <span class="feat-sub" data-i18n="cmp.r12Sub">Reads opposing slots locally from your mirrored or capture feed</span>
+                </td>
+                <td class="tool-cell"><span class="tool-limited" data-i18n="cmp.3day">3 / day</span></td>
+                <td class="tool-cell col-pro"><span class="tool-pro-badge" data-i18n="cmp.unlimited">Unlimited</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-i18n="cmp.r13Name">Dynamic Turn-Order &amp; Speed-Control Board</span>
+                  <span class="feat-sub" data-i18n="cmp.r13Sub">Live-sorted ladder reacting to Scarf, Tailwind &amp; Trick Room toggles</span>
+                </td>
+                <td class="tool-cell"><span class="cross" aria-label="Not included">&#10007;</span></td>
+                <td class="tool-cell col-pro"><span class="tick" aria-label="Included">&#10003;</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-i18n="cmp.r14Name">Session Matchup Snapshots &amp; Export Notes</span>
+                  <span class="feat-sub" data-i18n="cmp.r14Sub">Save local text logs of completed sets for post-match review</span>
+                </td>
+                <td class="tool-cell"><span class="cross" aria-label="Not included">&#10007;</span></td>
+                <td class="tool-cell col-pro"><span class="tick" aria-label="Included">&#10003;</span></td>
+              </tr>
+
+              <!-- Group 4: Licensing -->
+              <tr class="tool-section-row">
+                <th colspan="3" data-i18n="cmp.g4">Licensing &amp; Ownership</th>
+              </tr>
+              <tr>
+                <td data-i18n="cmp.r15Name">Billing Model</td>
+                <td class="tool-cell"><span class="tool-muted" data-i18n="cmp.freeForever">$0 forever</span></td>
+                <td class="tool-cell col-pro"><span class="tool-pro-badge" data-i18n="cmp.oneTime">$9.90 One-Time (v1.x)</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp.r16Name">Universal Cross-Platform Device Seats</td>
+                <td class="tool-cell"><span class="tool-muted">—</span></td>
+                <td class="tool-cell col-pro" data-i18n="cmp.2devices">Up to 2 Devices (Any Mix)</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp.r17Name">Self-Service Device Unbinding (Polar Portal)</td>
+                <td class="tool-cell"><span class="tool-muted">—</span></td>
+                <td class="tool-cell col-pro"><span class="tick" aria-label="Included">&#10003;</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp.r18Name">14-Day Compatibility Refund Guarantee</td>
+                <td class="tool-cell"><span class="tool-muted">—</span></td>
+                <td class="tool-cell col-pro"><span class="tick" aria-label="Included">&#10003;</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SYSTEM REQUIREMENTS & DOWNLOAD ACCESS -->
+    <section id="requirements" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="req.eyebrow">System Compatibility</span>
+          <h2 data-i18n="req.title">Requirements &amp; Supported Connections</h2>
+          <p data-i18n="req.sub">Verify your device environment in seconds. Starter installers cover both platforms with zero upfront payment.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="req-card">
+            <div class="req-head">
+              <h3 data-i18n="req.andTitle">Android Floating Overlay App</h3>
+              <span class="plat-badge">APK · v1.x</span>
+            </div>
+            <ul class="req-list">
+              <li><span data-i18n="req.os">Operating System</span><span>Android 10 (API 29) – 16+</span></li>
+              <li><span data-i18n="req.perms">Permissions Used</span><span class="mono">MediaProjection · Overlay</span></li>
+              <li><span data-i18n="req.screen">Form Factors</span><span data-i18n="req.andScreens">Phones, Foldables, Tablets</span></li>
+              <li><span data-i18n="req.net">Internet Required?</span><span data-i18n="req.netVal">Only for activation &amp; optional JSON</span></li>
+            </ul>
+            <a href="mailto:jpkiwihe5611@gmail.com?subject=ChampLens%20Android%20Starter%20APK" data-apk-link class="btn btn-secondary btn-sm" data-i18n="req.andBtn">Request Early Android Starter Build</a>
+          </div>
+
+          <div class="req-card">
+            <div class="req-head">
+              <h3 data-i18n="req.pcTitle">Windows Desktop Companion</h3>
+              <span class="plat-badge gold">Win 64-bit · v1.x</span>
+            </div>
+            <ul class="req-list">
+              <li><span data-i18n="req.os">Operating System</span><span>Windows 10 / 11 (64-bit)</span></li>
+              <li><span data-i18n="req.inputs">Video Inputs</span><span data-i18n="req.pcInputs">USB Mirroring · UVC / HDMI Card</span></li>
+              <li><span data-i18n="req.res">Recommended Output</span><span>1080p / 720p (30 or 60 FPS)</span></li>
+              <li><span data-i18n="req.mem">Memory Footprint</span><span data-i18n="req.pcMem">8 GB RAM recommended</span></li>
+            </ul>
+            <a href="mailto:jpkiwihe5611@gmail.com?subject=ChampLens%20Desktop%20Companion%20Build" data-desktop-link class="btn btn-secondary btn-sm" data-i18n="req.pcBtn">Request Desktop Companion Build</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ ACCORDION -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="faq.eyebrow">FAQ</span>
+          <h2 data-i18n="faq.title">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span data-i18n="faq.q1">How do I receive and activate my Universal Pro License Key?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body" data-i18n-html="faq.a1">
+              Immediately after checkout via our Merchant of Record (Polar.sh), your unique license key (e.g., <code>CLI-XXXX-...</code>) appears on the confirmation page and is emailed to you. Open ChampLens on Android or Windows PC, go to Settings &rarr; Activate Pro, and paste the exact same key.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq.q2">Can one Pro key really activate both Android and Windows PC?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body" data-i18n="faq.a2">
+              Yes. Every ChampLens Pro key is cross-platform and grants up to 2 active device seats simultaneously—use 1 Android phone + 1 Windows PC, 2 Android devices, or 2 Windows PCs. No extra desktop add-on purchase is required.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq.q3">What if I upgrade my phone or reinstall Windows later?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body" data-i18n="faq.a3">
+              Simply open the Polar Customer Portal link from your receipt email (or click "Manage License" in the top bar) to deactivate an old device in one click, freeing up that seat immediately for your new phone or PC.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq.q4">How does the Desktop Companion read my phone or console screen?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body" data-i18n="faq.a4">
+              It reads standard video frames only—either a USB screen-mirroring window from your smartphone or a standard UVC/HDMI capture card connected to your handheld console. There is zero rooting, jailbreaking, packet sniffing, or game modification involved.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq.q5">Are any screenshots or match videos uploaded to your servers?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body" data-i18n="faq.a5">
+              Never. Both the Android app and Windows Desktop Companion analyze frames strictly locally in volatile RAM and discard them immediately after calculation. Only your license key and a non-sensitive device label contact Polar.sh when activating.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq.q6">What if ChampLens has compatibility issues on my device?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              <span data-i18n="faq.a6Prefix">We encourage testing the free daily Starter quota first. Every Pro purchase is also backed by a 14-day compatibility refund guarantee—email </span>
+              <a href="mailto:jpkiwihe5611@gmail.com" data-support-email>jpkiwihe5611@gmail.com</a>
+              <span data-i18n="faq.a6Suffix"> with your checkout email and order receipt number.</span>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM CTA -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2 data-i18n="cta.title">Ready to Upgrade Your Matchup Workflow?</h2>
+            <p data-i18n="cta.sub">One universal key. Android floating overlay + Windows 6v6 capture desk. Pay $9.90 once for all v1.x updates.</p>
+          </div>
+          <div class="cta-actions">
+            <a href="https://buy.polar.sh/polar_cl_zXC95QsPSsngX0DfcpVqW9rTpdHmJ8KFpxDQZ45v2Bd" data-checkout-link class="btn btn-primary" data-i18n="cta.buy">Buy Pro Key — $9.90</a>
+            <a href="https://polar.sh/champlens/portal" data-portal-link class="btn btn-secondary" data-i18n="cta.portal">Manage Existing Key</a>
+          </div>
         </div>
       </div>
     </section>
@@ -210,10 +956,10 @@
 
   <footer>
     <div class="container footer-inner">
-      <div>
-        <strong>ChampLens</strong> · <span data-i18n="footer.tagline">Independent Android Utility Software</span><br />
-        <span><span data-i18n="footer.supportLabel">Support: </span><a href="mailto:jpkiwihe5611@gmail.com" data-support-email>jpkiwihe5611@gmail.com</a></span><br />
-        <span style="font-size: 0.8rem;" data-i18n="footer.disclaimer">ChampLens is an independent utility tool and is not affiliated with, endorsed, or sponsored by any game publisher.</span>
+      <div class="footer-brand">
+        <strong>ChampLens</strong> · <span data-i18n="footer.tagline">Independent Cross-Platform Strategy Analytics Utility</span><br />
+        <span><span data-i18n="footer.supportLabel">Support: </span><a href="mailto:jpkiwihe5611@gmail.com" data-support-email>jpkiwihe5611@gmail.com</a></span>
+        <span class="footer-disclaimer" data-i18n="footer.disclaimer">ChampLens is an independent strategy calculation and visualization utility. It is not affiliated with, endorsed, sponsored, or approved by any video game publisher or trademark holder. All preview unit names and statistics shown on this page are fictional placeholders.</span>
       </div>
       <div class="footer-links">
         <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
