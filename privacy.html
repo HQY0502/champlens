@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — ChampLens</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="config.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">CL</span>
+        <span>ChampLens</span>
+      </a>
+      <a href="index.html" class="btn btn-secondary btn-sm">&larr; Back to Home</a>
+    </div>
+  </header>
+
+  <main class="legal-wrapper">
+    <h1>Privacy Policy</h1>
+    <p class="legal-meta">Last Updated: December 27, 2026</p>
+
+    <p>
+      ChampLens ("we", "our", or "us") develops and operates the ChampLens Android utility application and website. We built ChampLens with a strict privacy-first, on-device architecture. This Privacy Policy explains what minimal data is processed when you purchase or use ChampLens.
+    </p>
+
+    <h2>1. On-Device Screen Capture &amp; Visual Recognition</h2>
+    <ul>
+      <li><strong>User-Initiated Only:</strong> ChampLens requests Android's standard screen capture permission (<code>MediaProjection</code>) and overlay permission (<code>SYSTEM_ALERT_WINDOW</code>) solely to read on-screen matchup information when you tap the floating scan button.</li>
+      <li><strong>100% Local RAM Processing:</strong> Captured screen frames are processed strictly locally in volatile device memory (RAM) for optical character and template recognition, and are discarded immediately once calculation completes (typically within 1–2 seconds).</li>
+      <li><strong>Zero Storage or Upload:</strong> ChampLens <strong>never</strong> saves your screen frames to persistent disk storage and <strong>never</strong> transmits, uploads, or shares your screen images or audio to our servers or any third party.</li>
+    </ul>
+
+    <h2>2. License Key Activation &amp; Payment Processing</h2>
+    <p>
+      When you purchase ChampLens Pro, checkout, tax compliance, and billing are handled by our Merchant of Record, <strong>Polar Software Inc. (Polar.sh)</strong>, and its payment processor Stripe.
+    </p>
+    <ul>
+      <li><strong>Billing Details:</strong> We do not collect or store your credit card numbers or bank details. Payment credentials are processed directly by Polar.sh and Stripe in accordance with PCI-DSS standards.</li>
+      <li><strong>Order &amp; License Metadata:</strong> Through Polar.sh, we receive basic order metadata (such as your email address, country/region for tax compliance, order ID, and issued license key) strictly to deliver your license and provide customer support.</li>
+      <li><strong>Device Activation Verification:</strong> When you activate a Pro license key inside the Android app, the app sends your license key string and a non-sensitive device label (such as Android model name and an app-scoped instance identifier) to Polar's License Key API (<code>api.polar.sh</code>) to verify validity and enforce the 2-device activation limit.</li>
+    </ul>
+
+    <h2>3. Static Rule Updates</h2>
+    <p>
+      The app may periodically fetch static, read-only JSON configuration files (such as updated strategy statistics or speed-tier reference tables) over HTTPS. These requests do not transmit personal identifiers.
+    </p>
+
+    <h2>4. Data Sharing &amp; Third-Party Trackers</h2>
+    <p>
+      We do not sell, rent, or trade user data. ChampLens contains no third-party advertising SDKs or behavioral tracking pixels.
+    </p>
+
+    <h2>5. Your Rights &amp; Data Deletion</h2>
+    <p>
+      You may revoke screen capture or overlay permissions at any time via Android System Settings, or uninstall the app to erase all locally cached settings. To deactivate devices linked to your license key or request deletion of support correspondence, visit the Polar Customer Portal from your receipt email or contact us directly.
+    </p>
+
+    <h2>6. Contact Us</h2>
+    <p>
+      If you have any questions about this Privacy Policy, please contact us at:
+      <a href="mailto:jpkiwihe5611@gmail.com" data-support-email>jpkiwihe5611@gmail.com</a>.
+    </p>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 ChampLens. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="refund.html">Refund Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
