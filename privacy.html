@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — ChampLens</title>
-  <link rel="stylesheet" href="styles.css" />
-  <script src="config.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261228e" />
+  <script src="config.js?v=20261228e" defer></script>
 </head>
 <body>
   <header class="navbar">
@@ -19,9 +19,11 @@
           </svg>
         </span>
         <span>ChampLens</span>
+        <span class="brand-beta">BETA</span>
       </a>
       <div class="nav-actions">
-        <a href="https://ko-fi.com/champlens" target="_blank" rel="noopener noreferrer" data-kofi-link class="btn-kofi">☕ Support on Ko-fi</a>
+        <a href="https://afdian.com/a/champlens" target="_blank" rel="noopener noreferrer" data-afdian-link class="btn-afdian">⚡ Afdian</a>
+        <a href="https://ko-fi.com/champlens" target="_blank" rel="noopener noreferrer" data-kofi-link class="btn-kofi">☕ Ko-fi</a>
         <a href="index.html" class="btn btn-secondary btn-sm">&larr; Back to Home</a>
       </div>
     </div>
@@ -30,10 +32,10 @@
   <main class="legal-wrapper">
     <div class="legal-card">
       <h1>Privacy Policy</h1>
-      <p class="legal-meta">Last Updated: December 27, 2026</p>
+      <p class="legal-meta">Last Updated: December 28, 2026 (Public Beta Edition)</p>
 
       <p>
-        ChampLens ("we", "our", or "us") develops and operates the ChampLens cross-platform strategy analytics suite—comprising the <strong>ChampLens Android Floating Overlay App</strong>, the <strong>ChampLens Windows Desktop Companion</strong> (for USB screen-mirroring and UVC/HDMI capture cards), and this website. We built ChampLens with a strict privacy-first, local-only architecture. This Privacy Policy explains what minimal data is processed when you purchase or use ChampLens.
+        ChampLens ("we", "our", or "us") develops and operates the ChampLens cross-platform strategy analytics suite—comprising the <strong>ChampLens Android Floating Overlay App</strong>, the <strong>ChampLens Windows Desktop Companion</strong> (for <code>scrcpy</code> USB screen-mirroring and UVC/HDMI capture inputs), and this website. We built ChampLens with a strict privacy-first, local-only architecture.
       </p>
 
       <h2>1. Local Screen Capture, Video Feed &amp; Visual Recognition</h2>
@@ -44,19 +46,15 @@
         <li><strong>Zero Automatic Storage or Cloud Uploads:</strong> ChampLens <strong>never</strong> uploads, transmits, or shares your screen images, video feeds, or audio to our servers or any third party. Optional session matchup logs saved by you on desktop remain exclusively on your local drive.</li>
       </ul>
 
-      <h2>2. Universal License Key Activation &amp; Payment Processing</h2>
-      <p>
-        When you claim or purchase a ChampLens Universal Pro License Key under our Pay What You Want model (including $0 complimentary orders and optional paid contributions), checkout, invoicing, and tax compliance are handled by our Merchant of Record, <strong>Polar Software Inc. (Polar.sh)</strong>, and its payment processor Stripe. Optional creator tips via <strong>Ko-fi</strong> (<a href="https://ko-fi.com/champlens" target="_blank" rel="noopener noreferrer" data-kofi-link>ko-fi.com/champlens</a>) are processed directly by Ko-fi's payment providers under their respective privacy policies.
-      </p>
+      <h2>2. Zero Account Requirement &amp; Optional Third-Party Tips</h2>
       <ul>
-        <li><strong>Billing Details:</strong> We do not collect or store credit card numbers or banking credentials. Payment details are handled exclusively by Polar.sh and Stripe in accordance with PCI-DSS standards.</li>
-        <li><strong>Order &amp; License Metadata:</strong> Through Polar.sh, we receive basic order metadata (email address, country/region for tax compliance, order ID, and issued license key) strictly to deliver your license and provide customer support.</li>
-        <li><strong>Cross-Platform Device Verification:</strong> When you activate your Pro key inside the Android app or Windows Desktop Companion, the application sends the license key string and a non-sensitive device label (such as model/OS label and an app-scoped instance ID) to Polar's License Key API (<code>api.polar.sh</code>) to verify validity and enforce the 2-device activation limit.</li>
+        <li><strong>No Registration or License Tracking in Public Beta:</strong> During Public Beta, ChampLens requires no user registration, login, or license-key activation inside the software.</li>
+        <li><strong>Voluntary Creator Support:</strong> If you choose to support development via third-party creator platforms such as <strong>Afdian (爱发电)</strong> (<a href="https://afdian.com/a/champlens" target="_blank" rel="noopener noreferrer" data-afdian-link>afdian.com/a/champlens</a>) or <strong>Ko-fi</strong> (<a href="https://ko-fi.com/champlens" target="_blank" rel="noopener noreferrer" data-kofi-link>ko-fi.com/champlens</a>), any payment details are processed solely by those platforms and their payment providers under their respective privacy policies. We never receive or store your card, WeChat Pay, or Alipay credentials.</li>
       </ul>
 
       <h2>3. Static Rule &amp; Reference Updates</h2>
       <p>
-        Both applications may periodically fetch static, read-only JSON configuration files (such as updated speed-tier reference tables or elemental statistics) over HTTPS. These requests do not transmit personal identifiers or screen data.
+        Both applications may optionally fetch static, read-only JSON configuration files (such as updated speed-tier reference tables or elemental statistics) over HTTPS. These requests do not transmit personal identifiers or screen data.
       </p>
 
       <h2>4. Data Sharing &amp; Third-Party Trackers</h2>
@@ -64,14 +62,14 @@
         We do not sell, rent, or trade user data. ChampLens applications contain no third-party advertising SDKs, analytics trackers, or behavioral profiling pixels.
       </p>
 
-      <h2>5. Your Rights &amp; Data Deletion</h2>
+      <h2>5. Your Rights &amp; Local Data Removal</h2>
       <p>
-        You may revoke Android screen capture or overlay permissions at any time in Android System Settings, disconnect any USB/capture source on Windows, or uninstall the software to erase all locally cached preferences. To deactivate devices linked to your license key or request deletion of support correspondence, visit the <a href="https://polar.sh/champlens/portal" data-portal-link>Polar Customer Portal</a> or contact us directly.
+        You may revoke Android screen capture or overlay permissions at any time in Android System Settings, disconnect any USB/capture source on Windows, or uninstall the software to erase all locally cached preferences.
       </p>
 
       <h2>6. Contact Us</h2>
       <p>
-        If you have any questions about this Privacy Policy, please contact us at:
+        If you have any questions about this Privacy Policy or Beta feedback, please contact us at:
         <a href="mailto:jpkiwihe5611@gmail.com" data-support-email>jpkiwihe5611@gmail.com</a>.
       </p>
     </div>
@@ -81,11 +79,11 @@
     <div class="container footer-inner">
       <div>&copy; 2026 ChampLens. All rights reserved.</div>
       <div class="footer-links">
-        <a href="https://ko-fi.com/champlens" target="_blank" rel="noopener noreferrer" data-kofi-link class="btn-kofi">☕ Support on Ko-fi</a>
+        <a href="https://afdian.com/a/champlens" target="_blank" rel="noopener noreferrer" data-afdian-link class="btn-afdian">⚡ Afdian</a>
+        <a href="https://ko-fi.com/champlens" target="_blank" rel="noopener noreferrer" data-kofi-link class="btn-kofi">☕ Ko-fi</a>
         <a href="index.html">Home</a>
-        <a href="terms.html">Terms of Service</a>
-        <a href="refund.html">Refund Policy</a>
-        <a href="https://polar.sh/champlens/portal" data-portal-link>Customer Portal</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="refund.html">Supporter Policy</a>
       </div>
     </div>
   </footer>

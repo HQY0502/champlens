@@ -347,6 +347,62 @@ code {
   color: var(--text) !important;
 }
 
+.brand-beta {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  color: var(--brand);
+  background: rgba(88, 220, 196, 0.12);
+  border: 1px solid rgba(88, 220, 196, 0.35);
+}
+
+.btn-afdian {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  line-height: 1.2;
+  color: #ebd9ff !important;
+  background: linear-gradient(135deg, rgba(148, 108, 230, 0.22), rgba(168, 85, 247, 0.16));
+  border: 1px solid rgba(168, 85, 247, 0.48);
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-afdian:hover {
+  transform: translateY(-1px);
+  color: #f7efff !important;
+  background: linear-gradient(135deg, rgba(148, 108, 230, 0.34), rgba(168, 85, 247, 0.26));
+  border-color: rgba(192, 132, 252, 0.75);
+  box-shadow: 0 8px 22px rgba(148, 108, 230, 0.24);
+}
+
+.btn-afdian-lg {
+  padding: 12px 18px;
+  border-radius: 11px;
+  font-size: 0.92rem;
+}
+
+.btn-tip-stack {
+  display: grid;
+  gap: 10px;
+}
+
+.btn-dl-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
 .btn-kofi {
   display: inline-flex;
   align-items: center;
@@ -2019,10 +2075,16 @@ code {
   box-shadow: var(--shadow-sm);
 }
 
+.plan-card-supporter {
+  border-color: rgba(168, 85, 247, 0.42);
+  background: linear-gradient(165deg, rgba(148, 108, 230, 0.09), rgba(240, 207, 115, 0.05) 55%, rgba(15, 23, 38, 0.94));
+  box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.14), var(--shadow-md);
+}
+
 .plan-card-featured {
-  border-color: var(--gold-line);
-  background: linear-gradient(165deg, rgba(240, 207, 115, 0.075), rgba(88, 220, 196, 0.04) 55%, rgba(15, 23, 38, 0.94));
-  box-shadow: 0 0 0 1px rgba(240, 207, 115, 0.16), var(--shadow-md);
+  border-color: rgba(88, 220, 196, 0.46);
+  background: linear-gradient(165deg, rgba(88, 220, 196, 0.085), rgba(85, 190, 252, 0.04) 55%, rgba(15, 23, 38, 0.94));
+  box-shadow: 0 0 0 1px rgba(88, 220, 196, 0.16), var(--shadow-md);
 }
 
 .plan-flag {
@@ -2684,10 +2746,11 @@ footer {
   }
 }
 
-@media (max-width: 1060px) {
+@media (max-width: 1120px) {
   .nav-links,
   .nav-cta-desktop,
-  .nav-kofi-desktop {
+  .nav-kofi-desktop,
+  .nav-afdian-desktop {
     display: none;
   }
 
@@ -2759,10 +2822,17 @@ footer {
   }
 
   .hero-actions .btn,
+  .hero-actions .btn-afdian,
+  .hero-actions .btn-kofi,
   .cta-actions .btn,
+  .cta-actions .btn-afdian,
   .cta-actions .btn-kofi {
     width: 100%;
     white-space: normal;
+  }
+
+  .btn-dl-grid {
+    grid-template-columns: 1fr;
   }
 
   .hero-console {

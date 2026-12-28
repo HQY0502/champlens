@@ -1,26 +1,23 @@
-// ChampLens Site Quick Configuration
-// Update download URLs once public GitHub Releases installers are live:
+// ChampLens Site Quick Configuration (Public Beta Edition)
+// Replace apkDownloadUrl / desktopDownloadUrl / afdianUrl anytime without touching HTML:
 window.CHAMPLENS_CONFIG = {
-  // 1. Official support email (shown across homepage, Privacy, Terms, and Refund pages)
+  // 1. Official support & Beta feedback email
   supportEmail: "jpkiwihe5611@gmail.com",
 
-  // 2. LIVE Polar Checkout Link (Pay What You Want: $0 minimum, $5 suggested Universal Pro key)
-  checkoutUrl: "https://buy.polar.sh/polar_cl_zXC95QsPSsngX0DfcpVqW9rTpdHmJ8KFpxDQZ45v2Bd",
+  // 2. Afdian (爱发电) Creator Tip Page — supports WeChat Pay & Alipay
+  afdianUrl: "https://afdian.com/a/champlens",
 
-  // 3. Ko-fi Creator Support / Tip Jar URL
+  // 3. Ko-fi Creator Tip Page — supports international Card & PayPal
   kofiUrl: "https://ko-fi.com/champlens",
 
-  // 4. Android Free Starter APK download link (replace with GitHub Releases .apk URL)
-  apkDownloadUrl: "mailto:jpkiwihe5611@gmail.com?subject=ChampLens%20Android%20Starter%20APK",
+  // 4. Android Public Beta APK download URL (GitHub Releases or cloud drive link)
+  apkDownloadUrl: "https://github.com/HQY0502/champlens/releases",
 
-  // 5. Windows Desktop Companion (scrcpy USB mirroring) download link
-  desktopDownloadUrl: "mailto:jpkiwihe5611@gmail.com?subject=ChampLens%20Desktop%20Companion%20Build",
-
-  // 6. Polar Customer Portal URL for users to self-manage / unbind devices
-  customerPortalUrl: "https://polar.sh/champlens/portal"
+  // 5. Windows Desktop Companion (scrcpy USB mirroring) Public Beta download URL
+  desktopDownloadUrl: "https://github.com/HQY0502/champlens/releases"
 };
 
-document.addEventListener("DOMContentLoaded", function () {
+window.CHAMPLENS_APPLY_LINKS = function () {
   var cfg = window.CHAMPLENS_CONFIG || {};
   if (cfg.supportEmail) {
     document.querySelectorAll("[data-support-email]").forEach(function (el) {
@@ -30,9 +27,9 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
   }
-  if (cfg.checkoutUrl) {
-    document.querySelectorAll("[data-checkout-link]").forEach(function (el) {
-      el.href = cfg.checkoutUrl;
+  if (cfg.afdianUrl) {
+    document.querySelectorAll("[data-afdian-link]").forEach(function (el) {
+      el.href = cfg.afdianUrl;
     });
   }
   if (cfg.kofiUrl) {
@@ -48,12 +45,10 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   if (cfg.desktopDownloadUrl) {
     document.querySelectorAll("[data-desktop-link]").forEach(function (el) {
+      if (el.getAttribute("data-desktop-mode") === "anchor") return;
       el.href = cfg.desktopDownloadUrl;
     });
   }
-  if (cfg.customerPortalUrl) {
-    document.querySelectorAll("[data-portal-link]").forEach(function (el) {
-      el.href = cfg.customerPortalUrl;
-    });
-  }
-});
+};
+
+document.addEventListener("DOMContentLoaded", window.CHAMPLENS_APPLY_LINKS);
