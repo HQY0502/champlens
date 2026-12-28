@@ -20,7 +20,7 @@ window.CHAMPLENS_CONFIG = {
   // 5. Player Community & Instant Bug Feedback Channels
   // githubFeedbackUrl is active now; fill in discordUrl or qqGroupUrl / qqGroupNumber anytime to auto-show!
   githubFeedbackUrl: "https://github.com/HQY0502/champlens/issues",
-  discordUrl: "",
+  discordUrl: "https://discord.gg/hz6tmyxzg",
   qqGroupUrl: "",
   qqGroupNumber: ""
 };
