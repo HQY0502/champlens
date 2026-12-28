@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ChampLens — Free Public Beta Strategy Analytics Toolbox (Android &amp; scrcpy PC)</title>
   <meta name="description" content="ChampLens is a free Public Beta turn-based strategy calculator suite featuring an Android floating overlay and a Windows scrcpy USB 3-column tactical cockpit. 100% local RAM processing, no license key required." />
-  <link rel="stylesheet" href="styles.css?v=20261228g" />
-  <script src="config.js?v=20261228g" defer></script>
-  <script src="app.js?v=20261228g" defer></script>
-  <script src="i18n.js?v=20261228g" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261228h" />
+  <script src="config.js?v=20261228h" defer></script>
+  <script src="app.js?v=20261228h" defer></script>
+  <script src="i18n.js?v=20261228h" defer></script>
 </head>
 <body>
   <header class="navbar">
@@ -33,8 +33,8 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#ecosystem" data-i18n="nav.ecosystem">Dual Platforms</a>
         <a href="#showcase" data-i18n="nav.showcase">Live Shots</a>
+        <a href="#ecosystem" data-i18n="nav.ecosystem">Dual Platforms</a>
         <a href="#calculators" data-i18n="nav.calculators">Calculators</a>
         <a href="#workflow" data-i18n="nav.workflow">How It Works</a>
         <a href="#compare" data-i18n="nav.compare">Modules</a>
@@ -45,13 +45,12 @@
       <div class="nav-actions">
         <select id="lang-switcher" class="lang-select" aria-label="Select Language">
           <option value="en">English</option>
+          <option value="zh-Hans">简体中文</option>
           <option value="zh-Hant">繁體中文</option>
           <option value="ja">日本語</option>
           <option value="fr">Français</option>
           <option value="es">Español</option>
         </select>
-        <a href="https://afdian.com/a/champlens" target="_blank" rel="noopener noreferrer" data-afdian-link class="btn-afdian nav-afdian-desktop" data-i18n="nav.afdian">⚡ Afdian</a>
-        <a href="https://ko-fi.com/champlens" target="_blank" rel="noopener noreferrer" data-kofi-link class="btn-kofi nav-kofi-desktop" data-i18n="nav.kofi">☕ Ko-fi</a>
         <a href="#pricing" class="btn btn-primary btn-sm nav-cta-desktop" data-i18n="nav.cta">Free Beta</a>
         <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
@@ -63,15 +62,13 @@
 
     <div id="mobile-menu" class="mobile-menu">
       <div class="mobile-menu-links">
-        <a href="#ecosystem" data-i18n="nav.ecosystem">Dual Platforms</a>
         <a href="#showcase" data-i18n="nav.showcase">Live Shots</a>
+        <a href="#ecosystem" data-i18n="nav.ecosystem">Dual Platforms</a>
         <a href="#calculators" data-i18n="nav.calculators">Calculators</a>
         <a href="#workflow" data-i18n="nav.workflow">How It Works</a>
         <a href="#compare" data-i18n="nav.compare">Modules</a>
         <a href="#pricing" data-i18n="nav.pricing">Beta &amp; Support</a>
         <a href="#faq" data-i18n="nav.faq">FAQ</a>
-        <a href="https://afdian.com/a/champlens" target="_blank" rel="noopener noreferrer" data-afdian-link data-i18n="nav.afdianFull">⚡ Support on Afdian</a>
-        <a href="https://ko-fi.com/champlens" target="_blank" rel="noopener noreferrer" data-kofi-link data-i18n="nav.kofiFull">☕ Support on Ko-fi</a>
       </div>
     </div>
   </header>
@@ -97,11 +94,8 @@
             <a href="#pricing" class="btn btn-primary" data-i18n="hero.buyBtn">
               Download Free Beta
             </a>
-            <a href="https://afdian.com/a/champlens" target="_blank" rel="noopener noreferrer" data-afdian-link class="btn-afdian btn-afdian-lg" data-i18n="nav.afdianFull">
-              ⚡ Support on Afdian
-            </a>
-            <a href="https://ko-fi.com/champlens" target="_blank" rel="noopener noreferrer" data-kofi-link class="btn-kofi btn-kofi-lg" data-i18n="nav.kofiFull">
-              ☕ Support on Ko-fi
+            <a href="#showcase" class="btn btn-secondary" data-i18n="hero.shotBtn">
+              View Live Screenshots
             </a>
           </div>
           <div class="hero-trust-grid">
@@ -135,20 +129,7 @@
             </div>
 
             <div class="hero-platform-stack">
-              <button type="button" class="platform-mini-card active" data-jump-mode="android">
-                <span class="pm-left">
-                  <span class="pm-icon" aria-hidden="true">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
-                  </span>
-                  <span>
-                    <span class="pm-title" data-i18n="heroCard.androidTitle">Android Floating Overlay</span>
-                    <span class="pm-sub" data-i18n="heroCard.androidSub">MediaProjection single-frame · Edge-docked card</span>
-                  </span>
-                </span>
-                <span class="pm-metric" data-i18n="heroCard.androidMetric">~1.1s</span>
-              </button>
-
-              <button type="button" class="platform-mini-card" data-jump-mode="desktop">
+              <button type="button" class="platform-mini-card active" data-jump-mode="desktop">
                 <span class="pm-left">
                   <span class="pm-icon pc" aria-hidden="true">
                     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
@@ -159,6 +140,19 @@
                   </span>
                 </span>
                 <span class="pm-metric" data-i18n="heroCard.pcMetric">scrcpy</span>
+              </button>
+
+              <button type="button" class="platform-mini-card" data-jump-mode="android">
+                <span class="pm-left">
+                  <span class="pm-icon" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+                  </span>
+                  <span>
+                    <span class="pm-title" data-i18n="heroCard.androidTitle">Android Floating Overlay</span>
+                    <span class="pm-sub" data-i18n="heroCard.androidSub">MediaProjection single-frame · Edge-docked card</span>
+                  </span>
+                </span>
+                <span class="pm-metric" data-i18n="heroCard.androidMetric">~1.1s</span>
               </button>
             </div>
 
@@ -189,6 +183,67 @@
       </div>
     </div>
 
+    <!-- LIVE DESKTOP SCREENSHOTS SHOWCASE (Promoted right below Hero for instant verification) -->
+    <section id="showcase" class="section section-showcase">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="shot.eyebrow">Real-Device Capture</span>
+          <h2 data-i18n="shot.title">Live Windows Desktop Screenshots</h2>
+          <p data-i18n="shot.sub">Frames extracted directly from real USB scrcpy test recordings—showing auto-docked dual side panels running with WGC &amp; PrintWindow capture. Click any screenshot to inspect full size.</p>
+        </div>
+
+        <div class="showcase-grid">
+          <figure class="shot-card">
+            <button type="button" class="shot-thumb-btn" data-shot-index="0" aria-label="Zoom Team Preview TOP 3 screenshot">
+              <img src="assets/showcase/shot-01-preview-top3.webp" alt="ChampLens Windows Desktop Team Preview TOP 3 lineup recommendations via WGC capture" loading="lazy" width="1920" height="990" />
+              <span class="shot-zoom-pill" data-i18n="shot.zoom">Zoom</span>
+            </button>
+            <figcaption class="shot-caption">
+              <span class="shot-badge" data-i18n="shot.badge1">WGC · Team Preview</span>
+              <h3 data-i18n="shot.t1">TOP 3 Lead &amp; Lineup Recommendations</h3>
+              <p data-i18n="shot.d1">Auto-recognizes all 6 opponent slots from team preview, estimates archetype threats, and ranks scored lead combinations.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <button type="button" class="shot-thumb-btn" data-shot-index="1" aria-label="Zoom Type Weakness & Resistance Matrix screenshot">
+              <img src="assets/showcase/shot-02-weakness-matrix.webp" alt="ChampLens Windows Desktop Type Weakness and Resistance Matrix via PrintWindow capture" loading="lazy" width="1920" height="990" />
+              <span class="shot-zoom-pill" data-i18n="shot.zoom">Zoom</span>
+            </button>
+            <figcaption class="shot-caption">
+              <span class="shot-badge" data-i18n="shot.badge2">PrintWindow · Matchups</span>
+              <h3 data-i18n="shot.t2">Instant Weakness &amp; Resistance Matrix</h3>
+              <p data-i18n="shot.d2">Displays stacked 4x / 2x / immunity multipliers per opponent slot alongside the synced 6-slot tracker and one-click roster review.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <button type="button" class="shot-thumb-btn" data-shot-index="2" aria-label="Zoom Live Speed-Tier Ladder screenshot">
+              <img src="assets/showcase/shot-03-speed-tiers.webp" alt="ChampLens Windows Desktop live speed-tier ladder comparing ally and opponent ranges" loading="lazy" width="1920" height="990" />
+              <span class="shot-zoom-pill" data-i18n="shot.zoom">Zoom</span>
+            </button>
+            <figcaption class="shot-caption">
+              <span class="shot-badge" data-i18n="shot.badge3">PrintWindow · Speed Tiers</span>
+              <h3 data-i18n="shot.t3">Live Speed-Tier Ladder &amp; Field Toggles</h3>
+              <p data-i18n="shot.d3">Compares your team against opponent speed ranges with one-click Base, Tailwind, Opponent Tailwind, and Trick Room toggles.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <button type="button" class="shot-thumb-btn" data-shot-index="3" aria-label="Zoom Live In-Battle Turn Decision screenshot">
+              <img src="assets/showcase/shot-04-live-battle.webp" alt="ChampLens Windows Desktop live in-battle damage rolls, threat alerts, and build inference" loading="lazy" width="1920" height="990" />
+              <span class="shot-zoom-pill" data-i18n="shot.zoom">Zoom</span>
+            </button>
+            <figcaption class="shot-caption">
+              <span class="shot-badge" data-i18n="shot.badge4">WGC · Live Battle</span>
+              <h3 data-i18n="shot.t4">Real-Time Damage Rolls &amp; Build Inference</h3>
+              <p data-i18n="shot.d4">Tracks remaining HP, calculates KO odds and incoming threats on the left, and infers opponent items, stats, and likely moves on the right.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <!-- INTERACTIVE DUAL-PLATFORM WORKBENCH -->
     <section id="ecosystem" class="section section-alt">
       <div class="container">
@@ -200,13 +255,13 @@
 
         <div class="mode-tabs-wrap">
           <div class="mode-tabs" role="tablist" aria-label="ChampLens Platform Preview Mode">
-            <button type="button" class="mode-tab active" role="tab" aria-selected="true" data-mode="android">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
-              <span data-i18n="eco.tabAndroid">Android Floating Overlay</span>
-            </button>
-            <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="desktop">
+            <button type="button" class="mode-tab active" role="tab" aria-selected="true" data-mode="desktop">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
               <span data-i18n="eco.tabDesktop">PC scrcpy USB Companion</span>
+            </button>
+            <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="android">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+              <span data-i18n="eco.tabAndroid">Android Floating Overlay</span>
             </button>
           </div>
         </div>
@@ -226,7 +281,7 @@
           </div>
 
           <!-- TAB 1: ANDROID FLOATING OVERLAY -->
-          <div class="tab-panel active" data-panel="android" role="tabpanel">
+          <div class="tab-panel" data-panel="android" role="tabpanel">
             <div class="android-showcase">
               <div class="phone-frame" aria-label="Android Landscape Floating Overlay Mockup">
                 <div class="phone-screen">
@@ -311,7 +366,7 @@
           </div>
 
           <!-- TAB 2: DESKTOP SCRCPY 3-COLUMN TACTICAL COCKPIT -->
-          <div class="tab-panel" data-panel="desktop" role="tabpanel">
+          <div class="tab-panel active" data-panel="desktop" role="tabpanel">
             <div class="desktop-window" aria-label="Windows Desktop scrcpy 3-Column Tactical Cockpit Preview">
               <div class="win-chrome">
                 <span class="win-title">
@@ -545,67 +600,6 @@
       </div>
     </section>
 
-    <!-- LIVE DESKTOP SCREENSHOTS SHOWCASE -->
-    <section id="showcase" class="section section-showcase">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow" data-i18n="shot.eyebrow">Real-Device Capture</span>
-          <h2 data-i18n="shot.title">Live Windows Desktop Screenshots</h2>
-          <p data-i18n="shot.sub">Frames extracted directly from real USB scrcpy test recordings—showing auto-docked dual side panels running with WGC &amp; PrintWindow capture. Click any screenshot to inspect full size.</p>
-        </div>
-
-        <div class="showcase-grid">
-          <figure class="shot-card">
-            <button type="button" class="shot-thumb-btn" data-shot-index="0" aria-label="Zoom Team Preview TOP 3 screenshot">
-              <img src="assets/showcase/shot-01-preview-top3.webp" alt="ChampLens Windows Desktop Team Preview TOP 3 lineup recommendations via WGC capture" loading="lazy" width="1920" height="990" />
-              <span class="shot-zoom-pill" data-i18n="shot.zoom">Zoom</span>
-            </button>
-            <figcaption class="shot-caption">
-              <span class="shot-badge" data-i18n="shot.badge1">WGC · Team Preview</span>
-              <h3 data-i18n="shot.t1">TOP 3 Lead &amp; Lineup Recommendations</h3>
-              <p data-i18n="shot.d1">Auto-recognizes all 6 opponent slots from team preview, estimates archetype threats, and ranks scored lead combinations.</p>
-            </figcaption>
-          </figure>
-
-          <figure class="shot-card">
-            <button type="button" class="shot-thumb-btn" data-shot-index="1" aria-label="Zoom Type Weakness & Resistance Matrix screenshot">
-              <img src="assets/showcase/shot-02-weakness-matrix.webp" alt="ChampLens Windows Desktop Type Weakness and Resistance Matrix via PrintWindow capture" loading="lazy" width="1920" height="990" />
-              <span class="shot-zoom-pill" data-i18n="shot.zoom">Zoom</span>
-            </button>
-            <figcaption class="shot-caption">
-              <span class="shot-badge" data-i18n="shot.badge2">PrintWindow · Matchups</span>
-              <h3 data-i18n="shot.t2">Instant Weakness &amp; Resistance Matrix</h3>
-              <p data-i18n="shot.d2">Displays stacked 4x / 2x / immunity multipliers per opponent slot alongside the synced 6-slot tracker and one-click roster review.</p>
-            </figcaption>
-          </figure>
-
-          <figure class="shot-card">
-            <button type="button" class="shot-thumb-btn" data-shot-index="2" aria-label="Zoom Live Speed-Tier Ladder screenshot">
-              <img src="assets/showcase/shot-03-speed-tiers.webp" alt="ChampLens Windows Desktop live speed-tier ladder comparing ally and opponent ranges" loading="lazy" width="1920" height="990" />
-              <span class="shot-zoom-pill" data-i18n="shot.zoom">Zoom</span>
-            </button>
-            <figcaption class="shot-caption">
-              <span class="shot-badge" data-i18n="shot.badge3">PrintWindow · Speed Tiers</span>
-              <h3 data-i18n="shot.t3">Live Speed-Tier Ladder &amp; Field Toggles</h3>
-              <p data-i18n="shot.d3">Compares your team against opponent speed ranges with one-click Base, Tailwind, Opponent Tailwind, and Trick Room toggles.</p>
-            </figcaption>
-          </figure>
-
-          <figure class="shot-card">
-            <button type="button" class="shot-thumb-btn" data-shot-index="3" aria-label="Zoom Live In-Battle Turn Decision screenshot">
-              <img src="assets/showcase/shot-04-live-battle.webp" alt="ChampLens Windows Desktop live in-battle damage rolls, threat alerts, and build inference" loading="lazy" width="1920" height="990" />
-              <span class="shot-zoom-pill" data-i18n="shot.zoom">Zoom</span>
-            </button>
-            <figcaption class="shot-caption">
-              <span class="shot-badge" data-i18n="shot.badge4">WGC · Live Battle</span>
-              <h3 data-i18n="shot.t4">Real-Time Damage Rolls &amp; Build Inference</h3>
-              <p data-i18n="shot.d4">Tracks remaining HP, calculates KO odds and incoming threats on the left, and infers opponent items, stats, and likely moves on the right.</p>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
     <!-- CALCULATOR TOOLBOX GRID -->
     <section id="calculators" class="section">
       <div class="container">
@@ -773,8 +767,8 @@
             </header>
 
             <div class="platform-badges-row">
+              <span class="plat-badge gold" data-i18n="plat.windows">Windows Companion</span>
               <span class="plat-badge" data-i18n="plat.android">Android App</span>
-              <span class="plat-badge" data-i18n="plat.windows">Windows Companion</span>
               <span class="plat-badge" data-i18n="plat.noKey">No Key Needed</span>
             </div>
 
@@ -789,26 +783,44 @@
 
             <div class="beta-notice-box" role="note">
               <div class="beta-notice-row">
-                <span class="beta-badge beta-badge-warn">Android</span>
-                <span data-i18n-html="pricing.betaNoteAndroid"><strong>Known bugs present</strong> — for casual testing only; please do <strong>not</strong> use in ranked matches.</span>
-              </div>
-              <div class="beta-notice-row">
                 <span class="beta-badge beta-badge-info">Windows</span>
                 <span data-i18n-html="pricing.betaNoteDesktop">Core workflow is mature; some <strong>battle strategy recommendations</strong> are still under live validation.</span>
+              </div>
+              <div class="beta-notice-row">
+                <span class="beta-badge beta-badge-warn">Android</span>
+                <span data-i18n-html="pricing.betaNoteAndroid"><strong>Known bugs present</strong> — for casual testing only; please do <strong>not</strong> use in ranked matches.</span>
               </div>
             </div>
 
             <div class="btn-dl-grid">
-              <a href="https://github.com/HQY0502/champlens/releases/download/v0.9.0-beta.1/ChampLens-Android-Beta-arm64.apk" target="_blank" rel="noopener noreferrer" data-apk-link class="btn btn-primary" data-i18n="pricing.dlAndroid">
-                Android APK (Beta)
-              </a>
-              <a href="https://github.com/HQY0502/champlens/releases/download/v0.9.0-beta.1/ChampLens-Desktop-Beta-win-x64.zip" target="_blank" rel="noopener noreferrer" data-desktop-link class="btn btn-secondary" data-i18n="pricing.dlWindows">
+              <a href="https://github.com/HQY0502/champlens/releases/download/v0.9.0-beta.1/ChampLens-Desktop-Beta-win-x64.zip" target="_blank" rel="noopener noreferrer" data-desktop-link class="btn btn-primary" data-i18n="pricing.dlWindows">
                 Windows PC (Beta)
               </a>
+              <a href="https://github.com/HQY0502/champlens/releases/download/v0.9.0-beta.1/ChampLens-Android-Beta-arm64.apk" target="_blank" rel="noopener noreferrer" data-apk-link class="btn btn-secondary" data-i18n="pricing.dlAndroid">
+                Android APK (Beta)
+              </a>
             </div>
+
+            <div class="mirror-link-wrap" data-cn-mirror-wrap hidden>
+              <a href="#" target="_blank" rel="noopener noreferrer" data-cn-mirror-link class="mirror-pill-link" data-i18n="pricing.cnMirror">☁ China Cloud-Drive Mirror (Fast Backup Download)</a>
+            </div>
+
             <p class="plan-foot">
               <a href="https://github.com/HQY0502/champlens/releases/tag/v0.9.0-beta.1" target="_blank" rel="noopener noreferrer" data-release-notes-link data-i18n="pricing.releaseNotes">Release notes &amp; SHA-256 checksums (v0.9.0-beta.1)</a>
             </p>
+
+            <div class="community-strip">
+              <span data-i18n="comm.label">Community &amp; Bug Feedback:</span>
+              <a href="https://github.com/HQY0502/champlens/issues" target="_blank" rel="noopener noreferrer" data-feedback-link class="comm-chip">
+                <span aria-hidden="true">💬</span><span data-i18n="comm.github">GitHub Issues</span>
+              </a>
+              <a href="#" target="_blank" rel="noopener noreferrer" data-discord-link class="comm-chip" hidden>
+                <span aria-hidden="true">🎮</span><span data-i18n="comm.discord">Join Discord</span>
+              </a>
+              <a href="#" rel="noopener noreferrer" data-qq-link class="comm-chip" hidden>
+                <span aria-hidden="true">🐧</span><span data-i18n="comm.qq">QQ Tester Group</span><span class="mono" data-qq-num></span>
+              </a>
+            </div>
           </article>
 
           <!-- Card 2: Voluntary Tip Jar (Afdian + Ko-fi) -->
@@ -1037,6 +1049,21 @@
         <div class="grid-2">
           <div class="req-card">
             <div class="req-head">
+              <h3 data-i18n="req.pcTitle">Windows Desktop Companion</h3>
+              <span class="plat-badge gold">Win 64-bit · Beta</span>
+            </div>
+            <ul class="req-list">
+              <li><span data-i18n="req.os">Operating System</span><span>Windows 10 / 11 (64-bit)</span></li>
+              <li><span data-i18n="req.inputs">Connection Mode</span><span data-i18n="req.pcInputs">scrcpy USB (ADB) · Screenshot / UVC</span></li>
+              <li><span data-i18n="req.res">Recommended Output</span><span>1080p / 720p (30 or 60 FPS)</span></li>
+              <li><span data-i18n="req.mem">Memory Footprint</span><span data-i18n="req.pcMem">8 GB RAM recommended</span></li>
+            </ul>
+            <p class="req-note req-note-info" data-i18n="req.pcNote">ℹ Bundled scrcpy 5.1. Extract to a normal folder (e.g. D:\ChampLens) for WGC. Battle strategies are still under validation.</p>
+            <a href="https://github.com/HQY0502/champlens/releases/download/v0.9.0-beta.1/ChampLens-Desktop-Beta-win-x64.zip" target="_blank" rel="noopener noreferrer" data-desktop-link class="btn btn-primary btn-sm" data-i18n="req.pcBtn">Download Windows Beta (.zip)</a>
+          </div>
+
+          <div class="req-card">
+            <div class="req-head">
               <h3 data-i18n="req.andTitle">Android Floating Overlay App</h3>
               <span class="plat-badge">APK · Beta</span>
             </div>
@@ -1048,21 +1075,6 @@
             </ul>
             <p class="req-note req-note-warn" data-i18n="req.andNote">⚠ Early Beta with known bugs — for testing only, please do not use in ranked matches.</p>
             <a href="https://github.com/HQY0502/champlens/releases/download/v0.9.0-beta.1/ChampLens-Android-Beta-arm64.apk" target="_blank" rel="noopener noreferrer" data-apk-link class="btn btn-secondary btn-sm" data-i18n="req.andBtn">Download Android Beta (.apk)</a>
-          </div>
-
-          <div class="req-card">
-            <div class="req-head">
-              <h3 data-i18n="req.pcTitle">Windows Desktop Companion</h3>
-              <span class="plat-badge gold">Win 64-bit · Beta</span>
-            </div>
-            <ul class="req-list">
-              <li><span data-i18n="req.os">Operating System</span><span>Windows 10 / 11 (64-bit)</span></li>
-              <li><span data-i18n="req.inputs">Connection Mode</span><span data-i18n="req.pcInputs">scrcpy USB (ADB) · Screenshot / UVC</span></li>
-              <li><span data-i18n="req.res">Recommended Output</span><span>1080p / 720p (30 or 60 FPS)</span></li>
-              <li><span data-i18n="req.mem">Memory Footprint</span><span data-i18n="req.pcMem">8 GB RAM recommended</span></li>
-            </ul>
-            <p class="req-note req-note-info" data-i18n="req.pcNote">ℹ Bundled scrcpy 5.1. Extract to a normal folder (e.g. D:\ChampLens) for WGC. Battle strategies are still under validation.</p>
-            <a href="https://github.com/HQY0502/champlens/releases/download/v0.9.0-beta.1/ChampLens-Desktop-Beta-win-x64.zip" target="_blank" rel="noopener noreferrer" data-desktop-link class="btn btn-secondary btn-sm" data-i18n="req.pcBtn">Download Windows Beta (.zip)</a>
           </div>
         </div>
       </div>
@@ -1123,8 +1135,19 @@
               <span class="faq-plus" aria-hidden="true">+</span>
             </summary>
             <div class="faq-body">
-              <span data-i18n="faq.a5Prefix">If you encounter unusual screen aspect ratios, scrcpy docking quirks, or recognition mismatches during Beta testing, please email your device model and notes to </span>
+              <span data-i18n="faq.a5Prefix">If you encounter unusual screen aspect ratios, scrcpy docking quirks, or recognition mismatches during Beta testing, please open an issue on GitHub or email your device model and notes to </span>
               <a href="mailto:jpkiwihe5611@gmail.com" data-support-email>jpkiwihe5611@gmail.com</a><span data-i18n="faq.a5Suffix">—your feedback directly shapes v1.0!</span>
+              <div class="community-strip" style="justify-content: flex-start; margin-top: 12px;">
+                <a href="https://github.com/HQY0502/champlens/issues" target="_blank" rel="noopener noreferrer" data-feedback-link class="comm-chip">
+                  <span aria-hidden="true">💬</span><span data-i18n="comm.github">GitHub Issues</span>
+                </a>
+                <a href="#" target="_blank" rel="noopener noreferrer" data-discord-link class="comm-chip" hidden>
+                  <span aria-hidden="true">🎮</span><span data-i18n="comm.discord">Join Discord</span>
+                </a>
+                <a href="#" rel="noopener noreferrer" data-qq-link class="comm-chip" hidden>
+                  <span aria-hidden="true">🐧</span><span data-i18n="comm.qq">QQ Tester Group</span><span class="mono" data-qq-num></span>
+                </a>
+              </div>
             </div>
           </details>
         </div>
@@ -1137,12 +1160,11 @@
         <div class="cta-banner">
           <div>
             <h2 data-i18n="cta.title">Try ChampLens Public Beta Today</h2>
-            <p data-i18n="cta.sub">Free open access to both Android floating overlay and Windows scrcpy 3-column cockpit. Enjoying it? Fuel future updates on Afdian or Ko-fi!</p>
+            <p data-i18n="cta.sub">Free open access to both the Windows scrcpy 3-column cockpit and Android floating overlay. Tested it out? Share feedback or report bugs anytime!</p>
           </div>
           <div class="cta-actions">
             <a href="#pricing" class="btn btn-primary" data-i18n="cta.dl">Download Free Beta</a>
-            <a href="https://afdian.com/a/champlens" target="_blank" rel="noopener noreferrer" data-afdian-link class="btn-afdian btn-afdian-lg" data-i18n="nav.afdianFull">⚡ Support on Afdian</a>
-            <a href="https://ko-fi.com/champlens" target="_blank" rel="noopener noreferrer" data-kofi-link class="btn-kofi btn-kofi-lg" data-i18n="nav.kofiFull">☕ Support on Ko-fi</a>
+            <a href="https://github.com/HQY0502/champlens/issues" target="_blank" rel="noopener noreferrer" data-feedback-link class="btn btn-secondary" data-i18n="cta.feedback">Bug Feedback &amp; Community</a>
           </div>
         </div>
       </div>

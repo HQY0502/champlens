@@ -2,7 +2,7 @@
 // Strictly original abstract strategy unit/skill/item data — zero third-party IP.
 (function () {
   var state = {
-    mode: "android",
+    mode: "desktop",
     scarf: false,
     tailwind: false,
     trickroom: false,
