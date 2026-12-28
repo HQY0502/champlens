@@ -174,6 +174,23 @@ code {
   height: 20px;
 }
 
+.brand-mark.brand-mark-kiwi {
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+.brand-mark.brand-mark-kiwi img {
+  width: 36px;
+  height: 36px;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 10px rgba(88, 220, 196, 0.25));
+}
+
 .nav-links {
   display: flex;
   align-items: center;
