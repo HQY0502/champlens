@@ -269,6 +269,8 @@
       "pricing.proL4": "Priority static meta-stat & rule JSON dataset updates",
       "pricing.proL5": "One key activates up to <strong>2 devices</strong> (Android &amp; PC mix-and-match)",
       "pricing.proL6": "Self-service unbinding via Polar Portal + all v1.x updates included",
+      "pricing.whyTitle": "Why claim a license key even at $0?",
+      "pricing.whyDesc": "Issuing license keys helps us accurately count real active users and gauge how many players are willing to support ChampLens financially—directly guiding our long-term investment in cross-platform updates and season datasets. Whether you enter $0 or chip in $5, every activation helps.",
       "pricing.proBtn": "Claim Universal Pro Key — $0+ (PWYW)",
       "pricing.proFoot": "Instant license key delivery by email via Polar.sh ($0 requires no card).",
 
@@ -654,6 +656,8 @@
       "pricing.proL4": "優先獲取靜態賽季數據與規則 JSON 熱更新",
       "pricing.proL5": "一組授權碼同時啟用最多 <strong>2 台裝置</strong>（Android／PC 自由混搭）",
       "pricing.proL6": "Polar 自助解綁換機 ＋ 包含 v1.x 全版本功能更新",
+      "pricing.whyTitle": "為什麼 $0 免費仍需領取激活碼？",
+      "pricing.whyDesc": "透過授權碼發放，我們能真實統計實際活躍用戶規模，並了解有多少玩家願意付費支持——這將直接幫助我們評估後續雙端功能迭代與賽季規則庫的長期投入。無論輸入 $0 免費領用或以 $5 支持，每一份激活都很有價值！",
       "pricing.proBtn": "領取雙端通用 Pro 授權碼 — $0+ 隨喜",
       "pricing.proFoot": "透過 Polar.sh 即時寄送授權碼至信箱（輸入 $0 免綁信用卡）。",
 
@@ -1039,6 +1043,8 @@
       "pricing.proL4": "環境統計・ルールJSONデータの優先アップデート",
       "pricing.proL5": "1つのキーで同時に<strong>最大2台</strong>認証（Android・PC組合せ自由）",
       "pricing.proL6": "Polar自己解除 ＋ v1.x全アップデート込み",
+      "pricing.whyTitle": "なぜ $0 無料でもキー取得が必要なのですか？",
+      "pricing.whyDesc": "ライセンスキーの発行により「実際のアクティブ利用者数」と「有料サポートに賛同いただける方の割合」を正確に集計し、今後の機能開発やシーズンデータ更新への継続投資を判断しています。$0の無料取得でも$5の応援でも、すべての有効化が大切な指標になります。",
       "pricing.proBtn": "共通Proキーを入手 — $0+ (PWYW)",
       "pricing.proFoot": "Polar.sh経由で即座にメールでキー発行（$0取得はカード不要）。",
 
@@ -1424,6 +1430,8 @@
       "pricing.proL4": "Mises à jour JSON prioritaires des statistiques et règles",
       "pricing.proL5": "Une clé active jusqu'à <strong>2 appareils</strong> (Android &amp; PC au choix)",
       "pricing.proL6": "Gestion en libre-service Polar + toutes les mises à jour v1.x",
+      "pricing.whyTitle": "Pourquoi demander une clé même à 0 $ ?",
+      "pricing.whyDesc": "L'émission de clés nous permet de compter précisément les utilisateurs actifs réels et d'évaluer combien souhaitent soutenir financièrement l'outil — orientant nos futurs investissements et mises à jour. Que vous choisissiez 0 $ ou 5 $, chaque activation compte.",
       "pricing.proBtn": "Obtenir la Clé Pro Universelle — 0 $+ (PWYW)",
       "pricing.proFoot": "Clé envoyée instantanément par e-mail via Polar.sh (sans carte à 0 $).",
 
@@ -1809,6 +1817,8 @@
       "pricing.proL4": "Actualizaciones JSON prioritarias de estadísticas y reglas",
       "pricing.proL5": "Una clave activa hasta <strong>2 dispositivos</strong> (Android y PC combinables)",
       "pricing.proL6": "Gestión propia en Polar Portal + todas las mejoras de v1.x",
+      "pricing.whyTitle": "¿Por qué reclamar una clave incluso a $0?",
+      "pricing.whyDesc": "Emitir claves nos permite contabilizar con precisión cuántos usuarios reales utilizan ChampLens y cuántos están dispuestos a apoyarlo económicamente, guiando nuestra inversión continua en mejoras y datos de temporada. Elijas $0 o aportes $5, cada activación nos ayuda.",
       "pricing.proBtn": "Obtener Clave Pro Universal — $0+ (PWYW)",
       "pricing.proFoot": "Entrega inmediata por correo vía Polar.sh ($0 no requiere tarjeta).",
 
