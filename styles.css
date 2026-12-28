@@ -177,8 +177,8 @@ code {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 20px;
-  font-size: 0.88rem;
+  gap: 15px;
+  font-size: 0.85rem;
   font-weight: 500;
 }
 
@@ -345,6 +345,50 @@ code {
 
 .btn-ghost:hover {
   color: var(--text) !important;
+}
+
+.btn-kofi {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  line-height: 1.2;
+  color: #ffe8b3 !important;
+  background: linear-gradient(135deg, rgba(245, 185, 66, 0.16), rgba(239, 100, 109, 0.14));
+  border: 1px solid rgba(240, 207, 115, 0.42);
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-kofi:hover {
+  transform: translateY(-1px);
+  color: #fff6db !important;
+  background: linear-gradient(135deg, rgba(245, 185, 66, 0.25), rgba(239, 100, 109, 0.22));
+  border-color: rgba(240, 207, 115, 0.68);
+  box-shadow: 0 8px 20px rgba(240, 207, 115, 0.16);
+}
+
+.btn-kofi-lg {
+  padding: 12px 18px;
+  border-radius: 11px;
+  font-size: 0.92rem;
+}
+
+.plan-suggested-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(240, 207, 115, 0.14);
+  border: 1px solid rgba(240, 207, 115, 0.38);
+  color: var(--gold);
+  font-size: 0.78rem;
+  font-weight: 750;
 }
 
 .btn-sm {
@@ -2561,16 +2605,19 @@ footer {
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1060px) {
   .nav-links,
-  .nav-cta-desktop {
+  .nav-cta-desktop,
+  .nav-kofi-desktop {
     display: none;
   }
 
   .menu-toggle {
     display: inline-flex;
   }
+}
 
+@media (max-width: 860px) {
   .plan-grid,
   .grid-2,
   .pricing-notes-bar {
@@ -2633,8 +2680,10 @@ footer {
   }
 
   .hero-actions .btn,
-  .cta-actions .btn {
+  .cta-actions .btn,
+  .cta-actions .btn-kofi {
     width: 100%;
+    white-space: normal;
   }
 
   .hero-console {
