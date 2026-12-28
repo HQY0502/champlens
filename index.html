@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ChampLens — Free Public Beta Strategy Analytics Toolbox (Android &amp; scrcpy PC)</title>
   <meta name="description" content="ChampLens is a free Public Beta turn-based strategy calculator suite featuring an Android floating overlay and a Windows scrcpy USB 3-column tactical cockpit. 100% local RAM processing, no license key required." />
-  <link rel="stylesheet" href="styles.css?v=20261228h" />
-  <script src="config.js?v=20261228h" defer></script>
-  <script src="app.js?v=20261228h" defer></script>
-  <script src="i18n.js?v=20261228h" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261228i" />
+  <script src="config.js?v=20261228i" defer></script>
+  <script src="app.js?v=20261228i" defer></script>
+  <script src="i18n.js?v=20261228i" defer></script>
 </head>
 <body>
   <header class="navbar">
@@ -274,7 +274,7 @@
             </span>
             <div class="field-toggles" role="group" aria-label="Speed modifiers">
               <button type="button" class="field-btn active" data-field="base" data-i18n="field.base">Base</button>
-              <button type="button" class="field-btn" data-field="scarf" data-i18n="field.scarf">Speed Item (1.5×)</button>
+              <button type="button" class="field-btn" data-field="scarf" data-i18n="field.scarf">Choice Scarf (1.5×)</button>
               <button type="button" class="field-btn" data-field="tailwind" data-i18n="field.tailwind">Tailwind (2×)</button>
               <button type="button" class="field-btn" data-field="trickroom" data-i18n="field.trickroom">Trick Room</button>
             </div>
@@ -309,42 +309,43 @@
 
                     <div class="overlay-slot">
                       <div>
-                        <span class="os-name" data-i18n="foe.drake">Obsidian Drake</span>
+                        <span class="os-name" data-i18n="foe.salamence">Salamence</span>
                         <div class="os-tags">
-                          <span class="tag tag-fire" data-i18n="tag.fire">Fire</span>
-                          <span class="tag tag-wind" data-i18n="tag.wind">Wind</span>
+                          <span class="tag tag-dragon" data-i18n="tag.dragon">Dragon</span>
+                          <span class="tag tag-flying" data-i18n="tag.flying">Flying</span>
                         </div>
                       </div>
                       <div class="os-right">
-                        <span id="and-slot1-spd" class="os-spd spd-warn">SPD 155</span>
-                        <span class="os-weak" data-i18n="mockup.slot1Weak">Weak: Rock 4x · Water 2x</span>
+                        <span id="and-slot1-spd" class="os-spd spd-slow">SPD 167</span>
+                        <span class="os-weak" data-i18n="mockup.slot1Weak">Weak: Ice 4x · Rock 2x · Fairy 2x</span>
                       </div>
                     </div>
 
                     <div class="overlay-slot">
                       <div>
-                        <span class="os-name" data-i18n="foe.owl">Frost Owl</span>
+                        <span class="os-name" data-i18n="foe.gholdengo">Gholdengo</span>
                         <div class="os-tags">
-                          <span class="tag tag-ice" data-i18n="tag.ice">Ice</span>
-                          <span class="tag tag-wind" data-i18n="tag.wind">Wind</span>
+                          <span class="tag tag-steel" data-i18n="tag.steel">Steel</span>
+                          <span class="tag tag-ghost" data-i18n="tag.ghost">Ghost</span>
                         </div>
                       </div>
                       <div class="os-right">
-                        <span id="and-slot2-spd" class="os-spd spd-fast">SPD 134</span>
-                        <span class="os-weak" data-i18n="mockup.slot2Weak">Weak: Rock 4x · Fire 2x</span>
+                        <span id="and-slot2-spd" class="os-spd spd-fast">SPD 149</span>
+                        <span class="os-weak" data-i18n="mockup.slot2Weak">Weak: Fire 2x · Ground 2x · Dark 2x</span>
                       </div>
                     </div>
 
                     <div class="overlay-slot">
                       <div>
-                        <span class="os-name" data-i18n="foe.serpent">Coral Serpent</span>
+                        <span class="os-name" data-i18n="foe.primarina">Primarina</span>
                         <div class="os-tags">
                           <span class="tag tag-water" data-i18n="tag.water">Water</span>
+                          <span class="tag tag-fairy" data-i18n="tag.fairy">Fairy</span>
                         </div>
                       </div>
                       <div class="os-right">
-                        <span id="and-slot3-spd" class="os-spd spd-fast">SPD 121</span>
-                        <span class="os-weak" data-i18n="mockup.slot3Weak">Weak: Electric 2x · Grass 2x</span>
+                        <span id="and-slot3-spd" class="os-spd spd-fast">SPD 82</span>
+                        <span class="os-weak" data-i18n="mockup.slot3Weak">Weak: Elec 2x · Grass 2x · Poison 2x</span>
                       </div>
                     </div>
                   </div>
@@ -396,21 +397,21 @@
                   <div class="ally-stack">
                     <div class="ally-hp-card active">
                       <div class="ally-hp-top">
-                        <span><span class="ally-role" data-i18n="desk.tagActive">Active</span><strong data-i18n="unit.wyvern">Solar Wyvern</strong></span>
-                        <span class="mono">130 / 187</span>
-                      </div>
-                      <div class="hp-track"><div class="hp-fill" style="width: 70%;"></div></div>
-                    </div>
-                    <div class="ally-hp-card">
-                      <div class="ally-hp-top">
-                        <span><span class="ally-role back" data-i18n="desk.tagBack">Back</span><span data-i18n="unit.stag">Tidal Stag</span></span>
+                        <span><span class="ally-role" data-i18n="desk.tagActive">Active</span><strong data-i18n="unit.mamoswine">Mamoswine</strong></span>
                         <span class="mono">187 / 187</span>
                       </div>
                       <div class="hp-track"><div class="hp-fill" style="width: 100%;"></div></div>
                     </div>
                     <div class="ally-hp-card">
                       <div class="ally-hp-top">
-                        <span><span class="ally-role back" data-i18n="desk.tagBack">Back</span><span data-i18n="unit.lynx">Volt Lynx</span></span>
+                        <span><span class="ally-role back" data-i18n="desk.tagBack">Back</span><span data-i18n="unit.mimikyu">Mimikyu</span></span>
+                        <span class="mono">159 / 159</span>
+                      </div>
+                      <div class="hp-track"><div class="hp-fill" style="width: 100%;"></div></div>
+                    </div>
+                    <div class="ally-hp-card">
+                      <div class="ally-hp-top">
+                        <span><span class="ally-role back" data-i18n="desk.tagBack">Back</span><span data-i18n="unit.charizard">Charizard</span></span>
                         <span class="mono">155 / 155</span>
                       </div>
                       <div class="hp-track"><div class="hp-fill" style="width: 100%;"></div></div>
@@ -424,18 +425,18 @@
 
                   <div class="ck-rec-box">
                     <div class="ck-rec-top">
-                      <span><span class="ally-role" data-i18n="desk.safePlay">Safe Line</span> <span id="ck-rec-move">Solar Lance</span></span>
+                      <span><span class="ally-role" data-i18n="desk.safePlay">Safe Line</span> <span id="ck-rec-move">Earthquake</span></span>
                       <span class="mono" style="font-size: 0.65rem; color: var(--brand);" data-i18n="desk.preselected">Selected</span>
                     </div>
-                    <div id="ck-rec-dmg" class="ck-rec-dmg">79–94% · Guaranteed 2HKO</div>
+                    <div id="ck-rec-dmg" class="ck-rec-dmg">85–101% · 6.3% OHKO</div>
                     <div id="ck-rec-note" class="ck-rec-note">Covers both stay-in and bench switch-in safely.</div>
                   </div>
 
-                  <div id="ck-spd-line" class="ck-spd-banner">ALLY 167 vs OPP 155 · Ally 1st (100%)</div>
+                  <div id="ck-spd-line" class="ck-spd-banner">ALLY 132 vs OPP 178 · Opp Moves 1st</div>
 
                   <div class="ck-eot-box">
                     <span style="color: var(--muted);" data-i18n="desk.eotTitle">End-of-Turn Net HP</span>
-                    <span id="ck-eot-val" class="mono" style="color: var(--text-secondary);">Ally 0 · Opp +6%</span>
+                    <span id="ck-eot-val" class="mono" style="color: var(--text-secondary);">Ally 0 · Opp 0</span>
                   </div>
                 </div>
 
@@ -443,12 +444,12 @@
                 <div class="ck-col">
                   <div class="ck-active-hero">
                     <div class="ck-active-top">
-                      <span class="ck-active-name"><span class="ally-role" data-i18n="desk.allyBadge">Ally</span> <span data-i18n="unit.wyvern">Solar Wyvern</span></span>
-                      <span class="ck-active-hp">130 / 187</span>
+                      <span class="ck-active-name"><span class="ally-role" data-i18n="desk.allyBadge">Ally</span> <span data-i18n="unit.mamoswine">Mamoswine</span></span>
+                      <span class="ck-active-hp">187 / 187</span>
                     </div>
-                    <div class="hp-track"><div class="hp-fill" style="width: 70%;"></div></div>
+                    <div class="hp-track"><div class="hp-fill" style="width: 100%;"></div></div>
                     <div class="ck-active-meta">
-                      <span><span data-i18n="desk.vsTargetLabel">Target:</span> <strong id="ck-vs-target" style="color: var(--text);">Obsidian Drake (SPD 155)</strong></span>
+                      <span><span data-i18n="desk.vsTargetLabel">Target:</span> <strong id="ck-vs-target" style="color: var(--text);">Metagross (SPD 178)</strong></span>
                       <span data-i18n="desk.fieldNeutral">Field: Neutral</span>
                     </div>
                   </div>
@@ -461,31 +462,31 @@
                   <div class="moves-grid" role="group" aria-label="4-Move Damage Trial">
                     <button type="button" class="move-card selected" data-move-idx="0">
                       <span class="move-name-row">
-                        <span data-i18n="move.m1">Solar Lance</span>
-                        <span class="tag tag-fire" data-i18n="tag.fire">Fire</span>
+                        <span data-i18n="move.m1">Earthquake</span>
+                        <span class="tag tag-ground" data-i18n="tag.ground">Ground</span>
                       </span>
-                      <span class="move-roll">79–94% · Guaranteed 2HKO</span>
+                      <span class="move-roll">85–101% · 6.3% OHKO</span>
                     </button>
                     <button type="button" class="move-card" data-move-idx="1">
                       <span class="move-name-row">
-                        <span data-i18n="move.m2">Seismic Pulse</span>
-                        <span class="tag tag-terra" data-i18n="tag.terra">Terra</span>
+                        <span data-i18n="move.m2">Icicle Crash</span>
+                        <span class="tag tag-ice" data-i18n="tag.ice">Ice</span>
                       </span>
-                      <span class="move-roll">0% · Immune</span>
+                      <span class="move-roll">18–22% · Resisted 0.5x</span>
                     </button>
                     <button type="button" class="move-card" data-move-idx="2">
                       <span class="move-name-row">
-                        <span data-i18n="move.m3">Tempest Wing</span>
-                        <span class="tag tag-wind" data-i18n="tag.wind">Wind</span>
+                        <span data-i18n="move.m3">Rock Slide</span>
+                        <span class="tag tag-rock" data-i18n="tag.rock">Rock</span>
                       </span>
-                      <span class="move-roll">44–52% · 3HKO</span>
+                      <span class="move-roll">11–14% · Resisted 0.5x</span>
                     </button>
                     <button type="button" class="move-card" data-move-idx="3">
                       <span class="move-name-row">
-                        <span data-i18n="move.m4">Quick Shard</span>
+                        <span data-i18n="move.m4">Ice Shard</span>
                         <span class="tag tag-ice" data-i18n="tag.ice">Ice</span>
                       </span>
-                      <span class="move-roll">21–25% · Priority +1</span>
+                      <span class="move-roll">8–10% · Priority +1</span>
                     </button>
                   </div>
 
@@ -524,45 +525,45 @@
                   </div>
 
                   <div class="foe-roster-list" role="group" aria-label="Opponent 6-Slot Tracker">
-                    <button type="button" class="foe-slot-btn selected" data-foe="drake">
+                    <button type="button" class="foe-slot-btn selected" data-foe="metagross">
                       <span class="foe-slot-left">
                         <span class="foe-idx">01</span>
-                        <span class="foe-slot-name" data-i18n="foe.drake">Obsidian Drake</span>
+                        <span class="foe-slot-name" data-i18n="foe.metagross">Metagross</span>
                       </span>
-                      <span class="foe-status-pill onfield" data-i18n="desk.stActive">56% · Active</span>
+                      <span class="foe-status-pill onfield" data-i18n="desk.stActive">100% · Active</span>
                     </button>
-                    <button type="button" class="foe-slot-btn" data-foe="owl">
+                    <button type="button" class="foe-slot-btn" data-foe="salamence">
                       <span class="foe-slot-left">
                         <span class="foe-idx">02</span>
-                        <span class="foe-slot-name" data-i18n="foe.owl">Frost Owl</span>
+                        <span class="foe-slot-name" data-i18n="foe.salamence">Salamence</span>
                       </span>
                       <span class="foe-status-pill" data-i18n="desk.stUnseen">Unseen</span>
                     </button>
-                    <button type="button" class="foe-slot-btn verify" data-foe="fox">
+                    <button type="button" class="foe-slot-btn verify" data-foe="gholdengo">
                       <span class="foe-slot-left">
                         <span class="foe-idx">03</span>
-                        <span class="foe-slot-name verify-text" data-i18n="foe.foxVerify">Ember Fox · Verify</span>
+                        <span class="foe-slot-name verify-text" data-i18n="foe.gholdengoVerify">Gholdengo · Verify</span>
                       </span>
                       <span class="foe-status-pill" data-i18n="desk.stUnseen">Unseen</span>
                     </button>
-                    <button type="button" class="foe-slot-btn" data-foe="golem">
+                    <button type="button" class="foe-slot-btn" data-foe="hippowdon">
                       <span class="foe-slot-left">
                         <span class="foe-idx">04</span>
-                        <span class="foe-slot-name" data-i18n="foe.golem">Quartz Golem</span>
+                        <span class="foe-slot-name" data-i18n="foe.hippowdon">Hippowdon</span>
                       </span>
                       <span class="foe-status-pill" data-i18n="desk.stUnseen">Unseen</span>
                     </button>
-                    <button type="button" class="foe-slot-btn" data-foe="serpent">
+                    <button type="button" class="foe-slot-btn" data-foe="primarina">
                       <span class="foe-slot-left">
                         <span class="foe-idx">05</span>
-                        <span class="foe-slot-name" data-i18n="foe.serpent">Coral Serpent</span>
+                        <span class="foe-slot-name" data-i18n="foe.primarina">Primarina</span>
                       </span>
                       <span class="foe-status-pill" data-i18n="desk.stUnseen">Unseen</span>
                     </button>
-                    <button type="button" class="foe-slot-btn" data-foe="raven">
+                    <button type="button" class="foe-slot-btn" data-foe="cinderace">
                       <span class="foe-slot-left">
                         <span class="foe-idx">06</span>
-                        <span class="foe-slot-name" data-i18n="foe.raven">Storm Raven</span>
+                        <span class="foe-slot-name" data-i18n="foe.cinderace">Cinderace</span>
                       </span>
                       <span class="foe-status-pill" data-i18n="desk.stUnseen">Unseen</span>
                     </button>
@@ -570,11 +571,11 @@
 
                   <div class="infer-card">
                     <div class="ck-subhead">
-                      <span><strong id="insp-name" style="color: var(--text);">Obsidian Drake</strong> · <span data-i18n="desk.infTitle">Build Inference</span></span>
+                      <span><strong id="insp-name" style="color: var(--text);">Metagross</strong> · <span data-i18n="desk.infTitle">Build Inference</span></span>
                     </div>
                     <div id="insp-mults" class="mult-row"></div>
                     <div id="insp-items" class="infer-bars"></div>
-                    <div id="insp-spread" class="infer-spread">Def+ 252 HP / 180 Def · SPD 155 · Thermal Ward 74%</div>
+                    <div id="insp-spread" class="infer-spread">Jolly 2/32/0/0/0/32 · SPD 178 · Tough Claws 100%</div>
                   </div>
 
                   <div class="ck-subhead">
@@ -1176,7 +1177,7 @@
       <div class="footer-brand">
         <strong>ChampLens</strong> · <span data-i18n="footer.tagline">Independent Cross-Platform Strategy Analytics Utility (Public Beta)</span><br />
         <span><span data-i18n="footer.supportLabel">Feedback &amp; Support: </span><a href="mailto:jpkiwihe5611@gmail.com" data-support-email>jpkiwihe5611@gmail.com</a></span>
-        <span class="footer-disclaimer" data-i18n="footer.disclaimer">ChampLens is an independent strategy calculation and visualization utility. It is not affiliated with, endorsed, sponsored, or approved by any video game publisher or trademark holder. All preview unit names and statistics shown on this page are fictional placeholders.</span>
+        <span class="footer-disclaimer" data-i18n="footer.disclaimer">ChampLens is an independent, unofficial strategy calculation and visualization utility. It is not affiliated with, endorsed, sponsored, or approved by any video game publisher or trademark holder. All referenced creature, move, and item names are property of their respective owners.</span>
       </div>
       <div class="footer-links">
         <a href="https://afdian.com/a/champlens" target="_blank" rel="noopener noreferrer" data-afdian-link class="btn-afdian" data-i18n="nav.afdian">⚡ Afdian</a>

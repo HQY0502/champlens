@@ -1,89 +1,171 @@
 // ChampLens Interactive Showcase Controller (Zero Dependencies)
-// Strictly original abstract strategy unit/skill/item data — zero third-party IP.
+// Authentic Lv.50 0–32 SP matchup, speed-tier, and 4-move damage rolls matching real ChampLens captures.
 (function () {
   var state = {
     mode: "desktop",
     scarf: false,
     tailwind: false,
     trickroom: false,
-    selectedFoeId: "drake",
+    selectedFoeId: "metagross",
     selectedMoveIdx: 0,
     scrcpyConnected: false
   };
 
-  var ALLY_ACTIVE = { id: "wyvern", nameKey: "unit.wyvern", baseSpd: 167 };
+  // Active Ally: Mamoswine (Adamant 2/32/0/0/0/32 -> 187 HP, 200 Atk, 132 Spe at Lv.50)
+  var ALLY_ACTIVE = { id: "mamoswine", nameKey: "unit.mamoswine", baseSpd: 132 };
 
   var MOVES = [
-    { id: "m1", nameKey: "move.m1", prio: false },
-    { id: "m2", nameKey: "move.m2", prio: false },
-    { id: "m3", nameKey: "move.m3", prio: false },
-    { id: "m4", nameKey: "move.m4", prio: true }
+    { id: "m1", nameKey: "move.m1", prio: false }, // Earthquake
+    { id: "m2", nameKey: "move.m2", prio: false }, // Icicle Crash
+    { id: "m3", nameKey: "move.m3", prio: false }, // Rock Slide
+    { id: "m4", nameKey: "move.m4", prio: true }   // Ice Shard (+1)
   ];
 
   var FOES = [
     {
-      id: "drake",
+      id: "metagross",
       idx: "01",
-      nameKey: "foe.drake",
+      nameKey: "foe.metagross",
       statusKey: "desk.stActive",
       statusCls: "onfield",
-      baseSpd: 155,
+      baseSpd: 178,
       mults: [
-        { k: "mult.rock4x", c: "mult-4x" },
-        { k: "mult.water2x", c: "mult-2x" },
-        { k: "mult.elec2x", c: "mult-2x" },
-        { k: "mult.ground0", c: "mult-imm" }
-      ],
-      rolls: [
-        { range: "79–94%", koKey: "roll.ko2", noteKey: "rec.drakeM1" },
-        { range: "0%", koKey: "roll.imm", noteKey: "rec.immNote" },
-        { range: "44–52%", koKey: "roll.ko3", noteKey: "rec.neutralNote" },
-        { range: "21–25%", koKey: "roll.prio", noteKey: "rec.prioNote" }
-      ],
-      items: [
-        { k: "item.regen", pct: "58.2%", w: 58 },
-        { k: "item.vest", pct: "23.3%", w: 23 },
-        { k: "item.berry", pct: "7.3%", w: 10 }
-      ],
-      spreadKey: "inf.drakeSpread",
-      eotKey: "eot.drake"
-    },
-    {
-      id: "owl",
-      idx: "02",
-      nameKey: "foe.owl",
-      statusKey: "desk.stUnseen",
-      statusCls: "",
-      baseSpd: 134,
-      mults: [
-        { k: "mult.rock4x", c: "mult-4x" },
+        { k: "mult.ground2x", c: "mult-2x" },
         { k: "mult.fire2x", c: "mult-2x" },
-        { k: "mult.steel2x", c: "mult-2x" },
-        { k: "mult.ground0", c: "mult-imm" }
+        { k: "mult.ghost2x", c: "mult-2x" },
+        { k: "mult.dark2x", c: "mult-2x" }
       ],
       rolls: [
-        { range: "106–125%", koKey: "roll.ko1", noteKey: "rec.owlM1" },
-        { range: "0%", koKey: "roll.imm", noteKey: "rec.immNote" },
-        { range: "52–61%", koKey: "roll.ko2", noteKey: "rec.neutralNote" },
-        { range: "28–34%", koKey: "roll.prio", noteKey: "rec.prioNote" }
+        { range: "85–101%", koKey: "roll.ko1r6", noteKey: "rec.metaM1" },
+        { range: "18–22%", koKey: "roll.res", noteKey: "rec.neutralNote" },
+        { range: "11–14%", koKey: "roll.res", noteKey: "rec.neutralNote" },
+        { range: "8–10%", koKey: "roll.prio", noteKey: "rec.prioNote" }
       ],
       items: [
-        { k: "item.boots", pct: "64.0%", w: 64 },
-        { k: "item.sash", pct: "21.5%", w: 22 },
-        { k: "item.berry", pct: "9.1%", w: 11 }
+        { k: "item.metagrossite", pct: "62.4%", w: 62 },
+        { k: "item.weakpolicy", pct: "21.8%", w: 22 },
+        { k: "item.vest", pct: "11.5%", w: 12 }
       ],
-      spreadKey: "inf.owlSpread",
+      spreadKey: "inf.metaSpread",
       eotKey: "eot.neutral"
     },
     {
-      id: "fox",
+      id: "salamence",
+      idx: "02",
+      nameKey: "foe.salamence",
+      statusKey: "desk.stUnseen",
+      statusCls: "",
+      baseSpd: 167,
+      mults: [
+        { k: "mult.ice4x", c: "mult-4x" },
+        { k: "mult.rock2x", c: "mult-2x" },
+        { k: "mult.fairy2x", c: "mult-2x" },
+        { k: "mult.ground0", c: "mult-imm" }
+      ],
+      rolls: [
+        { range: "0%", koKey: "roll.imm", noteKey: "rec.immNote" },
+        { range: "168–198%", koKey: "roll.ko1", noteKey: "rec.salaM2" },
+        { range: "64–76%", koKey: "roll.ko2", noteKey: "rec.neutralNote" },
+        { range: "84–100%", koKey: "roll.prio1r", noteKey: "rec.salaM4" }
+      ],
+      items: [
+        { k: "item.boots", pct: "44.0%", w: 44 },
+        { k: "item.orb", pct: "28.4%", w: 28 },
+        { k: "item.sitrus", pct: "16.2%", w: 16 }
+      ],
+      spreadKey: "inf.salaSpread",
+      eotKey: "eot.neutral"
+    },
+    {
+      id: "gholdengo",
       idx: "03",
-      nameKey: "foe.foxVerify",
-      cleanNameKey: "foe.fox",
+      nameKey: "foe.gholdengoVerify",
+      cleanNameKey: "foe.gholdengo",
       statusKey: "desk.stVerify",
       statusCls: "",
       verify: true,
-      baseSpd: 172,
+      baseSpd: 149,
+      mults: [
+        { k: "mult.ground2x", c: "mult-2x" },
+        { k: "mult.fire2x", c: "mult-2x" },
+        { k: "mult.dark2x", c: "mult-2x" },
+        { k: "mult.normal0", c: "mult-imm" }
+      ],
+      rolls: [
+        { range: "98–116%", koKey: "roll.ko1r87", noteKey: "rec.gholdM1" },
+        { range: "26–31%", koKey: "roll.res", noteKey: "rec.neutralNote" },
+        { range: "16–19%", koKey: "roll.res", noteKey: "rec.neutralNote" },
+        { range: "12–15%", koKey: "roll.prio", noteKey: "rec.prioNote" }
+      ],
+      items: [
+        { k: "item.scarf", pct: "41.5%", w: 42 },
+        { k: "item.leftovers", pct: "30.2%", w: 30 },
+        { k: "item.balloon", pct: "19.8%", w: 20 }
+      ],
+      spreadKey: "inf.gholdSpread",
+      eotKey: "eot.leftovers"
+    },
+    {
+      id: "hippowdon",
+      idx: "04",
+      nameKey: "foe.hippowdon",
+      statusKey: "desk.stUnseen",
+      statusCls: "",
+      baseSpd: 67,
+      mults: [
+        { k: "mult.ice2x", c: "mult-2x" },
+        { k: "mult.water2x", c: "mult-2x" },
+        { k: "mult.grass2x", c: "mult-2x" },
+        { k: "mult.elec0", c: "mult-imm" }
+      ],
+      rolls: [
+        { range: "36–43%", koKey: "roll.ko3", noteKey: "rec.neutralNote" },
+        { range: "62–74%", koKey: "roll.ko2", noteKey: "rec.hippoM2" },
+        { range: "14–17%", koKey: "roll.res", noteKey: "rec.neutralNote" },
+        { range: "29–35%", koKey: "roll.prio", noteKey: "rec.prioNote" }
+      ],
+      items: [
+        { k: "item.sitrus", pct: "56.4%", w: 56 },
+        { k: "item.helmet", pct: "28.1%", w: 28 },
+        { k: "item.leftovers", pct: "11.2%", w: 12 }
+      ],
+      spreadKey: "inf.hippoSpread",
+      eotKey: "eot.sand"
+    },
+    {
+      id: "primarina",
+      idx: "05",
+      nameKey: "foe.primarina",
+      statusKey: "desk.stUnseen",
+      statusCls: "",
+      baseSpd: 82,
+      mults: [
+        { k: "mult.elec2x", c: "mult-2x" },
+        { k: "mult.grass2x", c: "mult-2x" },
+        { k: "mult.poison2x", c: "mult-2x" },
+        { k: "mult.dragon0", c: "mult-imm" }
+      ],
+      rolls: [
+        { range: "58–69%", koKey: "roll.ko2", noteKey: "rec.primaM1" },
+        { range: "25–30%", koKey: "roll.res", noteKey: "rec.neutralNote" },
+        { range: "29–35%", koKey: "roll.ko3", noteKey: "rec.neutralNote" },
+        { range: "12–15%", koKey: "roll.prio", noteKey: "rec.prioNote" }
+      ],
+      items: [
+        { k: "item.vest", pct: "47.8%", w: 48 },
+        { k: "item.sitrus", pct: "29.5%", w: 30 },
+        { k: "item.leftovers", pct: "14.1%", w: 15 }
+      ],
+      spreadKey: "inf.primaSpread",
+      eotKey: "eot.neutral"
+    },
+    {
+      id: "cinderace",
+      idx: "06",
+      nameKey: "foe.cinderace",
+      statusKey: "desk.stUnseen",
+      statusCls: "",
+      baseSpd: 188,
       mults: [
         { k: "mult.water2x", c: "mult-2x" },
         { k: "mult.ground2x", c: "mult-2x" },
@@ -91,98 +173,17 @@
         { k: "mult.fire05", c: "mult-res" }
       ],
       rolls: [
-        { range: "34–41%", koKey: "roll.ko3", noteKey: "rec.neutralNote" },
-        { range: "88–104%", koKey: "roll.ko1r", noteKey: "rec.foxM2" },
-        { range: "62–73%", koKey: "roll.ko2", noteKey: "rec.neutralNote" },
-        { range: "31–37%", koKey: "roll.prio", noteKey: "rec.prioNote" }
+        { range: "112–132%", koKey: "roll.ko1", noteKey: "rec.cinderM1" },
+        { range: "38–45%", koKey: "roll.res", noteKey: "rec.neutralNote" },
+        { range: "74–88%", koKey: "roll.ko2", noteKey: "rec.neutralNote" },
+        { range: "18–22%", koKey: "roll.prio", noteKey: "rec.prioNote" }
       ],
       items: [
-        { k: "item.sash", pct: "51.4%", w: 51 },
-        { k: "item.orb", pct: "29.8%", w: 30 },
-        { k: "item.boots", pct: "12.0%", w: 14 }
+        { k: "item.sash", pct: "48.5%", w: 49 },
+        { k: "item.boots", pct: "31.2%", w: 31 },
+        { k: "item.orb", pct: "14.6%", w: 15 }
       ],
-      spreadKey: "inf.foxSpread",
-      eotKey: "eot.neutral"
-    },
-    {
-      id: "golem",
-      idx: "04",
-      nameKey: "foe.golem",
-      statusKey: "desk.stUnseen",
-      statusCls: "",
-      baseSpd: 92,
-      mults: [
-        { k: "mult.fire2x", c: "mult-2x" },
-        { k: "mult.water2x", c: "mult-2x" },
-        { k: "mult.ground2x", c: "mult-2x" },
-        { k: "mult.elec0", c: "mult-imm" }
-      ],
-      rolls: [
-        { range: "68–81%", koKey: "roll.ko2", noteKey: "rec.golemM1" },
-        { range: "74–88%", koKey: "roll.ko2", noteKey: "rec.golemM1" },
-        { range: "22–27%", koKey: "roll.res", noteKey: "rec.neutralNote" },
-        { range: "12–15%", koKey: "roll.prio", noteKey: "rec.prioNote" }
-      ],
-      items: [
-        { k: "item.regen", pct: "61.7%", w: 62 },
-        { k: "item.vest", pct: "24.9%", w: 25 },
-        { k: "item.helm", pct: "8.4%", w: 11 }
-      ],
-      spreadKey: "inf.golemSpread",
-      eotKey: "eot.drake"
-    },
-    {
-      id: "serpent",
-      idx: "05",
-      nameKey: "foe.serpent",
-      statusKey: "desk.stUnseen",
-      statusCls: "",
-      baseSpd: 121,
-      mults: [
-        { k: "mult.elec2x", c: "mult-2x" },
-        { k: "mult.grass2x", c: "mult-2x" },
-        { k: "mult.fire05", c: "mult-res" },
-        { k: "mult.water05", c: "mult-res" }
-      ],
-      rolls: [
-        { range: "29–35%", koKey: "roll.res", noteKey: "rec.neutralNote" },
-        { range: "54–64%", koKey: "roll.ko2", noteKey: "rec.serpentM2" },
-        { range: "58–69%", koKey: "roll.ko2", noteKey: "rec.serpentM2" },
-        { range: "14–17%", koKey: "roll.prio", noteKey: "rec.prioNote" }
-      ],
-      items: [
-        { k: "item.regen", pct: "54.6%", w: 55 },
-        { k: "item.berry", pct: "27.1%", w: 27 },
-        { k: "item.helm", pct: "11.8%", w: 14 }
-      ],
-      spreadKey: "inf.serpentSpread",
-      eotKey: "eot.drake"
-    },
-    {
-      id: "raven",
-      idx: "06",
-      nameKey: "foe.raven",
-      statusKey: "desk.stUnseen",
-      statusCls: "",
-      baseSpd: 184,
-      mults: [
-        { k: "mult.ice2x", c: "mult-2x" },
-        { k: "mult.rock2x", c: "mult-2x" },
-        { k: "mult.ground0", c: "mult-imm" },
-        { k: "mult.steel05", c: "mult-res" }
-      ],
-      rolls: [
-        { range: "86–101%", koKey: "roll.ko1r", noteKey: "rec.ravenM1" },
-        { range: "0%", koKey: "roll.imm", noteKey: "rec.immNote" },
-        { range: "39–46%", koKey: "roll.ko3", noteKey: "rec.neutralNote" },
-        { range: "48–57%", koKey: "roll.prio2", noteKey: "rec.prioNote" }
-      ],
-      items: [
-        { k: "item.orb", pct: "46.5%", w: 47 },
-        { k: "item.boots", pct: "33.2%", w: 33 },
-        { k: "item.sash", pct: "14.1%", w: 16 }
-      ],
-      spreadKey: "inf.ravenSpread",
+      spreadKey: "inf.cinderSpread",
       eotKey: "eot.neutral"
     }
   ];
@@ -203,10 +204,11 @@
 
   function renderAndroidOverlay() {
     var overlaySlots = [
-      { id: "slot1", base: 155 },
-      { id: "slot2", base: 134 },
-      { id: "slot3", base: 121 }
+      { id: "slot1", base: 167 }, // Salamence
+      { id: "slot2", base: 149 }, // Gholdengo
+      { id: "slot3", base: 82 }   // Primarina
     ];
+    // Reference Ally: Charizard (Neutral 32 SP -> SPD 152)
     var refSpd = calcAllySpeed(152);
 
     overlaySlots.forEach(function (slot) {
@@ -401,8 +403,8 @@
     document.querySelectorAll(".foe-slot-btn[data-foe]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         state.selectedFoeId = btn.getAttribute("data-foe");
-        // Pick optimal default move against this target
-        state.selectedMoveIdx = (state.selectedFoeId === "fox" || state.selectedFoeId === "serpent") ? 1 : 0;
+        // Pick optimal super-effective default move against each Pokémon
+        state.selectedMoveIdx = (state.selectedFoeId === "salamence" || state.selectedFoeId === "hippowdon") ? 1 : 0;
         renderDesktopCompanion();
       });
     });
