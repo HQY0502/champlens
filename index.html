@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ChampLens — Free Public Beta Strategy Analytics Toolbox (Android &amp; scrcpy PC)</title>
   <meta name="description" content="ChampLens is a free Public Beta turn-based strategy calculator suite featuring an Android floating overlay and a Windows scrcpy USB 3-column tactical cockpit. 100% local RAM processing, no license key required." />
-  <link rel="stylesheet" href="styles.css?v=20261228f" />
-  <script src="config.js?v=20261228f" defer></script>
-  <script src="app.js?v=20261228f" defer></script>
-  <script src="i18n.js?v=20261228f" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261228g" />
+  <script src="config.js?v=20261228g" defer></script>
+  <script src="app.js?v=20261228g" defer></script>
+  <script src="i18n.js?v=20261228g" defer></script>
 </head>
 <body>
   <header class="navbar">
@@ -34,6 +34,7 @@
 
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#ecosystem" data-i18n="nav.ecosystem">Dual Platforms</a>
+        <a href="#showcase" data-i18n="nav.showcase">Live Shots</a>
         <a href="#calculators" data-i18n="nav.calculators">Calculators</a>
         <a href="#workflow" data-i18n="nav.workflow">How It Works</a>
         <a href="#compare" data-i18n="nav.compare">Modules</a>
@@ -63,6 +64,7 @@
     <div id="mobile-menu" class="mobile-menu">
       <div class="mobile-menu-links">
         <a href="#ecosystem" data-i18n="nav.ecosystem">Dual Platforms</a>
+        <a href="#showcase" data-i18n="nav.showcase">Live Shots</a>
         <a href="#calculators" data-i18n="nav.calculators">Calculators</a>
         <a href="#workflow" data-i18n="nav.workflow">How It Works</a>
         <a href="#compare" data-i18n="nav.compare">Modules</a>
@@ -539,6 +541,67 @@
               <span class="plat-badge gold" data-i18n="desk.includedBadge">Unlocked Free in Public Beta</span>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE DESKTOP SCREENSHOTS SHOWCASE -->
+    <section id="showcase" class="section section-showcase">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="shot.eyebrow">Real-Device Capture</span>
+          <h2 data-i18n="shot.title">Live Windows Desktop Screenshots</h2>
+          <p data-i18n="shot.sub">Frames extracted directly from real USB scrcpy test recordings—showing auto-docked dual side panels running with WGC &amp; PrintWindow capture. Click any screenshot to inspect full size.</p>
+        </div>
+
+        <div class="showcase-grid">
+          <figure class="shot-card">
+            <button type="button" class="shot-thumb-btn" data-shot-index="0" aria-label="Zoom Team Preview TOP 3 screenshot">
+              <img src="assets/showcase/shot-01-preview-top3.webp" alt="ChampLens Windows Desktop Team Preview TOP 3 lineup recommendations via WGC capture" loading="lazy" width="1920" height="990" />
+              <span class="shot-zoom-pill" data-i18n="shot.zoom">Zoom</span>
+            </button>
+            <figcaption class="shot-caption">
+              <span class="shot-badge" data-i18n="shot.badge1">WGC · Team Preview</span>
+              <h3 data-i18n="shot.t1">TOP 3 Lead &amp; Lineup Recommendations</h3>
+              <p data-i18n="shot.d1">Auto-recognizes all 6 opponent slots from team preview, estimates archetype threats, and ranks scored lead combinations.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <button type="button" class="shot-thumb-btn" data-shot-index="1" aria-label="Zoom Type Weakness & Resistance Matrix screenshot">
+              <img src="assets/showcase/shot-02-weakness-matrix.webp" alt="ChampLens Windows Desktop Type Weakness and Resistance Matrix via PrintWindow capture" loading="lazy" width="1920" height="990" />
+              <span class="shot-zoom-pill" data-i18n="shot.zoom">Zoom</span>
+            </button>
+            <figcaption class="shot-caption">
+              <span class="shot-badge" data-i18n="shot.badge2">PrintWindow · Matchups</span>
+              <h3 data-i18n="shot.t2">Instant Weakness &amp; Resistance Matrix</h3>
+              <p data-i18n="shot.d2">Displays stacked 4x / 2x / immunity multipliers per opponent slot alongside the synced 6-slot tracker and one-click roster review.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <button type="button" class="shot-thumb-btn" data-shot-index="2" aria-label="Zoom Live Speed-Tier Ladder screenshot">
+              <img src="assets/showcase/shot-03-speed-tiers.webp" alt="ChampLens Windows Desktop live speed-tier ladder comparing ally and opponent ranges" loading="lazy" width="1920" height="990" />
+              <span class="shot-zoom-pill" data-i18n="shot.zoom">Zoom</span>
+            </button>
+            <figcaption class="shot-caption">
+              <span class="shot-badge" data-i18n="shot.badge3">PrintWindow · Speed Tiers</span>
+              <h3 data-i18n="shot.t3">Live Speed-Tier Ladder &amp; Field Toggles</h3>
+              <p data-i18n="shot.d3">Compares your team against opponent speed ranges with one-click Base, Tailwind, Opponent Tailwind, and Trick Room toggles.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <button type="button" class="shot-thumb-btn" data-shot-index="3" aria-label="Zoom Live In-Battle Turn Decision screenshot">
+              <img src="assets/showcase/shot-04-live-battle.webp" alt="ChampLens Windows Desktop live in-battle damage rolls, threat alerts, and build inference" loading="lazy" width="1920" height="990" />
+              <span class="shot-zoom-pill" data-i18n="shot.zoom">Zoom</span>
+            </button>
+            <figcaption class="shot-caption">
+              <span class="shot-badge" data-i18n="shot.badge4">WGC · Live Battle</span>
+              <h3 data-i18n="shot.t4">Real-Time Damage Rolls &amp; Build Inference</h3>
+              <p data-i18n="shot.d4">Tracks remaining HP, calculates KO odds and incoming threats on the left, and infers opponent items, stats, and likely moves on the right.</p>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -1102,5 +1165,25 @@
       </div>
     </div>
   </footer>
+
+  <!-- SCREENSHOT LIGHTBOX -->
+  <div id="shot-lightbox" class="shot-lightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot Preview">
+    <div class="lb-backdrop" data-lb-close></div>
+    <div class="lb-dialog">
+      <div class="lb-topbar">
+        <div class="lb-meta">
+          <span id="lb-counter" class="lb-counter mono">1 / 4</span>
+          <h3 id="lb-title"></h3>
+        </div>
+        <button type="button" class="lb-btn lb-close" data-lb-close aria-label="Close preview">&times;</button>
+      </div>
+      <div class="lb-stage">
+        <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Previous screenshot">&#8249;</button>
+        <img id="lb-img" src="" alt="" />
+        <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Next screenshot">&#8250;</button>
+      </div>
+      <p id="lb-caption" class="lb-caption"></p>
+    </div>
+  </div>
 </body>
 </html>

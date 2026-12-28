@@ -441,6 +441,61 @@
       renderAll();
     };
 
+    // Live Desktop Screenshots Lightbox
+    var lightbox = document.getElementById("shot-lightbox");
+    var lbImg = document.getElementById("lb-img");
+    var lbTitle = document.getElementById("lb-title");
+    var lbCaption = document.getElementById("lb-caption");
+    var lbCounter = document.getElementById("lb-counter");
+    var lbPrev = document.getElementById("lb-prev");
+    var lbNext = document.getElementById("lb-next");
+    var shotCards = Array.prototype.slice.call(document.querySelectorAll(".shot-card"));
+    var activeShotIdx = -1;
+
+    function showShot(idx) {
+      if (!lightbox || !shotCards.length) return;
+      activeShotIdx = (idx + shotCards.length) % shotCards.length;
+      var card = shotCards[activeShotIdx];
+      var img = card.querySelector("img");
+      var h3 = card.querySelector("h3");
+      var p = card.querySelector("p");
+      if (lbImg && img) {
+        lbImg.src = img.currentSrc || img.src;
+        lbImg.alt = img.alt || "";
+      }
+      if (lbTitle) lbTitle.textContent = h3 ? h3.textContent : "";
+      if (lbCaption) lbCaption.textContent = p ? p.textContent : "";
+      if (lbCounter) lbCounter.textContent = (activeShotIdx + 1) + " / " + shotCards.length;
+      lightbox.hidden = false;
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      if (!lightbox) return;
+      lightbox.hidden = true;
+      activeShotIdx = -1;
+      document.body.style.overflow = "";
+    }
+
+    if (lightbox && shotCards.length) {
+      document.querySelectorAll("[data-shot-index]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          showShot(parseInt(btn.getAttribute("data-shot-index"), 10) || 0);
+        });
+      });
+      lightbox.querySelectorAll("[data-lb-close]").forEach(function (el) {
+        el.addEventListener("click", closeLightbox);
+      });
+      if (lbPrev) lbPrev.addEventListener("click", function () { showShot(activeShotIdx - 1); });
+      if (lbNext) lbNext.addEventListener("click", function () { showShot(activeShotIdx + 1); });
+      document.addEventListener("keydown", function (e) {
+        if (lightbox.hidden) return;
+        if (e.key === "Escape") closeLightbox();
+        else if (e.key === "ArrowLeft") showShot(activeShotIdx - 1);
+        else if (e.key === "ArrowRight") showShot(activeShotIdx + 1);
+      });
+    }
+
     renderAll();
   });
 })();
