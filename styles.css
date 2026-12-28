@@ -2980,3 +2980,80 @@ footer {
     animation: none !important;
   }
 }
+
+/* ==========================================================================
+   Public Beta Notice & Direct Download Footnotes (v0.9.0-beta.1)
+   ========================================================================== */
+.beta-notice-box {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--panel-3);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.beta-notice-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.beta-badge {
+  flex-shrink: 0;
+  margin-top: 2px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.beta-badge-warn {
+  color: #ffe29a;
+  background: rgba(245, 185, 66, 0.14);
+  border: 1px solid rgba(245, 185, 66, 0.42);
+}
+
+.beta-badge-info {
+  color: #bce6ff;
+  background: var(--sky-soft);
+  border: 1px solid rgba(85, 190, 252, 0.36);
+}
+
+.plan-foot a {
+  color: var(--brand);
+  text-decoration: underline;
+  text-decoration-color: rgba(88, 220, 196, 0.4);
+  text-underline-offset: 3px;
+}
+
+.plan-foot a:hover {
+  color: #8cf2df;
+}
+
+.req-note {
+  margin: 2px 0 12px;
+  padding: 8px 11px;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  line-height: 1.48;
+}
+
+.req-note-warn {
+  color: #ffe5a6;
+  background: rgba(245, 185, 66, 0.09);
+  border: 1px solid rgba(245, 185, 66, 0.28);
+}
+
+.req-note-info {
+  color: #c7e8ff;
+  background: rgba(85, 190, 252, 0.08);
+  border: 1px solid rgba(85, 190, 252, 0.24);
+}

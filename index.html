@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ChampLens — Free Public Beta Strategy Analytics Toolbox (Android &amp; scrcpy PC)</title>
   <meta name="description" content="ChampLens is a free Public Beta turn-based strategy calculator suite featuring an Android floating overlay and a Windows scrcpy USB 3-column tactical cockpit. 100% local RAM processing, no license key required." />
-  <link rel="stylesheet" href="styles.css?v=20261228e" />
-  <script src="config.js?v=20261228e" defer></script>
-  <script src="app.js?v=20261228e" defer></script>
-  <script src="i18n.js?v=20261228e" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261228f" />
+  <script src="config.js?v=20261228f" defer></script>
+  <script src="app.js?v=20261228f" defer></script>
+  <script src="i18n.js?v=20261228f" defer></script>
 </head>
 <body>
   <header class="navbar">
@@ -724,15 +724,28 @@
               <li data-i18n="pricing.proL4">Continuous Beta builds &amp; static season rule JSON updates</li>
             </ul>
 
+            <div class="beta-notice-box" role="note">
+              <div class="beta-notice-row">
+                <span class="beta-badge beta-badge-warn">Android</span>
+                <span data-i18n-html="pricing.betaNoteAndroid"><strong>Known bugs present</strong> — for casual testing only; please do <strong>not</strong> use in ranked matches.</span>
+              </div>
+              <div class="beta-notice-row">
+                <span class="beta-badge beta-badge-info">Windows</span>
+                <span data-i18n-html="pricing.betaNoteDesktop">Core workflow is mature; some <strong>battle strategy recommendations</strong> are still under live validation.</span>
+              </div>
+            </div>
+
             <div class="btn-dl-grid">
-              <a href="https://github.com/HQY0502/champlens/releases" target="_blank" rel="noopener noreferrer" data-apk-link class="btn btn-primary" data-i18n="pricing.dlAndroid">
+              <a href="https://github.com/HQY0502/champlens/releases/download/v0.9.0-beta.1/ChampLens-Android-Beta-arm64.apk" target="_blank" rel="noopener noreferrer" data-apk-link class="btn btn-primary" data-i18n="pricing.dlAndroid">
                 Android APK (Beta)
               </a>
-              <a href="https://github.com/HQY0502/champlens/releases" target="_blank" rel="noopener noreferrer" data-desktop-link class="btn btn-secondary" data-i18n="pricing.dlWindows">
+              <a href="https://github.com/HQY0502/champlens/releases/download/v0.9.0-beta.1/ChampLens-Desktop-Beta-win-x64.zip" target="_blank" rel="noopener noreferrer" data-desktop-link class="btn btn-secondary" data-i18n="pricing.dlWindows">
                 Windows PC (Beta)
               </a>
             </div>
-            <p class="plan-foot" data-i18n="pricing.freeFoot">Hosted via GitHub Releases · Check system requirements below.</p>
+            <p class="plan-foot">
+              <a href="https://github.com/HQY0502/champlens/releases/tag/v0.9.0-beta.1" target="_blank" rel="noopener noreferrer" data-release-notes-link data-i18n="pricing.releaseNotes">Release notes &amp; SHA-256 checksums (v0.9.0-beta.1)</a>
+            </p>
           </article>
 
           <!-- Card 2: Voluntary Tip Jar (Afdian + Ko-fi) -->
@@ -970,7 +983,8 @@
               <li><span data-i18n="req.screen">Form Factors</span><span data-i18n="req.andScreens">Phones, Foldables, Tablets</span></li>
               <li><span data-i18n="req.net">Internet Required?</span><span data-i18n="req.netVal">Works 100% offline (optional JSON)</span></li>
             </ul>
-            <a href="https://github.com/HQY0502/champlens/releases" target="_blank" rel="noopener noreferrer" data-apk-link class="btn btn-secondary btn-sm" data-i18n="req.andBtn">Download Android Beta (GitHub Releases)</a>
+            <p class="req-note req-note-warn" data-i18n="req.andNote">⚠ Early Beta with known bugs — for testing only, please do not use in ranked matches.</p>
+            <a href="https://github.com/HQY0502/champlens/releases/download/v0.9.0-beta.1/ChampLens-Android-Beta-arm64.apk" target="_blank" rel="noopener noreferrer" data-apk-link class="btn btn-secondary btn-sm" data-i18n="req.andBtn">Download Android Beta (.apk)</a>
           </div>
 
           <div class="req-card">
@@ -984,7 +998,8 @@
               <li><span data-i18n="req.res">Recommended Output</span><span>1080p / 720p (30 or 60 FPS)</span></li>
               <li><span data-i18n="req.mem">Memory Footprint</span><span data-i18n="req.pcMem">8 GB RAM recommended</span></li>
             </ul>
-            <a href="https://github.com/HQY0502/champlens/releases" target="_blank" rel="noopener noreferrer" data-desktop-link class="btn btn-secondary btn-sm" data-i18n="req.pcBtn">Download Windows Beta (GitHub Releases)</a>
+            <p class="req-note req-note-info" data-i18n="req.pcNote">ℹ Bundled scrcpy 5.1. Extract to a normal folder (e.g. D:\ChampLens) for WGC. Battle strategies are still under validation.</p>
+            <a href="https://github.com/HQY0502/champlens/releases/download/v0.9.0-beta.1/ChampLens-Desktop-Beta-win-x64.zip" target="_blank" rel="noopener noreferrer" data-desktop-link class="btn btn-secondary btn-sm" data-i18n="req.pcBtn">Download Windows Beta (.zip)</a>
           </div>
         </div>
       </div>
