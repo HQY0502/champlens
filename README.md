@@ -55,8 +55,9 @@ All frames below are captured directly from a real Android phone connected via U
 
 ## 📦 Downloads & Checksums / 下载与校验值
 
-> **No account, subscription, or activation key required during Public Beta.**  
-> **公测期间免注册、免绑卡、免激活码，全功能直接免费体验。**
+> **100% Free Forever — zero subscriptions, paywalls, or activation keys.**  
+> **永久完全免费 —— 免注册、免绑卡、免激活码、无任何付费墙。**  
+> **⚠️ Anti-Resale / 防倒卖提示：** ChampLens has **never authorized** anyone to sell, rent, or charge for this tool (e.g. on Xianyu/闲鱼, Taobao/淘宝, or third-party sites). If you paid for it anywhere, demand an immediate refund and report the seller.
 
 | Platform / 平台 | File / 安装包 | Size | SHA-256 | Status / 说明 |
 | :--- | :--- | ---: | :--- | :--- |
@@ -130,11 +131,19 @@ All frames below are captured directly from a real Android phone connected via U
 
 ---
 
+## ⚠️ Disclaimer / 免责声明
+
+- **Independent Free Utility / 永久免费非官方工具：** ChampLens is permanently free and unaffiliated with, unendorsed by, or unsponsored by Nintendo, Creatures Inc., GAME FREAK inc., or The Pokémon Company. All referenced creature, move, and item names belong to their respective owners.
+- **Strictly Visual Boundary / 纯视觉边界：** Reads only your `scrcpy` mirror window, imported screenshots, or user-tapped Android `MediaProjection` frames in local RAM. **Zero memory reading, zero packet sniffing, zero game file modification, zero automated inputs.**
+- **Rule Compliance & AS-IS / 赛事合规与按现状提供：** Do **not** use ChampLens in any official tournament or environment prohibiting external calculation tools. Provided **AS IS**; calculation outputs and optional `F3` AI suggestions are reference only. Full bilingual terms: **[免责声明 / Disclaimer](disclaimer.html)**.
+
+---
+
 ## 🔒 Privacy & Compliance / 隐私与合规
 
 - **100% Local RAM Processing / 纯本地内存处理：** Visual frames are analyzed inside volatile RAM and discarded immediately. Zero screenshots or match videos are ever uploaded to any cloud server.
 - **Strictly Visual / 严格纯视觉边界：** Reads only your `scrcpy` mirror window (or user-initiated Android `MediaProjection` frame / imported screenshot). **Zero memory reading, zero packet sniffing, zero game file modification, zero automated input injection.**
-- **Legal Policies / 相关政策：** [Privacy Policy](privacy.html) · [Terms of Use](terms.html) · [Supporter Policy](refund.html)
+- **Legal Policies / 相关政策：** [免责声明 / Disclaimer](disclaimer.html) · [Privacy Policy](privacy.html) · [Terms of Use](terms.html) · [Supporter Policy](refund.html)
 
 ---
 

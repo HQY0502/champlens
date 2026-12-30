@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ChampLens — Free Public Beta Strategy Analytics Toolbox (Android &amp; scrcpy PC)</title>
-  <meta name="description" content="ChampLens is a free Public Beta turn-based strategy calculator suite featuring an Android floating overlay and a Windows scrcpy USB 3-column tactical cockpit. 100% local RAM processing, no license key required." />
-  <link rel="icon" type="image/png" href="assets/brand/favicon.png?v=20261229k" />
-  <link rel="apple-touch-icon" href="assets/brand/icon-dark-1024.png?v=20261229k" />
+  <title>ChampLens — Free Forever Strategy Analytics Toolbox (Android &amp; scrcpy PC)</title>
+  <meta name="description" content="ChampLens is a permanently free turn-based strategy calculator suite featuring a Windows scrcpy USB 3-column tactical cockpit and an Android floating overlay. 100% local RAM processing, zero paywalls or activation keys." />
+  <link rel="icon" type="image/png" href="assets/brand/favicon.png?v=20261230c" />
+  <link rel="apple-touch-icon" href="assets/brand/icon-dark-1024.png?v=20261230c" />
   <meta property="og:image" content="https://hqy0502.github.io/champlens/assets/brand/icon-dark-1024.png" />
   <script>try{if(localStorage.getItem("champlens_theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css?v=20261230b" />
-  <script src="config.js?v=20261230b" defer></script>
-  <script src="app.js?v=20261230b" defer></script>
-  <script src="i18n.js?v=20261230b" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261230c" />
+  <script src="config.js?v=20261230c" defer></script>
+  <script src="app.js?v=20261230c" defer></script>
+  <script src="i18n.js?v=20261230c" defer></script>
 </head>
 <body>
   <header class="navbar">
@@ -31,7 +31,7 @@
         <a href="#calculators" data-i18n="nav.calculators">Calculators</a>
         <a href="#workflow" data-i18n="nav.workflow">How It Works</a>
         <a href="#compare" data-i18n="nav.compare">Modules</a>
-        <a href="#pricing" data-i18n="nav.pricing">Beta &amp; Support</a>
+        <a href="#download" data-i18n="nav.download">Download</a>
         <a href="#faq" data-i18n="nav.faq">FAQ</a>
         <a href="#community" data-i18n="nav.community">Community</a>
       </nav>
@@ -50,7 +50,7 @@
           <option value="es">Español</option>
         </select>
         <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme"></button>
-        <a href="#pricing" class="btn btn-primary btn-sm nav-cta-desktop" data-i18n="nav.cta">Free Beta</a>
+        <a href="#download" class="btn btn-primary btn-sm nav-cta-desktop" data-i18n="nav.cta">Free Download</a>
         <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
             <path d="M4 7h16M4 12h16M4 17h16" />
@@ -66,9 +66,10 @@
         <a href="#calculators" data-i18n="nav.calculators">Calculators</a>
         <a href="#workflow" data-i18n="nav.workflow">How It Works</a>
         <a href="#compare" data-i18n="nav.compare">Modules</a>
-        <a href="#pricing" data-i18n="nav.pricing">Beta &amp; Support</a>
+        <a href="#download" data-i18n="nav.download">Download</a>
         <a href="#faq" data-i18n="nav.faq">FAQ</a>
         <a href="#community" data-i18n="nav.community">Community</a>
+        <a href="#disclaimer" data-i18n="nav.disclaimer">Disclaimer</a>
       </div>
     </div>
   </header>
@@ -80,20 +81,20 @@
         <div class="hero-copy">
           <a href="#showcase" class="ann-pill">
             <b class="ann-tag">BETA</b>
-            <span data-i18n="hero.badge">Public Beta Open · 100% Local On-Device Processing</span>
+            <span data-i18n="hero.badge">100% Free Forever · Local On-Device Processing</span>
             <span class="ann-arrow" aria-hidden="true">&rsaquo;</span>
           </a>
           <h1 data-i18n-html="hero.title">Precision Matchup Math, Speed Tiers &amp; <span class="grad-text">Dual&#8209;Screen Companion.</span></h1>
           <p class="hero-lead" data-i18n="hero.lead">
-            ChampLens is a turn-based strategy calculator toolbox built for both mobile and desk setups. Run a lightweight floating overlay directly on Android, or link your phone to a Windows PC over USB via scrcpy for an auto-docked 3-column tactical cockpit with 4-move KO trials, opponent build inference, and speed-tier math.
+            ChampLens is a permanently free turn-based strategy calculator toolbox built for both mobile and desk setups. Link your phone to a Windows PC over USB via scrcpy for an auto-docked 3-column tactical cockpit with 4-move KO trials, opponent build inference, and speed-tier math, or try the lightweight Android floating overlay.
           </p>
           <div class="hero-terms" data-i18n-html="hero.terms">
-            <strong>Public Beta · 100% Free Trial (No Activation Key Needed)</strong>
-            <span>All Android Overlay &amp; Desktop scrcpy features are unlocked free during Beta. Voluntary tips welcome via Afdian or Ko-fi.</span>
+            <strong>100% Free Forever · Zero Paywalls or Activation Keys</strong>
+            <span>Windows USB scrcpy 3-column cockpit &amp; Android overlay — currently at v0.9.0-beta.1.</span>
           </div>
           <div class="hero-actions">
-            <a href="#pricing" class="btn btn-primary" data-i18n="hero.buyBtn">
-              Download Free Beta
+            <a href="#download" class="btn btn-primary" data-i18n="hero.buyBtn">
+              Free Download
             </a>
             <a href="#showcase" class="btn btn-secondary" data-i18n="hero.shotBtn">
               View Live Screenshots
@@ -132,17 +133,17 @@
             </div>
 
             <div class="hero-toast">
-              <img src="assets/brand/logo-kiwi-128.png?v=20261230a" alt="" width="28" height="28" />
+              <img src="assets/brand/logo-kiwi-128.png?v=20261230c" alt="" width="28" height="28" />
               <div class="hero-toast-body">
-                <strong data-i18n="heroCard.title">ChampLens Public Beta Suite</strong>
+                <strong data-i18n="heroCard.title">ChampLens Strategy Suite</strong>
                 <span class="live-pill" data-i18n="heroCard.pill">Local Engine</span>
               </div>
             </div>
 
             <div class="hero-run-card">
               <div class="hero-run-head">
-                <span class="uk-label" data-i18n="heroCard.keyLabel">Public Beta Access</span>
-                <span class="uk-code">OPEN BETA</span>
+                <span class="uk-label" data-i18n="heroCard.keyLabel">License Model</span>
+                <span class="uk-code">FREE FOREVER</span>
               </div>
 
               <div class="hero-platform-stack">
@@ -173,7 +174,7 @@
                 </button>
               </div>
 
-              <p class="hero-run-foot" data-i18n="heroCard.keySub">All modules unlocked free · Zero activation barrier</p>
+              <p class="hero-run-foot" data-i18n="heroCard.keySub">100% free forever · Zero paywalls or keys</p>
             </div>
           </div>
         </div>
@@ -186,7 +187,7 @@
         <div class="stats-strip" aria-label="ChampLens Key Metrics">
           <div class="stat-cell">
             <strong class="stat-val">$0</strong>
-            <span class="stat-lbl" data-i18n="heroCard.m1">Free Beta Trial</span>
+            <span class="stat-lbl" data-i18n="heroCard.m1">Free Forever</span>
           </div>
           <div class="stat-cell">
             <strong class="stat-val">0 KB</strong>
@@ -615,7 +616,7 @@
 
             <div class="desk-foot-strip">
               <span data-i18n-html="desk.footNote"><strong>One-Click scrcpy USB Connection:</strong> Connect your Android phone via USB cable with standard USB Debugging enabled—ChampLens launches and auto-docks beside <code>scrcpy</code> (also supports screenshot import &amp; capture feeds). Zero root, zero game modding, zero automated input.</span>
-              <span class="plat-badge gold" data-i18n="desk.includedBadge">Unlocked Free in Public Beta</span>
+              <span class="plat-badge gold" data-i18n="desk.includedBadge">100% Free Forever</span>
             </div>
           </div>
         </div>
@@ -695,31 +696,31 @@
         <div class="section-header">
           <span class="eyebrow" data-i18n="wf.eyebrow">Simple 3-Step Workflow</span>
           <h2 data-i18n="wf.title">From Install to Live Analytics in Under Two Minutes</h2>
-          <p data-i18n="wf.sub">Zero accounts or license keys required during Public Beta. Download, launch, and start calculating right away.</p>
+          <p data-i18n="wf.sub">No accounts, subscriptions, or license keys—ever. Download, launch, and start calculating right away.</p>
         </div>
 
         <div class="steps-grid">
           <div class="step-card">
             <span class="step-num">01</span>
             <h3 data-i18n="wf.s1Title">Choose Your Screen Setup</h3>
-            <p data-i18n="wf.s1Desc">Run the Android floating overlay standalone, or plug your phone into a Windows PC over USB and click Launch scrcpy to mirror and auto-dock.</p>
+            <p data-i18n="wf.s1Desc">Link your Android phone to a Windows PC over USB and click Launch scrcpy to mirror and auto-dock, or test the standalone Android overlay.</p>
           </div>
           <div class="step-card">
             <span class="step-num">02</span>
             <h3 data-i18n="wf.s2Title">Run Local Single-Frame Analysis</h3>
-            <p data-i18n="wf.s2Desc">Tap to scan on Android or press F2 beside scrcpy on PC. Local templates compute resistances, 4-move KO rolls, and build odds strictly in RAM.</p>
+            <p data-i18n="wf.s2Desc">Press F2 beside scrcpy on PC or tap to scan on Android. Local templates compute resistances, 4-move KO rolls, and build odds strictly in RAM.</p>
           </div>
           <div class="step-card">
             <span class="step-num">03</span>
-            <h3 data-i18n="wf.s3Title">Send Feedback or Fuel Updates</h3>
-            <p data-i18n="wf.s3Desc">All features are open without activation codes. Report display or UX feedback anytime, and optionally tip on Afdian or Ko-fi if ChampLens helps you!</p>
+            <h3 data-i18n="wf.s3Title">Share Feedback or Leave a Star</h3>
+            <p data-i18n="wf.s3Desc">Every feature is permanently free with zero activation codes. Share bugs or suggestions on GitHub Issues / QQ / Discord anytime!</p>
           </div>
         </div>
 
         <div class="seat-diagram">
           <div>
-            <h3 data-i18n="wf.seatTitle">Open Public Beta — Zero Activation Barriers Across Devices</h3>
-            <p data-i18n="wf.seatDesc">Install freely on your Android phones, tablets, and Windows PCs without device-binding limits while we polish v1.0 together with the community.</p>
+            <h3 data-i18n="wf.seatTitle">100% Free Forever — Zero Activation Barriers Across Devices</h3>
+            <p data-i18n="wf.seatDesc">Install freely on your personal Windows PCs, Android phones, and tablets without device-binding limits, subscriptions, or paywalls.</p>
           </div>
           <div class="seat-combos">
             <span class="combo-chip"><strong>✓</strong> <span data-i18n="wf.combo1">Android App Unlocked</span></span>
@@ -765,145 +766,95 @@
       </div>
     </section>
 
-    <!-- PUBLIC BETA ACCESS & VOLUNTARY SUPPORT (#pricing kept for anchor compatibility) -->
-    <section id="pricing" class="section section-alt">
+    <!-- DOWNLOAD SECTION (m7a.top Forever-Free 2-Card Layout; #pricing alias kept for old links) -->
+    <section id="download" class="section section-alt">
+      <span id="pricing" class="anchor-alias" aria-hidden="true"></span>
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow" data-i18n="pricing.eyebrow">Public Beta &amp; Creator Support</span>
-          <h2 data-i18n="pricing.title">Free Open Beta Trial — Powered by Community Tips.</h2>
-          <p data-i18n="pricing.sub">No paywalls, subscriptions, or activation keys during Public Beta. Try every feature freely on Android and Windows, and tip on Afdian or Ko-fi only if ChampLens earns a spot in your workflow.</p>
+          <span class="eyebrow" data-i18n="dl.eyebrow">Download</span>
+          <h2 data-i18n="dl.title">Download ChampLens</h2>
+          <p data-i18n="dl.sub">ChampLens is 100% free forever — zero subscriptions, paywalls, or activation keys. Grab official builds directly from GitHub Releases.</p>
         </div>
 
-        <div class="plan-grid">
-          <!-- Card 1: Free Public Beta Download -->
-          <article class="plan-card plan-card-featured">
-            <span class="plan-flag" data-i18n="pricing.proFlag">Open Beta · All Features Unlocked Free</span>
-            <header>
-              <p class="eyebrow" data-i18n="pricing.freeEyebrow">Out-of-the-Box · No Key Required</p>
-              <div class="plan-name" data-i18n="pricing.freeTitle">ChampLens Public Beta</div>
-              <div class="plan-price">
-                <span class="plan-amount">$0</span>
-                <span class="plan-suggested-pill" data-i18n="pricing.freePeriod">Free Open Trial</span>
-              </div>
-              <p class="plan-price-note" data-i18n="pricing.freeSub">No account, credit card, or license key needed</p>
-            </header>
+        <div class="dl-meta-bar">
+          <span class="mono"><strong>v0.9.0-beta.1</strong></span>
+          <span class="dl-meta-sep" aria-hidden="true">&middot;</span>
+          <span>Windows 10 / 11 (64-bit)</span>
+          <span class="dl-meta-sep" aria-hidden="true">&middot;</span>
+          <span>Android 10+ (arm64)</span>
+          <span class="dl-meta-sep" aria-hidden="true">&middot;</span>
+          <a href="https://github.com/HQY0502/champlens/releases/tag/v0.9.0-beta.1" target="_blank" rel="noopener noreferrer" data-release-notes-link data-i18n="dl.changelog">Release Notes &amp; SHA-256 &#8599;</a>
+        </div>
 
-            <div class="platform-badges-row">
-              <span class="plat-badge gold" data-i18n="plat.windows">Windows Companion</span>
-              <span class="plat-badge" data-i18n="plat.android">Android App</span>
-              <span class="plat-badge" data-i18n="plat.noKey">No Key Needed</span>
+        <div class="dl-grid">
+          <!-- Left Recommended Card: Windows Desktop Companion -->
+          <article class="dl-card dl-card-rec">
+            <span class="dl-pill rec" data-i18n="dl.winBadge">Recommended · Free Forever</span>
+            <div class="dl-card-head">
+              <span class="comm-icon-box tone-jade" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              </span>
+              <div>
+                <h3 data-i18n="dl.winTitle">Windows Desktop Companion</h3>
+                <p data-i18n="dl.winSub">Official GitHub Release portable archive · Bundled scrcpy 5.1 (105.3 MB)</p>
+              </div>
             </div>
 
-            <ul class="plan-list">
-              <li><span data-i18n-html="pricing.proL1"><strong>Unlimited</strong> local scans on Android Overlay &amp; PC scrcpy Companion</span></li>
-              <li data-i18n="pricing.proL2">Full 3-column Desktop cockpit: 4-move KO trial, build inference &amp; back-calc</li>
-              <li data-i18n="pricing.proL3">Doubles / Duo lead synergy &amp; shared-weakness alerting</li>
-              <li data-i18n="pricing.freeL3">Plain-text team paste import, speed-tier &amp; resistance calculators</li>
-              <li data-i18n="pricing.freeL5">Multi-resolution ROI calibration &amp; 1-sec manual slot override</li>
-              <li data-i18n="pricing.proL4">Continuous Beta builds &amp; static season rule JSON updates</li>
+            <ul class="dl-list">
+              <li class="ok" data-i18n="dl.winL1">100% free forever — downloads, calculators &amp; future updates never charge</li>
+              <li class="ok" data-i18n="dl.winL2">One-click USB scrcpy 5.1 mirroring with auto-docked 3-column tactical cockpit</li>
+              <li class="ok" data-i18n="dl.winL3">Published with official SHA-256 checksums on GitHub Releases</li>
+              <li class="info" data-i18n-html="dl.winL4">Core workflow is mature; some <strong>battle strategy recommendations</strong> are still under live validation</li>
             </ul>
 
-            <div class="beta-notice-box" role="note">
-              <div class="beta-notice-row">
-                <span class="beta-badge beta-badge-info">Windows</span>
-                <span data-i18n-html="pricing.betaNoteDesktop">Core workflow is mature; some <strong>battle strategy recommendations</strong> are still under live validation.</span>
-              </div>
-              <div class="beta-notice-row">
-                <span class="beta-badge beta-badge-warn">Android</span>
-                <span data-i18n-html="pricing.betaNoteAndroid"><strong>Known bugs present</strong> — for casual testing only; please do <strong>not</strong> use in ranked matches.</span>
-              </div>
+            <div class="dl-actions">
+              <a href="https://github.com/HQY0502/champlens/releases/download/v0.9.0-beta.1/ChampLens-Desktop-Beta-win-x64.zip" target="_blank" rel="noopener noreferrer" data-desktop-link class="btn btn-primary" data-i18n="dl.winBtn">Download Windows (.zip)</a>
+              <a href="https://github.com/HQY0502/champlens/releases/tag/v0.9.0-beta.1" target="_blank" rel="noopener noreferrer" data-release-notes-link class="dl-sublink" data-i18n="dl.allReleases">SHA-256 &amp; All Releases</a>
             </div>
 
-            <div class="btn-dl-grid">
-              <a href="https://github.com/HQY0502/champlens/releases/download/v0.9.0-beta.1/ChampLens-Desktop-Beta-win-x64.zip" target="_blank" rel="noopener noreferrer" data-desktop-link class="btn btn-primary" data-i18n="pricing.dlWindows">
-                Windows PC (Beta)
-              </a>
-              <a href="https://github.com/HQY0502/champlens/releases/download/v0.9.0-beta.1/ChampLens-Android-Beta-arm64.apk" target="_blank" rel="noopener noreferrer" data-apk-link class="btn btn-secondary" data-i18n="pricing.dlAndroid">
-                Android APK (Beta)
-              </a>
-            </div>
-
-            <div class="mirror-link-wrap" data-cn-mirror-wrap hidden>
-              <a href="#" target="_blank" rel="noopener noreferrer" data-cn-mirror-link class="mirror-pill-link" data-i18n="pricing.cnMirror">☁ China Cloud-Drive Mirror (Fast Backup Download)</a>
-            </div>
-
-            <p class="plan-foot">
-              <a href="https://github.com/HQY0502/champlens/releases/tag/v0.9.0-beta.1" target="_blank" rel="noopener noreferrer" data-release-notes-link data-i18n="pricing.releaseNotes">Release notes &amp; SHA-256 checksums (v0.9.0-beta.1)</a>
-            </p>
-
-            <div class="community-strip">
-              <span data-i18n="comm.label">Community &amp; Bug Feedback:</span>
-              <a href="https://github.com/HQY0502/champlens/issues" target="_blank" rel="noopener noreferrer" data-feedback-link class="comm-chip">
-                <span aria-hidden="true">💬</span><span data-i18n="comm.github">GitHub Issues</span>
-              </a>
-              <a href="#" target="_blank" rel="noopener noreferrer" data-discord-link class="comm-chip" hidden>
-                <span aria-hidden="true">🎮</span><span data-i18n="comm.discord">Join Discord</span>
-              </a>
-              <a href="#" rel="noopener noreferrer" data-qq-link class="comm-chip" hidden>
-                <span aria-hidden="true">🐧</span><span data-i18n="comm.qq">QQ Tester Group</span><span class="mono" data-qq-num></span>
-              </a>
+            <div class="mirror-link-wrap" data-cn-mirror-wrap hidden style="margin-top: 12px;">
+              <a href="#" target="_blank" rel="noopener noreferrer" data-cn-mirror-link class="mirror-pill-link" data-i18n="dl.cnMirror">☁ China Cloud-Drive Mirror (Fast Backup Download)</a>
             </div>
           </article>
 
-          <!-- Card 2: Voluntary Tip Jar (Afdian + Ko-fi) -->
-          <article class="plan-card plan-card-supporter">
-            <header>
-              <p class="eyebrow eyebrow-pro" data-i18n="pricing.proEyebrow">100% Voluntary · Supporter Tip Jar</p>
-              <div class="plan-name" data-i18n="pricing.proTitle">Sponsor Indie Development</div>
-              <div class="plan-price">
-                <span class="plan-amount">⚡ / ☕</span>
-                <span class="plan-period" data-i18n="pricing.proPeriod">any amount</span>
+          <!-- Right Card: Android Floating Overlay -->
+          <article class="dl-card">
+            <span class="dl-pill sky" data-i18n="dl.andBadge">Mobile · Early Beta</span>
+            <div class="dl-card-head">
+              <span class="comm-icon-box tone-sky" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+              </span>
+              <div>
+                <h3 data-i18n="dl.andTitle">Android Floating Overlay</h3>
+                <p data-i18n="dl.andSub">Standalone on-device MediaProjection single-frame APK (28.8 MB)</p>
               </div>
-              <p class="plan-price-note" data-i18n="pricing.proSub">Optional coffee tip — every Beta feature stays free regardless</p>
-            </header>
-
-            <div class="pay-methods-row" style="justify-content: flex-start; margin-top: 0;" aria-label="Tip Platforms">
-              <span class="pay-chip wechat"><span class="pay-dot" aria-hidden="true"></span><span data-i18n="pay.wechat">WeChat Pay</span></span>
-              <span class="pay-chip alipay"><span class="pay-dot" aria-hidden="true"></span><span data-i18n="pay.alipay">Alipay</span></span>
-              <span class="pay-chip" data-i18n="pay.card">Card / PayPal</span>
             </div>
 
-            <ul class="plan-list">
-              <li data-i18n="pricing.tipL1">Directly funds OCR accuracy tuning &amp; multi-screen adaptation</li>
-              <li data-i18n="pricing.tipL2">Supports ongoing season rule JSON &amp; meta speed-tier updates</li>
-              <li data-i18n="pricing.tipL3">Use Afdian for WeChat Pay / Alipay, or Ko-fi for international cards</li>
+            <ul class="dl-list">
+              <li class="ok" data-i18n="dl.andL1">100% free forever — no root, no PC, and no account registration needed</li>
+              <li class="ok" data-i18n="dl.andL2">Edge-docked touch-passthrough pill; captures a single frame only when tapped</li>
+              <li class="ok" data-i18n="dl.andL3">100% offline RAM processing — zero screenshots stored or uploaded</li>
+              <li class="warn" data-i18n-html="dl.andL4"><strong>Early Beta notice:</strong> known bugs present — casual testing only, do <strong>not</strong> use in ranked matches</li>
             </ul>
 
-            <div class="pro-why-box">
-              <div class="pro-why-title">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                <span data-i18n="pricing.whyTitle">Why launch as a free open Beta first?</span>
-              </div>
-              <p data-i18n="pricing.whyDesc">We canceled paid checkout barriers so everyone can test ChampLens freely while we polish the Beta. If it helps your matches, a small tip on Afdian or Ko-fi means a lot!</p>
+            <div class="dl-actions">
+              <a href="https://github.com/HQY0502/champlens/releases/download/v0.9.0-beta.1/ChampLens-Android-Beta-arm64.apk" target="_blank" rel="noopener noreferrer" data-apk-link class="btn btn-secondary" data-i18n="dl.andBtn">Download Android (.apk)</a>
+              <a href="#requirements" class="dl-sublink" data-i18n="dl.sysReqLink">System Requirements</a>
             </div>
-
-            <div class="btn-tip-stack">
-              <button type="button" class="btn btn-primary btn-block" data-open-modal="wechat" data-i18n="pricing.wechatBtn">
-                💚 WeChat Appreciation Code (0% Fee Direct)
-              </button>
-              <a href="https://afdian.com/a/champlens" target="_blank" rel="noopener noreferrer" data-afdian-link class="btn-afdian btn-afdian-lg btn-block" data-i18n="pricing.afdianBtn">
-                ⚡ Support on Afdian (WeChat / Alipay)
-              </a>
-              <a href="https://ko-fi.com/champlens" target="_blank" rel="noopener noreferrer" data-kofi-link class="btn-kofi btn-kofi-lg btn-block" data-i18n="pricing.kofiBtn">
-                ☕ Support on Ko-fi (Card / PayPal)
-              </a>
-            </div>
-            <p class="plan-foot" data-i18n="pricing.proFoot">Thank you for helping an indie strategy tool grow!</p>
           </article>
         </div>
 
-        <div class="pricing-notes-bar">
-          <div class="pnote-item">
-            <strong data-i18n="pnote.1Title">Zero Paywalls or Keys</strong>
-            <span data-i18n="pnote.1Desc">Every calculator, Android scan, and PC scrcpy 3-column module runs unlocked out of the box during Public Beta.</span>
+        <div class="dl-tip-banner" role="note">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <div data-i18n-html="dl.tipHtml">
+            <strong>Install tip:</strong> Extract the Windows <code>.zip</code> to a normal local folder (e.g. <code>D:\ChampLens</code>) so WGC capture works properly. If Windows SmartScreen warns about an unsigned indie app, verify the official <code>SHA-256</code> hash first, then click <strong>More info &rarr; Run anyway</strong>. Please read the <a href="#disclaimer">Disclaimer</a> before first use.
           </div>
-          <div class="pnote-item">
-            <strong data-i18n="pnote.2Title">Afdian (WeChat / Alipay)</strong>
-            <span data-i18n="pnote.2Desc">Players preferring WeChat Pay or Alipay can tip or leave encouragement directly on our Afdian creator page.</span>
-          </div>
-          <div class="pnote-item">
-            <strong data-i18n="pnote.3Title">Ko-fi (Global Card / PayPal)</strong>
-            <span data-i18n="pnote.3Desc">International players can buy us a coffee in one click on Ko-fi without creating an account.</span>
+        </div>
+
+        <div class="resale-banner" role="note">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <div data-i18n-html="dl.resaleHtml">
+            <strong>ChampLens is permanently free and has never authorized anyone to sell it.</strong> If you paid for this tool on Xianyu (闲鱼), Taobao (淘宝), or any third-party marketplace, demand an immediate refund and report the seller. Voluntary support tips are accepted only via the official <a href="#community">Community</a> links below.
           </div>
         </div>
       </div>
@@ -915,9 +866,9 @@
         <div class="panel-heading">
           <div>
             <span class="eyebrow" data-i18n="cmp.eyebrow">Complete Module Matrix</span>
-            <h2 data-i18n="cmp.title">Everything Included in Public Beta</h2>
+            <h2 data-i18n="cmp.title">Everything Included — 100% Free Forever</h2>
           </div>
-          <p data-i18n="cmp.sub">During Public Beta, every single offline calculator, Android floating card feature, and Windows scrcpy 3-column cockpit module below is unlocked free of charge.</p>
+          <p data-i18n="cmp.sub">Every offline calculator, Windows scrcpy 3-column cockpit module, and Android floating card feature below is permanently free of charge.</p>
         </div>
 
         <div class="data-table-wrap">
@@ -926,7 +877,7 @@
               <tr>
                 <th scope="col" data-i18n="cmp.colFeature">Capability / Module</th>
                 <th scope="col" class="col-tier" data-i18n="cmp.colFree">Platform</th>
-                <th scope="col" class="col-tier col-pro" data-i18n="cmp.colPro">Public Beta Status</th>
+                <th scope="col" class="col-tier col-pro" data-i18n="cmp.colPro">License Status</th>
               </tr>
             </thead>
             <tbody>
@@ -956,7 +907,7 @@
                   <span class="feat-sub" data-i18n="cmp.r3Sub">Single-target vs. full spread &amp; multi-modifier field calculations</span>
                 </td>
                 <td class="tool-cell"><span class="tool-limited" data-i18n="cmp.platBoth">Android + PC</span></td>
-                <td class="tool-cell col-pro"><span class="tool-pro-badge" data-i18n="cmp.betaFree">Free in Beta</span></td>
+                <td class="tool-cell col-pro"><span class="tool-pro-badge" data-i18n="cmp.betaFree">Free Forever</span></td>
               </tr>
               <tr>
                 <td>
@@ -1067,8 +1018,8 @@
       <div class="container">
         <div class="section-header">
           <span class="eyebrow" data-i18n="req.eyebrow">System Compatibility</span>
-          <h2 data-i18n="req.title">Requirements &amp; Beta Downloads</h2>
-          <p data-i18n="req.sub">Check your environment in seconds and grab the Public Beta installers from GitHub Releases.</p>
+          <h2 data-i18n="req.title">Requirements &amp; Direct Downloads</h2>
+          <p data-i18n="req.sub">Check your environment in seconds and grab the latest free releases from GitHub Releases.</p>
         </div>
 
         <div class="grid-2">
@@ -1084,7 +1035,7 @@
               <li><span data-i18n="req.mem">Memory Footprint</span><span data-i18n="req.pcMem">8 GB RAM recommended</span></li>
             </ul>
             <p class="req-note req-note-info" data-i18n="req.pcNote">ℹ Bundled scrcpy 5.1. Extract to a normal folder (e.g. D:\ChampLens) for WGC. Battle strategies are still under validation.</p>
-            <a href="https://github.com/HQY0502/champlens/releases/download/v0.9.0-beta.1/ChampLens-Desktop-Beta-win-x64.zip" target="_blank" rel="noopener noreferrer" data-desktop-link class="btn btn-primary btn-sm" data-i18n="req.pcBtn">Download Windows Beta (.zip)</a>
+            <a href="https://github.com/HQY0502/champlens/releases/download/v0.9.0-beta.1/ChampLens-Desktop-Beta-win-x64.zip" target="_blank" rel="noopener noreferrer" data-desktop-link class="btn btn-primary btn-sm" data-i18n="req.pcBtn">Download Windows (.zip)</a>
           </div>
 
           <div class="req-card">
@@ -1099,14 +1050,14 @@
               <li><span data-i18n="req.net">Internet Required?</span><span data-i18n="req.netVal">Works 100% offline (optional JSON)</span></li>
             </ul>
             <p class="req-note req-note-warn" data-i18n="req.andNote">⚠ Early Beta with known bugs — for testing only, please do not use in ranked matches.</p>
-            <a href="https://github.com/HQY0502/champlens/releases/download/v0.9.0-beta.1/ChampLens-Android-Beta-arm64.apk" target="_blank" rel="noopener noreferrer" data-apk-link class="btn btn-secondary btn-sm" data-i18n="req.andBtn">Download Android Beta (.apk)</a>
+            <a href="https://github.com/HQY0502/champlens/releases/download/v0.9.0-beta.1/ChampLens-Android-Beta-arm64.apk" target="_blank" rel="noopener noreferrer" data-apk-link class="btn btn-secondary btn-sm" data-i18n="req.andBtn">Download Android (.apk)</a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- FAQ ACCORDION -->
-    <section id="faq" class="section section-alt">
+    <section id="faq" class="section">
       <div class="container">
         <div class="section-header">
           <span class="eyebrow" data-i18n="faq.eyebrow">FAQ</span>
@@ -1116,31 +1067,31 @@
         <div class="faq-list">
           <details class="faq-item" open>
             <summary>
-              <span data-i18n="faq.q1">Is ChampLens really 100% free during Public Beta?</span>
+              <span data-i18n="faq.q1">Is ChampLens really free forever? Will it charge later?</span>
               <span class="faq-plus" aria-hidden="true">+</span>
             </summary>
             <div class="faq-body" data-i18n="faq.a1">
-              Yes. We removed paid checkout and activation-key barriers for the Public Beta so anyone can test both the Android Floating Overlay and Windows scrcpy Desktop Companion completely free without registering an account.
+              Yes — ChampLens is permanently free ($0) with no subscriptions, activation keys, or paywalls. If you ever see someone selling ChampLens on Xianyu, Taobao, or a third-party site, do not pay; request a refund immediately and report the seller.
             </div>
           </details>
 
           <details class="faq-item">
             <summary>
-              <span data-i18n="faq.q2">How can I tip or support development (WeChat Pay, Alipay, or Card)?</span>
+              <span data-i18n="faq.q2">Is it safe to use? Is it a cheat or automation bot?</span>
               <span class="faq-plus" aria-hidden="true">+</span>
             </summary>
             <div class="faq-body" data-i18n-html="faq.a2">
-              Supporting is 100% voluntary! You can tip via <a href="https://afdian.com/a/champlens" target="_blank" rel="noopener noreferrer" data-afdian-link>Afdian (爱发电)</a> using <strong>WeChat Pay or Alipay</strong>, or via <a href="https://ko-fi.com/champlens" target="_blank" rel="noopener noreferrer" data-kofi-link>Ko-fi</a> using <strong>international cards or PayPal</strong>. Every contribution directly supports ongoing updates.
+              ChampLens is purely visual: it reads only your <code>scrcpy</code> mirror window, imported screenshots, or user-tapped Android <code>MediaProjection</code> frames in local RAM. <strong>Zero memory reading, zero packet sniffing, zero game modding, and zero automated clicks or inputs.</strong> However, different games and tournaments enforce their own rules — do not use it in official tournaments that prohibit external calculators. See our full <a href="disclaimer.html">Disclaimer</a>.
             </div>
           </details>
 
           <details class="faq-item">
             <summary>
-              <span data-i18n="faq.q3">How does the Windows Desktop Companion connect via scrcpy?</span>
+              <span data-i18n="faq.q3">How does Windows connect via scrcpy, and what if SmartScreen warns?</span>
               <span class="faq-plus" aria-hidden="true">+</span>
             </summary>
             <div class="faq-body" data-i18n-html="faq.a3">
-              Connect your Android phone to your PC with a USB cable, enable standard Android <strong>USB Debugging</strong>, and click <strong>Launch scrcpy</strong> inside ChampLens Desktop. The companion automatically connects to <code>scrcpy</code>, docks beside your mirrored window, and reads visual pixels locally on <code>F2</code> capture (manual screenshot import and UVC/HDMI feeds are also supported). Zero root, zero game modding, and zero automated touch injection.
+              Connect your Android phone over USB with <strong>USB Debugging</strong> enabled, extract the Windows archive to a normal folder (e.g. <code>D:\ChampLens</code>), and click <strong>Launch scrcpy</strong>. Because this indie freeware does not carry a paid code-signing certificate yet, Windows SmartScreen may prompt on first run — verify the official <code>SHA-256</code> hash on GitHub Releases, then click <strong>More info &rarr; Run anyway</strong>.
             </div>
           </details>
 
@@ -1150,19 +1101,22 @@
               <span class="faq-plus" aria-hidden="true">+</span>
             </summary>
             <div class="faq-body" data-i18n="faq.a4">
-              Never. Both the Android app and Windows Desktop Companion analyze frames strictly locally in volatile RAM and discard them immediately after calculation. There is zero cloud image upload or user tracking.
+              Never. Visual frames are processed strictly locally in volatile RAM and discarded immediately after calculation. If you voluntarily configure your own third-party AI API endpoint for the optional F3 AI Coach, battle-state text prompts go directly from your PC to that chosen provider — never to ChampLens servers.
             </div>
           </details>
 
           <details class="faq-item">
             <summary>
-              <span data-i18n="faq.q5">Where do I report Beta bugs or screen-adaptation feedback?</span>
+              <span data-i18n="faq.q5">Where do I report bugs or optionally support development?</span>
               <span class="faq-plus" aria-hidden="true">+</span>
             </summary>
             <div class="faq-body">
-              <span data-i18n="faq.a5Prefix">If you encounter unusual screen aspect ratios, scrcpy docking quirks, or recognition mismatches during Beta testing, please open an issue on GitHub or email your device model and notes to </span>
-              <a href="mailto:jpkiwihe5611@gmail.com" data-support-email>jpkiwihe5611@gmail.com</a><span data-i18n="faq.a5Suffix">—your feedback directly shapes v1.0!</span>
+              <span data-i18n="faq.a5Prefix">If you encounter screen aspect-ratio quirks, scrcpy docking issues, or OCR mismatches, please report them on GitHub Issues or email </span>
+              <a href="mailto:jpkiwihe5611@gmail.com" data-support-email>jpkiwihe5611@gmail.com</a><span data-i18n="faq.a5Suffix"> — voluntary tips are also welcome via the links below!</span>
               <div class="community-strip" style="justify-content: flex-start; margin-top: 12px;">
+                <button type="button" class="comm-chip" data-open-modal="wechat">
+                  <span aria-hidden="true">💚</span><span data-i18n="footer.wechat">💚 WeChat Tip</span>
+                </button>
                 <a href="https://github.com/HQY0502/champlens/issues" target="_blank" rel="noopener noreferrer" data-feedback-link class="comm-chip">
                   <span aria-hidden="true">💬</span><span data-i18n="comm.github">GitHub Issues</span>
                 </a>
@@ -1180,7 +1134,7 @@
     </section>
 
     <!-- COMMUNITY & SUPPORT (m7a.top Bento Layout) -->
-    <section id="community" class="section">
+    <section id="community" class="section section-alt">
       <div class="container">
         <div class="comm-sec-head">
           <span class="comm-eyebrow">
@@ -1275,6 +1229,72 @@
         </div>
       </div>
     </section>
+    <!-- ON-PAGE DISCLAIMER SECTION (2x3 Clean Card Grid) -->
+    <section id="disclaimer" class="section">
+      <div class="container">
+        <div class="disc-head-row">
+          <div class="comm-sec-head" style="margin-bottom: 0;">
+            <span class="comm-eyebrow">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span data-i18n="disc.eyebrow">Disclaimer</span>
+            </span>
+            <h2 data-i18n="disc.title">Disclaimer &amp; Usage Terms</h2>
+            <p data-i18n="disc.sub">Downloading or using ChampLens means you acknowledge and accept the terms below. Please read them carefully before use.</p>
+          </div>
+          <a href="disclaimer.html" class="btn btn-secondary btn-sm disc-full-btn" data-i18n="disc.fullBtn">Read Full Bilingual Disclaimer &rarr;</a>
+        </div>
+
+        <div class="disclaimer-grid">
+          <article class="disc-card">
+            <div class="disc-card-head">
+              <span class="disc-num">01</span>
+              <h3 data-i18n="disc.c1Title">Non-Affiliation &amp; Trademarks</h3>
+            </div>
+            <p data-i18n="disc.c1Desc">ChampLens is an independent, permanently free strategy reference tool not affiliated with, endorsed by, or sponsored by Nintendo, Creatures Inc., GAME FREAK inc., or The Pokémon Company. All referenced names belong to their respective owners.</p>
+          </article>
+
+          <article class="disc-card">
+            <div class="disc-card-head">
+              <span class="disc-num">02</span>
+              <h3 data-i18n="disc.c2Title">Strictly Visual &amp; Zero Game Modification</h3>
+            </div>
+            <p data-i18n="disc.c2Desc">Reads only standard scrcpy mirror windows, imported screenshots, or user-tapped Android MediaProjection frames in local RAM. Zero memory reading, zero packet sniffing, zero game file edits, and zero automated clicks or inputs.</p>
+          </article>
+
+          <article class="disc-card">
+            <div class="disc-card-head">
+              <span class="disc-num">03</span>
+              <h3 data-i18n="disc.c3Title">Rule Compliance &amp; Assumption of Risk</h3>
+            </div>
+            <p data-i18n="disc.c3Desc">Platforms and tournaments enforce their own rules on external calculators or overlays. Do not use ChampLens in any official tournament that prohibits them. Any ruling, account penalty, or device issue is assumed solely by the user.</p>
+          </article>
+
+          <article class="disc-card">
+            <div class="disc-card-head">
+              <span class="disc-num">04</span>
+              <h3 data-i18n="disc.c4Title">&ldquo;AS-IS&rdquo; &amp; Calculation Accuracy</h3>
+            </div>
+            <p data-i18n="disc.c4Desc">Provided free of charge &ldquo;AS IS&rdquo; without warranties. Filters, scaling, or unusual builds may cause OCR or damage-estimate errors. The Android APK is early Beta (not for ranked play). Outputs and optional F3 AI notes are reference only.</p>
+          </article>
+
+          <article class="disc-card">
+            <div class="disc-card-head">
+              <span class="disc-num">05</span>
+              <h3 data-i18n="disc.c5Title">Forever Free &amp; Anti-Resale Policy</h3>
+            </div>
+            <p data-i18n="disc.c5Desc">Permanently free ($0) with zero paywalls or keys. Never authorized for sale on Xianyu, Taobao, or third-party sites — request a refund and report any seller. We assume no liability for unofficial or modified downloads.</p>
+          </article>
+
+          <article class="disc-card">
+            <div class="disc-card-head">
+              <span class="disc-num">06</span>
+              <h3 data-i18n="disc.c6Title">Local Privacy &amp; Optional AI Endpoint</h3>
+            </div>
+            <p data-i18n="disc.c6Desc">Zero screenshots or telemetry are uploaded to developer servers. If you voluntarily configure a third-party API for the optional F3 AI Coach, text prompts go directly to that provider under its own privacy policy.</p>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -1288,6 +1308,7 @@
         <button type="button" class="btn-wechat-foot" data-open-modal="wechat" data-i18n="footer.wechat">💚 WeChat Tip</button>
         <a href="https://afdian.com/a/champlens" target="_blank" rel="noopener noreferrer" data-afdian-link class="btn-afdian" data-i18n="nav.afdian">⚡ Afdian</a>
         <a href="https://ko-fi.com/champlens" target="_blank" rel="noopener noreferrer" data-kofi-link class="btn-kofi" data-i18n="nav.kofi">☕ Ko-fi</a>
+        <a href="disclaimer.html" data-i18n="footer.disclaimerLink">Disclaimer</a>
         <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
         <a href="terms.html" data-i18n="footer.terms">Terms of Use</a>
         <a href="refund.html" data-i18n="footer.refund">Supporter Policy</a>
