@@ -383,7 +383,8 @@
         "inf.cinderSpread": "Jolly 2/32/0/0/0/32 · SPD 188 · Libero 82% / Blaze 18%",
         "eot.neutral": "Ally 0 HP · Opp 0 HP",
         "eot.leftovers": "Ally 0 HP · Opp +6% (Leftovers)",
-        "eot.sand": "Sandstorm · Ally 0 HP · Opp 0 HP"
+        "eot.sand": "Sandstorm · Ally 0 HP · Opp 0 HP",
+        "stats.m3": "Bundled USB Auto-Dock"
     },
     "zh-Hans": {
         "meta.title": "ChampLens — 免费 Public Beta 策略数据计算工具箱（Windows scrcpy 桌面版 & Android 悬浮窗）",
@@ -767,7 +768,8 @@
         "inf.cinderSpread": "爽朗 2/32/0/0/0/32 · 速 188 · 自由者 82% / 猛火 18%",
         "eot.neutral": "我 0 HP · 敌 0 HP",
         "eot.leftovers": "我 0 HP · 敌 +6% (吃剩的东西)",
-        "eot.sand": "沙暴天气 · 我 0 HP (免伤) · 敌 0 HP"
+        "eot.sand": "沙暴天气 · 我 0 HP (免伤) · 敌 0 HP",
+        "stats.m3": "内置一键投屏贴边"
     },
     "zh-Hant": {
         "meta.title": "ChampLens — 免費 Public Beta 策略數據計算工具箱（Android 懸浮窗 & scrcpy 桌面版）",
@@ -1151,7 +1153,8 @@
         "inf.cinderSpread": "爽朗 2/32/0/0/0/32 · 速 188 · 自由者 82% / 猛火 18%",
         "eot.neutral": "我 0 HP · 敵 0 HP",
         "eot.leftovers": "我 0 HP · 敵 +6% (吃剩的東西)",
-        "eot.sand": "沙暴天氣 · 我 0 HP (免傷) · 敵 0 HP"
+        "eot.sand": "沙暴天氣 · 我 0 HP (免傷) · 敵 0 HP",
+        "stats.m3": "內建一鍵投屏貼邊"
     },
     "ja": {
         "meta.title": "ChampLens — 無料パブリックベータ戦略分析ツール（Androidオーバーレイ＆scrcpy PC版）",
@@ -1535,7 +1538,8 @@
         "inf.cinderSpread": "ようき 2/32/0/0/0/32 · 実数値S 188 · リベロ 82% / もうか 18%",
         "eot.neutral": "味方 0 HP · 相手 0 HP",
         "eot.leftovers": "味方 0 HP · 相手 +6% (たべのこし)",
-        "eot.sand": "すなあらし · 味方 0 HP · 相手 0 HP"
+        "eot.sand": "すなあらし · 味方 0 HP · 相手 0 HP",
+        "stats.m3": "USB自動ドック内蔵"
     },
     "fr": {
         "meta.title": "ChampLens — Bêta Publique Gratuite d'Analytique Stratégique (Android & PC scrcpy)",
@@ -1919,7 +1923,8 @@
         "inf.cinderSpread": "Jovial 2/32/0/0/0/32 · VIT 188 · Libéro 82% / Brasier 18%",
         "eot.neutral": "Allié 0 PV · Adv 0 PV",
         "eot.leftovers": "Allié 0 PV · Adv +6% (Restes)",
-        "eot.sand": "Tempête Sable · Allié 0 PV · Adv 0 PV"
+        "eot.sand": "Tempête Sable · Allié 0 PV · Adv 0 PV",
+        "stats.m3": "Auto-Dock USB inclus"
     },
     "es": {
         "meta.title": "ChampLens — Beta Pública Gratuita de Analítica Estratégica (Android y PC scrcpy)",
@@ -2303,7 +2308,8 @@
         "inf.cinderSpread": "Alegre 2/32/0/0/0/32 · VEL 188 · Líbero 82% / Mar Llamas 18%",
         "eot.neutral": "Aliado 0 PS · Rival 0 PS",
         "eot.leftovers": "Aliado 0 PS · Rival +6% (Restos)",
-        "eot.sand": "Tormenta Arena · Aliado 0 PS · Rival 0 PS"
+        "eot.sand": "Tormenta Arena · Aliado 0 PS · Rival 0 PS",
+        "stats.m3": "Auto-Dock USB incluido"
     }
 };
 
