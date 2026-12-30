@@ -15,6 +15,7 @@
 
 **[🌐 官网与交互预览 / Live Website](https://hqy0502.github.io/champlens/)** ·
 **[📦 下载公测版 / Download v0.9.0-beta.1](https://github.com/HQY0502/champlens/releases/tag/v0.9.0-beta.1)** ·
+**[🐧 QQ 交流群：`1139679839`](https://hqy0502.github.io/champlens/#community)** ·
 **[💬 Discord 官方群](https://discord.gg/hz6tmyxzg)** ·
 **[🐛 Bug 反馈 / Issues](https://github.com/HQY0502/champlens/issues)**
 
@@ -139,6 +140,7 @@ All frames below are captured directly from a real Android phone connected via U
 
 ## 💬 Feedback & Community / 交流与反馈
 
+- **QQ 交流群 / QQ Group:** `1139679839` *(Scan QR on [官网社区板块](https://hqy0502.github.io/champlens/#community) / scan in QQ)*
 - **Discord Official Server:** https://discord.gg/hz6tmyxzg (`#announcements`, `#beta-downloads`, `#bug-reports`, `#general-en`, `#中文交流`)
 - **Bug Reports & Feature Requests:** [GitHub Issues](https://github.com/HQY0502/champlens/issues)
 - **Email:** `jpkiwihe5611@gmail.com`

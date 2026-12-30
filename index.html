@@ -9,10 +9,10 @@
   <link rel="apple-touch-icon" href="assets/brand/icon-dark-1024.png?v=20261229k" />
   <meta property="og:image" content="https://hqy0502.github.io/champlens/assets/brand/icon-dark-1024.png" />
   <script>try{if(localStorage.getItem("champlens_theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css?v=20261230a" />
-  <script src="config.js?v=20261230a" defer></script>
-  <script src="app.js?v=20261230a" defer></script>
-  <script src="i18n.js?v=20261230a" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261230b" />
+  <script src="config.js?v=20261230b" defer></script>
+  <script src="app.js?v=20261230b" defer></script>
+  <script src="i18n.js?v=20261230b" defer></script>
 </head>
 <body>
   <header class="navbar">
@@ -33,6 +33,7 @@
         <a href="#compare" data-i18n="nav.compare">Modules</a>
         <a href="#pricing" data-i18n="nav.pricing">Beta &amp; Support</a>
         <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="#community" data-i18n="nav.community">Community</a>
       </nav>
 
       <div class="nav-actions">
@@ -67,6 +68,7 @@
         <a href="#compare" data-i18n="nav.compare">Modules</a>
         <a href="#pricing" data-i18n="nav.pricing">Beta &amp; Support</a>
         <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="#community" data-i18n="nav.community">Community</a>
       </div>
     </div>
   </header>
@@ -876,6 +878,9 @@
             </div>
 
             <div class="btn-tip-stack">
+              <button type="button" class="btn btn-primary btn-block" data-open-modal="wechat" data-i18n="pricing.wechatBtn">
+                💚 WeChat Appreciation Code (0% Fee Direct)
+              </button>
               <a href="https://afdian.com/a/champlens" target="_blank" rel="noopener noreferrer" data-afdian-link class="btn-afdian btn-afdian-lg btn-block" data-i18n="pricing.afdianBtn">
                 ⚡ Support on Afdian (WeChat / Alipay)
               </a>
@@ -1101,7 +1106,7 @@
     </section>
 
     <!-- FAQ ACCORDION -->
-    <section id="faq" class="section">
+    <section id="faq" class="section section-alt">
       <div class="container">
         <div class="section-header">
           <span class="eyebrow" data-i18n="faq.eyebrow">FAQ</span>
@@ -1174,17 +1179,98 @@
       </div>
     </section>
 
-    <!-- BOTTOM CTA -->
-    <section class="section-tight">
+    <!-- COMMUNITY & SUPPORT (m7a.top Bento Layout) -->
+    <section id="community" class="section">
       <div class="container">
-        <div class="cta-banner">
-          <div>
-            <h2 data-i18n="cta.title">Try ChampLens Public Beta Today</h2>
-            <p data-i18n="cta.sub">Free open access to both the Windows scrcpy 3-column cockpit and Android floating overlay. Tested it out? Share feedback or report bugs anytime!</p>
+        <div class="comm-sec-head">
+          <span class="comm-eyebrow">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span data-i18n="csec.eyebrow">Community</span>
+          </span>
+          <h2 data-i18n="csec.title">Build ChampLens Together</h2>
+          <p data-i18n="csec.sub">Maintained alongside strategy players. Got a bug report, matchup idea, or just want to chat? Come find us.</p>
+        </div>
+
+        <!-- Row 1: 4 Channel Cards -->
+        <div class="comm-channels-grid">
+          <button type="button" class="comm-channel-card" data-open-modal="qq">
+            <span class="comm-icon-box tone-jade" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h8M8 14h5"/></svg>
+            </span>
+            <h3 data-i18n="csec.qqTitle">QQ Group</h3>
+            <p><span data-i18n="csec.qqDesc">Chinese player chat</span> · <span class="mono">1139679839</span></p>
+          </button>
+
+          <a href="https://discord.gg/hz6tmyxzg" target="_blank" rel="noopener noreferrer" data-discord-link class="comm-channel-card">
+            <span class="comm-icon-box tone-sky" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </span>
+            <h3 data-i18n="csec.dcTitle">Discord Server</h3>
+            <p data-i18n="csec.dcDesc">Global players &amp; live updates</p>
+          </a>
+
+          <a href="https://github.com/HQY0502/champlens/releases/tag/v0.9.0-beta.1" target="_blank" rel="noopener noreferrer" data-release-notes-link class="comm-channel-card">
+            <span class="comm-icon-box tone-jade" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
+            </span>
+            <h3 data-i18n="csec.relTitle">Release Notes</h3>
+            <p data-i18n="csec.relDesc">Latest Beta builds &amp; guides</p>
+          </a>
+
+          <a href="https://github.com/HQY0502/champlens/issues" target="_blank" rel="noopener noreferrer" data-feedback-link class="comm-channel-card">
+            <span class="comm-icon-box tone-sky" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </span>
+            <h3 data-i18n="csec.issTitle">GitHub Issues</h3>
+            <p data-i18n="csec.issDesc">Bug reports &amp; suggestions</p>
+          </a>
+        </div>
+
+        <!-- Row 2: 3 Horizontal Support / Co-Creation Cards -->
+        <div class="comm-support-grid">
+          <div class="comm-support-card">
+            <span class="comm-icon-box tone-jade" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </span>
+            <div class="comm-support-body">
+              <h3 data-i18n="csec.starTitle">Leave a Star</h3>
+              <p data-i18n="csec.starDesc">Star ChampLens on GitHub to get release updates in your feed and help more players discover it.</p>
+              <a href="https://github.com/HQY0502/champlens" target="_blank" rel="noopener noreferrer" class="comm-inline-link">
+                <span data-i18n="csec.starLink">Go to GitHub</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
           </div>
-          <div class="cta-actions">
-            <a href="#pricing" class="btn btn-primary" data-i18n="cta.dl">Download Free Beta</a>
-            <a href="https://github.com/HQY0502/champlens/issues" target="_blank" rel="noopener noreferrer" data-feedback-link class="btn btn-secondary" data-i18n="cta.feedback">Bug Feedback &amp; Community</a>
+
+          <div class="comm-support-card">
+            <span class="comm-icon-box tone-jade" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </span>
+            <div class="comm-support-body">
+              <h3 data-i18n="csec.tipTitle">Sponsor the Developer</h3>
+              <p data-i18n="csec.tipDesc">Buy the dev a coffee — every voluntary tip directly helps ongoing OCR tuning and updates.</p>
+              <div class="comm-inline-actions">
+                <button type="button" class="comm-inline-btn" data-open-modal="wechat" data-i18n="csec.wechatLink">Show WeChat Code</button>
+                <span class="comm-inline-dot" aria-hidden="true">&middot;</span>
+                <a href="https://afdian.com/a/champlens" target="_blank" rel="noopener noreferrer" data-afdian-link class="comm-inline-sub" data-i18n="csec.afdianShort">Afdian &#8599;</a>
+                <span class="comm-inline-dot" aria-hidden="true">&middot;</span>
+                <a href="https://ko-fi.com/champlens" target="_blank" rel="noopener noreferrer" data-kofi-link class="comm-inline-sub">Ko-fi &#8599;</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="comm-support-card">
+            <span class="comm-icon-box tone-sky" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg>
+            </span>
+            <div class="comm-support-body">
+              <h3 data-i18n="csec.coTitle">Join Beta Tuning</h3>
+              <p data-i18n="csec.coDesc">Share aspect-ratio quirks, OCR mismatches, or strategy rule ideas — your feedback shapes v1.0.</p>
+              <a href="https://github.com/HQY0502/champlens/issues" target="_blank" rel="noopener noreferrer" data-feedback-link class="comm-inline-link sky">
+                <span data-i18n="csec.coLink">Submit Feedback</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -1199,6 +1285,7 @@
         <span class="footer-disclaimer" data-i18n="footer.disclaimer">ChampLens is an independent, unofficial strategy calculation and visualization utility. It is not affiliated with, endorsed, sponsored, or approved by any video game publisher or trademark holder. All referenced creature, move, and item names are property of their respective owners.</span>
       </div>
       <div class="footer-links">
+        <button type="button" class="btn-wechat-foot" data-open-modal="wechat" data-i18n="footer.wechat">💚 WeChat Tip</button>
         <a href="https://afdian.com/a/champlens" target="_blank" rel="noopener noreferrer" data-afdian-link class="btn-afdian" data-i18n="nav.afdian">⚡ Afdian</a>
         <a href="https://ko-fi.com/champlens" target="_blank" rel="noopener noreferrer" data-kofi-link class="btn-kofi" data-i18n="nav.kofi">☕ Ko-fi</a>
         <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
@@ -1207,6 +1294,23 @@
       </div>
     </div>
   </footer>
+
+  <!-- QR CODE MODAL (WeChat Appreciation Code / QQ Group) -->
+  <div id="qr-modal" class="qr-modal" hidden role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+    <div class="qr-backdrop" data-qr-close></div>
+    <div class="qr-dialog">
+      <button type="button" class="qr-close" data-qr-close aria-label="Close modal">&times;</button>
+      <div class="qr-code-frame">
+        <img id="qr-modal-img" src="assets/brand/wechat-reward-qr.png?v=20261230b" alt="" width="248" height="248" />
+      </div>
+      <h3 id="qr-modal-title" class="qr-title">WeChat Appreciation Code</h3>
+      <div id="qr-qq-copy-row" class="qr-qq-row" hidden>
+        <span class="qr-qq-num mono" id="qr-qq-num-text">1139679839</span>
+        <button type="button" id="qr-copy-btn" class="qr-copy-btn" data-i18n="modal.copyQq">Copy Group ID</button>
+      </div>
+      <p id="qr-modal-desc" class="qr-desc">Open WeChat "Scan" and scan the code above. Thank you for supporting ChampLens!</p>
+    </div>
+  </div>
 
   <!-- SCREENSHOT LIGHTBOX -->
   <div id="shot-lightbox" class="shot-lightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot Preview">

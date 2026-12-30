@@ -441,7 +441,118 @@
 
     window.CHAMPLENS_ON_LANG_CHANGE = function () {
       renderAll();
+      if (qrModal && !qrModal.hidden && activeQrType) {
+        openQrModal(activeQrType);
+      }
     };
+
+    // QR Code Modal (WeChat Appreciation Code / QQ Group)
+    var qrModal = document.getElementById("qr-modal");
+    var qrImg = document.getElementById("qr-modal-img");
+    var qrTitle = document.getElementById("qr-modal-title");
+    var qrDesc = document.getElementById("qr-modal-desc");
+    var qrQqRow = document.getElementById("qr-qq-copy-row");
+    var qrQqNumText = document.getElementById("qr-qq-num-text");
+    var qrCopyBtn = document.getElementById("qr-copy-btn");
+    var activeQrType = "";
+    var copyResetTimer = null;
+
+    function openQrModal(type) {
+      if (!qrModal || !qrImg || !qrTitle || !qrDesc) return;
+      var cfg = window.CHAMPLENS_CONFIG || {};
+      activeQrType = type === "qq" ? "qq" : "wechat";
+
+      if (activeQrType === "qq") {
+        var qqNum = (cfg.qqGroupNumber || "1139679839").trim();
+        qrImg.src = cfg.qqQrImage || "assets/brand/qq-group-qr.png?v=20261230b";
+        qrImg.alt = t("modal.qqTitle", "ChampLens QQ Group");
+        qrTitle.textContent = t("modal.qqTitle", "ChampLens QQ Group");
+        qrDesc.textContent = t("modal.qqDesc", "Scan with QQ to join, or copy the Group ID above to search in QQ.");
+        if (qrQqNumText) qrQqNumText.textContent = qqNum;
+        if (qrQqRow) qrQqRow.hidden = !qqNum;
+        if (qrCopyBtn) {
+          qrCopyBtn.classList.remove("copied");
+          qrCopyBtn.textContent = t("modal.copyQq", "Copy Group ID");
+        }
+      } else {
+        qrImg.src = cfg.wechatQrImage || "assets/brand/wechat-reward-qr.png?v=20261230b";
+        qrImg.alt = t("modal.wechatTitle", "WeChat Appreciation Code");
+        qrTitle.textContent = t("modal.wechatTitle", "WeChat Appreciation Code");
+        qrDesc.textContent = t("modal.wechatDesc", "Open WeChat \"Scan\" and scan the code above. Thank you for supporting ChampLens!");
+        if (qrQqRow) qrQqRow.hidden = true;
+      }
+
+      qrModal.hidden = false;
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeQrModal() {
+      if (!qrModal) return;
+      qrModal.hidden = true;
+      activeQrType = "";
+      document.body.style.overflow = "";
+    }
+
+    if (qrModal) {
+      document.addEventListener("click", function (e) {
+        var trigger = e.target.closest("[data-open-modal]");
+        if (!trigger) return;
+        var mType = trigger.getAttribute("data-open-modal");
+        if (mType === "wechat" || mType === "qq") {
+          e.preventDefault();
+          openQrModal(mType);
+        }
+      });
+
+      qrModal.querySelectorAll("[data-qr-close]").forEach(function (el) {
+        el.addEventListener("click", closeQrModal);
+      });
+
+      if (qrCopyBtn) {
+        qrCopyBtn.addEventListener("click", function () {
+          var cfg = window.CHAMPLENS_CONFIG || {};
+          var qqNum = (cfg.qqGroupNumber || "1139679839").trim();
+          function markCopied() {
+            qrCopyBtn.classList.add("copied");
+            qrCopyBtn.textContent = t("modal.copied", "Copied ✓");
+            if (copyResetTimer) clearTimeout(copyResetTimer);
+            copyResetTimer = setTimeout(function () {
+              qrCopyBtn.classList.remove("copied");
+              qrCopyBtn.textContent = t("modal.copyQq", "Copy Group ID");
+            }, 1800);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(qqNum).then(markCopied).catch(function () {
+              var ta = document.createElement("textarea");
+              ta.value = qqNum;
+              ta.style.position = "fixed";
+              ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand("copy"); } catch (err) {}
+              document.body.removeChild(ta);
+              markCopied();
+            });
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = qqNum;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); } catch (err) {}
+            document.body.removeChild(ta);
+            markCopied();
+          }
+        });
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (!qrModal.hidden && e.key === "Escape") {
+          closeQrModal();
+        }
+      });
+    }
 
     // Live Desktop Screenshots Lightbox
     var lightbox = document.getElementById("shot-lightbox");

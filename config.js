@@ -22,7 +22,11 @@ window.CHAMPLENS_CONFIG = {
   githubFeedbackUrl: "https://github.com/HQY0502/champlens/issues",
   discordUrl: "https://discord.gg/hz6tmyxzg",
   qqGroupUrl: "",
-  qqGroupNumber: ""
+  qqGroupNumber: "1139679839",
+
+  // 6. Modal QR Code Assets (cropped square PNGs, rendered on pure white frame for scannability)
+  wechatQrImage: "assets/brand/wechat-reward-qr.png?v=20261230b",
+  qqQrImage: "assets/brand/qq-group-qr.png?v=20261230b"
 };
 
 window.CHAMPLENS_APPLY_LINKS = function () {
@@ -103,9 +107,11 @@ window.CHAMPLENS_APPLY_LINKS = function () {
     if (qqUrl) {
       el.href = qqUrl;
       el.target = "_blank";
+      el.removeAttribute("data-open-modal");
     } else {
-      el.href = "#pricing";
+      el.href = "#community";
       el.removeAttribute("target");
+      el.setAttribute("data-open-modal", "qq");
     }
     var numBadge = el.querySelector("[data-qq-num]");
     if (numBadge) {
