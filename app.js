@@ -554,7 +554,7 @@
       });
     }
 
-    // Live Desktop Screenshots Lightbox
+    // Live Real-Device Screenshots Filter & Lightbox
     var lightbox = document.getElementById("shot-lightbox");
     var lbImg = document.getElementById("lb-img");
     var lbTitle = document.getElementById("lb-title");
@@ -562,13 +562,42 @@
     var lbCounter = document.getElementById("lb-counter");
     var lbPrev = document.getElementById("lb-prev");
     var lbNext = document.getElementById("lb-next");
-    var shotCards = Array.prototype.slice.call(document.querySelectorAll(".shot-card"));
+    var allShotCards = Array.prototype.slice.call(document.querySelectorAll(".shot-card"));
+    var shotGroups = Array.prototype.slice.call(document.querySelectorAll(".showcase-group[data-shot-group]"));
+    var shotFilterBtns = Array.prototype.slice.call(document.querySelectorAll(".showcase-filter-btn[data-shot-filter]"));
     var activeShotIdx = -1;
 
-    function showShot(idx) {
-      if (!lightbox || !shotCards.length) return;
-      activeShotIdx = (idx + shotCards.length) % shotCards.length;
-      var card = shotCards[activeShotIdx];
+    function getVisibleShotCards() {
+      return allShotCards.filter(function (card) {
+        var grp = card.closest(".showcase-group");
+        return !grp || !grp.hidden;
+      });
+    }
+
+    function applyShotFilter(filter) {
+      shotFilterBtns.forEach(function (btn) {
+        var isActive = btn.getAttribute("data-shot-filter") === filter;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+      });
+      shotGroups.forEach(function (grp) {
+        var name = grp.getAttribute("data-shot-group");
+        grp.hidden = (filter !== "all" && name !== filter);
+      });
+      activeShotIdx = -1;
+    }
+
+    shotFilterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        applyShotFilter(btn.getAttribute("data-shot-filter") || "all");
+      });
+    });
+
+    function showShot(idx, listOverride) {
+      var cards = listOverride || getVisibleShotCards();
+      if (!lightbox || !cards.length) return;
+      activeShotIdx = (idx + cards.length) % cards.length;
+      var card = cards[activeShotIdx];
       var img = card.querySelector("img");
       var h3 = card.querySelector("h3");
       var p = card.querySelector("p");
@@ -578,7 +607,7 @@
       }
       if (lbTitle) lbTitle.textContent = h3 ? h3.textContent : "";
       if (lbCaption) lbCaption.textContent = p ? p.textContent : "";
-      if (lbCounter) lbCounter.textContent = (activeShotIdx + 1) + " / " + shotCards.length;
+      if (lbCounter) lbCounter.textContent = (activeShotIdx + 1) + " / " + cards.length;
       lightbox.hidden = false;
       document.body.style.overflow = "hidden";
     }
@@ -590,10 +619,13 @@
       document.body.style.overflow = "";
     }
 
-    if (lightbox && shotCards.length) {
+    if (lightbox && allShotCards.length) {
       document.querySelectorAll("[data-shot-index]").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          showShot(parseInt(btn.getAttribute("data-shot-index"), 10) || 0);
+          var clickedCard = btn.closest(".shot-card");
+          var visible = getVisibleShotCards();
+          var vIdx = visible.indexOf(clickedCard);
+          showShot(vIdx >= 0 ? vIdx : 0, visible);
         });
       });
       lightbox.querySelectorAll("[data-lb-close]").forEach(function (el) {

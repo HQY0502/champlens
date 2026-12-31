@@ -5520,3 +5520,117 @@ html[data-theme="dark"] .resale-banner a {
     padding: 18px 18px;
   }
 }
+
+/* ==========================================================================
+   Showcase Platform Filters & Dual-Platform Groups (Android + Windows)
+   ========================================================================== */
+.showcase-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: -18px auto 34px;
+}
+
+.showcase-filter-btn {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.showcase-filter-btn:hover {
+  border-color: var(--brand-line);
+  color: var(--text);
+}
+
+.showcase-filter-btn.active {
+  background: var(--brand-soft);
+  border-color: var(--brand-line);
+  color: #166e46;
+  box-shadow: var(--shadow-sm);
+}
+
+html[data-theme="dark"] .showcase-filter-btn.active {
+  color: #9bf5cb;
+}
+
+.showcase-group {
+  margin-top: 38px;
+}
+
+.showcase-group:first-of-type {
+  margin-top: 0;
+}
+
+.showcase-group[hidden] {
+  display: none !important;
+}
+
+.showcase-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-bottom: 16px;
+}
+
+.showcase-group-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.showcase-group-pill.android,
+.shot-badge-android {
+  color: #166e46;
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-line);
+}
+
+html[data-theme="dark"] .showcase-group-pill.android,
+html[data-theme="dark"] .shot-badge-android {
+  color: #9bf5cb;
+}
+
+.showcase-group-pill.desktop {
+  color: #1c57b8;
+  background: var(--sky-soft);
+  border: 1px solid var(--sky-line);
+}
+
+html[data-theme="dark"] .showcase-group-pill.desktop {
+  color: #a9ceff;
+}
+
+.showcase-group-sub {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .showcase-filters {
+    gap: 8px;
+    margin-bottom: 26px;
+  }
+
+  .showcase-filter-btn {
+    padding: 7px 14px;
+    font-size: 0.81rem;
+  }
+
+  .showcase-group {
+    margin-top: 28px;
+  }
+}

@@ -29,26 +29,52 @@
 
 ## 📸 Real-Device Screenshots / 真机实拍画面
 
-All frames below are captured directly from a real Android phone connected via USB `scrcpy 5.1` on Windows — showing auto-docked dual side panels running with **WGC** and **PrintWindow** local capture.
+All frames below are captured directly from real devices — **Android Floating HUD** (on-device `MediaProjection`) and **Windows Desktop** (USB `scrcpy 5.1` auto-docked dual side panels with **WGC** / **PrintWindow**). Zero mockups, zero cloud uploads.
 
-以下 4 张画面全部直接截取自真实手机 USB 连接 `scrcpy 5.1` 实测录屏（左右侧栏自动贴边停靠，零云端上传）。
+以下 8 张画面全部直接截取自真实设备录屏（**Android 真机悬浮窗** + **Windows USB `scrcpy 5.1` 贴边双侧栏**），零模拟图、零云端上传。
 
-### 1. Team Preview — TOP 3 Lead & Lineup Recommendations (`WGC`) / 选阵 TOP 3 首发推荐
+### 📱 Android Floating Overlay (Real Device) / Android 悬浮窗实机画面
+
+#### 1. Team Preview — Lineup Advisor, Matrix & Speed Ladder / 选人建议、抗性矩阵与速度阶梯
+![ChampLens Android Team Preview Lineup Advisor](assets/showcase/shot-android-01-preview.webp)
+> **EN:** Touch-passthrough `6-pick-3` lineup advisor on the left, all 6 verified opponent weakness/resistance rows in the center, and the 12-unit speed ladder on the right.  
+> **中文：** 同屏展示左侧触摸穿透「选人建议 · 6选3」、对方 6 槽已核对属性弱点抗性矩阵与右侧 12 单位速度阶梯。
+
+#### 2. 1-Second Candidate Check & Search / 1 秒候选项核对与多语搜索
+![ChampLens Android Quick Verify Card](assets/showcase/shot-android-02-verify.webp)
+> **EN:** Tap any slot to confirm or correct an opponent via Chinese, English, or Dex ID search and one-tap candidate chips without leaving the match.  
+> **中文：** 点击任意槽位弹出核对卡，支持中文名、英文 ID 或图鉴编号搜索及一键候选修正，无需切出游戏。
+
+#### 3. Mega Toggle, 4-Move Damage Rolls & Threat Alert / Mega 切换、四招试算与先制预警
+![ChampLens Android Mega Damage Rolls](assets/showcase/shot-android-03-mega-damage.webp)
+> **EN:** Computes Mega 4-move damage ranges and KO odds right beside the game buttons, flags opponent priority threats, and tracks live speed order.  
+> **中文：** 紧贴原生招式与超级进化按钮计算 Mega 四招伤害区间与确1/乱1提示，联动敌方突袭威胁与实时速度线。
+
+#### 4. `160ms` Battle-Text Auto-Sync & `[Undo]` / `160ms` 对战文本自动同步与撤销
+![ChampLens Android Live OCR Auto-Sync Toast](assets/showcase/shot-android-04-live-sync.webp)
+> **EN:** Automatically recognizes on-screen move announcements to sync revealed moves, updates KO thresholds in real time, and offers a one-tap `[Undo]` toast.  
+> **中文：** 实时识别画面招式播报并自动同步已亮招式、刷新斩杀线，顶部提供一键「撤销」提示条防误判。
+
+---
+
+### 🪟 Windows Desktop (USB `scrcpy 5.1`) / Windows 桌面端实机画面
+
+#### 1. Team Preview — TOP 3 Lead & Lineup Recommendations (`WGC`) / 选阵 TOP 3 首发推荐
 ![ChampLens Team Preview TOP 3](assets/showcase/shot-01-preview-top3.webp)
 > **EN:** Auto-recognizes all 6 opponent slots from team preview, estimates archetype threats, and ranks scored lead & backline combinations matched against your imported team.  
 > **中文：** 选阵画面按 `F2` 自动识别对方 6 槽阵容，结合已导入的我方队伍评估体系威胁，输出评分排序的 TOP 3 首发与后排出战建议。
 
-### 2. Type Weakness & Resistance Matrix (`PrintWindow`) / 实时弱点与抗性倍率矩阵
+#### 2. Type Weakness & Resistance Matrix (`PrintWindow`) / 实时弱点与抗性倍率矩阵
 ![ChampLens Weakness and Resistance Matrix](assets/showcase/shot-02-weakness-matrix.webp)
 > **EN:** Displays stacked `4x / 2x / 0.5x / 0x` multipliers for every opponent slot alongside the synced 6-slot tracker and one-click candidate confirmation.  
 > **中文：** 逐槽呈现 `4x / 2x / 免疫` 属性倍率，联动右侧 6 槽对手记牌列表，黄字候选项点击即可 1 秒快速核对。
 
-### 3. Live Speed-Tier Ladder & Field Toggles (`PrintWindow`) / 实时速度线阶梯与控速切换
+#### 3. Live Speed-Tier Ladder & Field Toggles (`PrintWindow`) / 实时速度线阶梯与控速切换
 ![ChampLens Live Speed-Tier Ladder](assets/showcase/shot-03-speed-tiers.webp)
 > **EN:** Compares your team against estimated opponent speed ranges with one-click **Base / Tailwind / Opponent Tailwind / Trick Room** toggles.  
 > **中文：** 直观比较我方实速与对手常见速度区间，支持**常态 / 我方顺风 / 敌方顺风 / 戏法空间**一键切换。
 
-### 4. Live Battle — Damage Rolls, Build Inference & AI Coach (`WGC`) / 实战伤害试算、配置推断与 AI 教练
+#### 4. Live Battle — Damage Rolls, Build Inference & AI Coach (`WGC`) / 实战伤害试算、配置推断与 AI 教练
 ![ChampLens Live Battle Cockpit](assets/showcase/shot-04-live-battle.webp)
 > **EN:** Left panel tracks remaining HP, KO odds, end-of-turn recovery, incoming threats & optional **`F3` AI Coach**; right panel tracks revealed moves (`0/4`), damage back-calculations & inferred opponent **items / `0–32 SP` spreads**.  
 > **中文：** 左栏追踪血量、乱数击倒率、受击预警与可选 **`F3` 问 AI 战术教练**；右栏记录已亮招式（`0/4`）、伤害反推及对手道具与 **`0–32 SP`** 努力值推断。
