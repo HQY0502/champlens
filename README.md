@@ -7,14 +7,16 @@
 **100% Local-Only Turn-Based Strategy Battle Cockpit (`scrcpy 5.1` USB) & Android Floating Overlay**  
 **纯本地运行的双端策略数据计算工具箱 —— Windows USB `scrcpy` 双侧栏战术舱 & Android 悬浮窗**
 
-[![Public Beta](https://img.shields.io/badge/Public%20Beta-v0.9.0--beta.1-2be4b8?style=flat-square)](https://github.com/HQY0502/champlens/releases/tag/v0.9.0-beta.1)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20%7C%20Android%2010%2B-38bdf8?style=flat-square)](#-downloads--校验值--downloads--checksums)
+[![Windows Beta](https://img.shields.io/badge/Windows-v0.9.0--beta.1-2be4b8?style=flat-square)](https://github.com/HQY0502/champlens/releases/tag/v0.9.0-beta.1)
+[![Android](https://img.shields.io/badge/Android-v1.7.0-38bdf8?style=flat-square)](https://github.com/HQY0502/champlens/releases/tag/android-v1.7.0)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20%7C%20Android%2010--16-38bdf8?style=flat-square)](#-downloads--校验值--downloads--checksums)
 [![Privacy](https://img.shields.io/badge/Privacy-100%25%20Local%20RAM-22c55e?style=flat-square)](#-privacy--compliance--隐私与合规)
 [![Discord](https://img.shields.io/badge/Discord-ChampLens%20Official-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/hz6tmyxzg)
 [![Website](https://img.shields.io/badge/Website-Live%20Preview-f5b841?style=flat-square)](https://hqy0502.github.io/champlens/)
 
 **[🌐 官网与交互预览 / Live Website](https://hqy0502.github.io/champlens/)** ·
-**[📦 下载公测版 / Download v0.9.0-beta.1](https://github.com/HQY0502/champlens/releases/tag/v0.9.0-beta.1)** ·
+**[🪟 Windows 版 (`v0.9.0-beta.1`)](https://github.com/HQY0502/champlens/releases/tag/v0.9.0-beta.1)** ·
+**[📱 Android 版 (`v1.7.0`)](https://github.com/HQY0502/champlens/releases/tag/android-v1.7.0)** ·
 **[🐧 QQ 交流群：`1139679839`](https://hqy0502.github.io/champlens/#community)** ·
 **[💬 Discord 官方群](https://discord.gg/hz6tmyxzg)** ·
 **[🐛 Bug 反馈 / Issues](https://github.com/HQY0502/champlens/issues)**
@@ -62,8 +64,8 @@ All frames below are captured directly from a real Android phone connected via U
 | Platform / 平台 | File / 安装包 | Size | SHA-256 | Status / 说明 |
 | :--- | :--- | ---: | :--- | :--- |
 | **Windows 10/11 (x64)** ⭐ | [`ChampLens-Desktop-Beta-win-x64.zip`](https://github.com/HQY0502/champlens/releases/download/v0.9.0-beta.1/ChampLens-Desktop-Beta-win-x64.zip) | 105.3 MB | `6c7d6314cc34a3c1b2e1c8bdff9636b6b95371ec2c5d03a16da673efbe1c8c48` | **Recommended** · Portable + bundled `scrcpy 5.1`. Core workflow mature; battle strategies still under live validation. |
-| **Android 10–16+ (`arm64`)** | [`ChampLens-Android-Beta-arm64.apk`](https://github.com/HQY0502/champlens/releases/download/v0.9.0-beta.1/ChampLens-Android-Beta-arm64.apk) | 28.8 MB | `2a182463c2bda7488b5b34d6fd9b5cfc80da6e41cfba0e81e0fb266e136822cc` | ⚠️ **Early Beta** — known bugs present; casual UI testing only, **do NOT use in ranked matches**. |
-| Checksum Manifest | [`SHA256SUMS.txt`](https://github.com/HQY0502/champlens/releases/download/v0.9.0-beta.1/SHA256SUMS.txt) | 200 B | — | Full SHA-256 manifest on release page. |
+| **Android 10–16 (`arm64-v8a`)** | [`ChampLens-1.7.0-android-debug.apk`](https://github.com/HQY0502/champlens/releases/download/android-v1.7.0/ChampLens-1.7.0-android-debug.apk) | 58.1 MiB | `422AF9892A6D789D2499FEE7A9DF3FFFDD634E93A9687E94524227FC49154E4C` | **`v1.7.0` (`com.kiwi.champlens`, v2 signed)** · Android 14+ single-app auto-capture, shield-vs-pivot strategy, `160ms` live OCR + `[Undo]`. *Uninstall old package builds before clean install.* |
+| Android Verification Log | [`checks-1.7.0.txt`](https://github.com/HQY0502/champlens/releases/download/android-v1.7.0/checks-1.7.0.txt) · [`SHA256SUMS.txt`](https://github.com/HQY0502/champlens/releases/download/android-v1.7.0/SHA256SUMS.txt) | 2.4 KB | — | Full `v1.7.0` verification report (`ChampLensTest 26/26`, `DecisionSweep` 8,280 cases, v2 signer SHA-256). |
 
 ---
 
@@ -79,7 +81,7 @@ All frames below are captured directly from a real Android phone connected via U
 | **Live Battle & Opponent Tracker** | Tracks HP, revealed moves (`0/4`), damage rolls & KO odds, incoming threats, end-of-turn recovery, damage back-calculation, and inferred opponent items + `0–32 SP` spreads. |
 | **Optional AI Tactical Coach (`F3`)** | Press `F3` to query your configured AI endpoint with the current battle state for turn-by-turn reasoning. **Completely optional** — local rule-based turn simulation always runs offline without AI. |
 | **Post-Match Review & QoL** | Adaptive UI scaling (`A- / 100% / A+`), view lock, hide sidebars (`F9`), undo (`Ctrl+Shift+Z`), and local match review timeline. |
-| **Android Floating Overlay (Early Beta)** | Edge-docked touch-passthrough pill with user-initiated `MediaProjection` single-frame local scans (~1.1s). *(Currently for casual testing only.)* |
+| **Android Floating Overlay (`v1.7.0`)** | Fullscreen HUD & `MediaProjection` capture (Android 14+ single-app auto-capture without Usage Access), one-time shield vs. fast-pivot strategy (Singles/Doubles), and `160ms` 3-zone transient battle-text OCR with all-tab `TransientToastBar` + `[Undo]`. |
 
 ### Quick Start (Windows Desktop)
 
@@ -111,7 +113,7 @@ All frames below are captured directly from a real Android phone connected via U
 | **实战推演与对手记牌** | 追踪双方剩余血量与已亮招式（`0/4`），计算**伤害区间 / 乱数击倒率 / 受击预警**；右栏推断对手**道具、`0–32 SP` 努力值配置与预测招式**，支持伤害反推。 |
 | **AI 战术教练（`F3` 问 AI，可选）** | 在设置中填写你的 AI 接口后，按 `F3` 可结合当前局面生成回合决策分析；**不配置 AI 时，本地推演照常完全离线运行**。 |
 | **复盘与实用快捷操作** | 支持自适应缩放（`A- / 100% / A+`）、锁定视图、一键隐藏侧栏（`F9`）、状态撤销（`Ctrl+Shift+Z`）与本地对局复盘。 |
-| **Android 贴边悬浮窗（早期测试版）** | 防误触触控穿透悬浮卡，仅在主动点击时调用 `MediaProjection` 单帧本地识别（约 1.1 秒）。*（注：当前仍有已知 Bug，请勿用于排位赛。）* |
+| **Android 悬浮窗版（`v1.7.0`）** | 全屏 HUD 与 Android 14+ 单应用免使用情况权限自动取帧、一次性护盾防高速折返策略（单/双打）、三区短暂对战文本 `160ms` 实时 OCR 自动同步（全分页 `TransientToastBar` + `[撤销]`）。 |
 
 ### 快速上手（Windows 桌面版）
 

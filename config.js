@@ -8,10 +8,12 @@ window.CHAMPLENS_CONFIG = {
   afdianUrl: "https://afdian.com/a/champlens",
   kofiUrl: "https://ko-fi.com/champlens",
 
-  // 3. Windows Desktop Companion (Primary Recommended) & Android APK Beta Downloads
+  // 3. Windows Desktop Companion & Android APK Downloads
   desktopDownloadUrl: "https://github.com/HQY0502/champlens/releases/download/v0.9.0-beta.1/ChampLens-Desktop-Beta-win-x64.zip",
-  apkDownloadUrl: "https://github.com/HQY0502/champlens/releases/download/v0.9.0-beta.1/ChampLens-Android-Beta-arm64.apk",
-  releaseNotesUrl: "https://github.com/HQY0502/champlens/releases/tag/v0.9.0-beta.1",
+  desktopReleaseUrl: "https://github.com/HQY0502/champlens/releases/tag/v0.9.0-beta.1",
+  apkDownloadUrl: "https://github.com/HQY0502/champlens/releases/download/android-v1.7.0/ChampLens-1.7.0-android-debug.apk",
+  androidReleaseUrl: "https://github.com/HQY0502/champlens/releases/tag/android-v1.7.0",
+  releaseNotesUrl: "https://github.com/HQY0502/champlens/releases",
 
   // 4. Optional China Cloud-Drive Mirror (e.g. 123pan / Lanzou / Quark)
   // Leave "" to keep hidden; paste a URL here to automatically display the backup mirror link!
@@ -64,6 +66,18 @@ window.CHAMPLENS_APPLY_LINKS = function () {
     document.querySelectorAll("[data-desktop-link]").forEach(function (el) {
       if (el.getAttribute("data-desktop-mode") === "anchor") return;
       el.href = cfg.desktopDownloadUrl;
+    });
+  }
+
+  if (cfg.desktopReleaseUrl) {
+    document.querySelectorAll("[data-desktop-release-link]").forEach(function (el) {
+      el.href = cfg.desktopReleaseUrl;
+    });
+  }
+
+  if (cfg.androidReleaseUrl) {
+    document.querySelectorAll("[data-android-release-link]").forEach(function (el) {
+      el.href = cfg.androidReleaseUrl;
     });
   }
 
