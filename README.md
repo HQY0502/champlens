@@ -7,7 +7,7 @@
 **100% Local-Only Turn-Based Strategy Battle Cockpit (`scrcpy 5.1` USB) & Android Floating Overlay**  
 **纯本地运行的双端策略数据计算工具箱 —— Windows USB `scrcpy` 双侧栏战术舱 & Android 悬浮窗**
 
-[![Windows Beta](https://img.shields.io/badge/Windows-v0.9.0--beta.1-2be4b8?style=flat-square)](https://github.com/HQY0502/champlens/releases/tag/v0.9.0-beta.1)
+[![Windows Pre-release](https://img.shields.io/badge/Windows-v1.7.0--rc2-2be4b8?style=flat-square)](https://github.com/HQY0502/champlens/releases/tag/v1.7.0-rc2)
 [![Android](https://img.shields.io/badge/Android-v1.7.0-38bdf8?style=flat-square)](https://github.com/HQY0502/champlens/releases/tag/android-v1.7.0)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20%7C%20Android%2010--16-38bdf8?style=flat-square)](#-downloads--校验值--downloads--checksums)
 [![Privacy](https://img.shields.io/badge/Privacy-100%25%20Local%20RAM-22c55e?style=flat-square)](#-privacy--compliance--隐私与合规)
@@ -15,7 +15,7 @@
 [![Website](https://img.shields.io/badge/Website-Live%20Preview-f5b841?style=flat-square)](https://hqy0502.github.io/champlens/)
 
 **[🌐 官网与交互预览 / Live Website](https://hqy0502.github.io/champlens/)** ·
-**[🪟 Windows 版 (`v0.9.0-beta.1`)](https://github.com/HQY0502/champlens/releases/tag/v0.9.0-beta.1)** ·
+**[🪟 Windows 版 (`v1.7.0-rc2`)](https://github.com/HQY0502/champlens/releases/tag/v1.7.0-rc2)** ·
 **[📱 Android 版 (`v1.7.0`)](https://github.com/HQY0502/champlens/releases/tag/android-v1.7.0)** ·
 **[🐧 QQ 交流群：`1139679839`](https://hqy0502.github.io/champlens/#community)** ·
 **[💬 Discord 官方群](https://discord.gg/hz6tmyxzg)** ·
@@ -63,7 +63,8 @@ All frames below are captured directly from a real Android phone connected via U
 
 | Platform / 平台 | File / 安装包 | Size | SHA-256 | Status / 说明 |
 | :--- | :--- | ---: | :--- | :--- |
-| **Windows 10/11 (x64)** ⭐ | [`ChampLens-Desktop-Beta-win-x64.zip`](https://github.com/HQY0502/champlens/releases/download/v0.9.0-beta.1/ChampLens-Desktop-Beta-win-x64.zip) | 105.3 MB | `6c7d6314cc34a3c1b2e1c8bdff9636b6b95371ec2c5d03a16da673efbe1c8c48` | **Recommended** · Portable + bundled `scrcpy 5.1`. Core workflow mature; battle strategies still under live validation. |
+| **Windows 10/11 (x64)** ⭐ | [`ChampLens-1.7.0-rc2-win-x64-scrcpy.zip`](https://github.com/HQY0502/champlens/releases/download/v1.7.0-rc2/ChampLens-1.7.0-rc2-win-x64-scrcpy.zip) | 105.4 MiB | `3CD42E74FB40AC2926F1CA5AF3769B6411C620971FD7C0EBA31E3A8D653ABA27` | **`v1.7.0-rc2` (Pre-release)** · Rebranded `ChampLens.exe` + `scrcpy`, safe `%APPDATA%\RotomDesktop\` migration, shield-vs-pivot strategy, `160ms` 3-zone live OCR + `[Undo]`. |
+| Windows Source Archive | [`ChampLens-1.7.0-rc2-source.zip`](https://github.com/HQY0502/champlens/releases/download/v1.7.0-rc2/ChampLens-1.7.0-rc2-source.zip) | 43.3 MiB | `16B6F1574A46A117A075FF1757DA9730358FC36DDC9171ED3C2E510E8F3368A5` | Optional source archive (`196` entries) on `v1.7.0-rc2`. |
 | **Android 10–16 (`arm64-v8a`)** | [`ChampLens-1.7.0-android-debug.apk`](https://github.com/HQY0502/champlens/releases/download/android-v1.7.0/ChampLens-1.7.0-android-debug.apk) | 58.1 MiB | `422AF9892A6D789D2499FEE7A9DF3FFFDD634E93A9687E94524227FC49154E4C` | **`v1.7.0` (`com.kiwi.champlens`, v2 signed)** · Android 14+ single-app auto-capture, shield-vs-pivot strategy, `160ms` live OCR + `[Undo]`. *Uninstall old package builds before clean install.* |
 | Android Verification Log | [`checks-1.7.0.txt`](https://github.com/HQY0502/champlens/releases/download/android-v1.7.0/checks-1.7.0.txt) · [`SHA256SUMS.txt`](https://github.com/HQY0502/champlens/releases/download/android-v1.7.0/SHA256SUMS.txt) | 2.4 KB | — | Full `v1.7.0` verification report (`ChampLensTest 26/26`, `DecisionSweep` 8,280 cases, v2 signer SHA-256). |
 
@@ -85,7 +86,7 @@ All frames below are captured directly from a real Android phone connected via U
 
 ### Quick Start (Windows Desktop)
 
-1. **Extract cleanly:** Unzip `ChampLens-Desktop-Beta-win-x64.zip` into a normal local folder (e.g., `D:\ChampLens`) — avoid running directly inside a zip preview or sandboxed folder so **WGC capture** works normally.
+1. **Extract cleanly:** Unzip `ChampLens-1.7.0-rc2-win-x64-scrcpy.zip` into a normal local folder (e.g., `D:\ChampLens`) to avoid WGC `0x80070005` in restricted directories (or switch capture mode to `PrintWindow` in Settings). On first launch, legacy `%APPDATA%\RotomDesktop\` data is safely migrated one-way into `%APPDATA%\ChampLens\` (original folder kept).
 2. **Connect phone:** Enable **Developer Options → USB Debugging** on your Android device and plug it into your PC via USB cable.
 3. **Launch:** Run `ChampLens.exe` *(if Windows SmartScreen prompts because this is an unsigned indie beta, click **More info → Run anyway** after verifying the SHA-256 hash above)*.
 4. **Mirror & scan:** Click **Launch `scrcpy`** to auto-dock both sidebars, import your team (`Team`), and press **`F2`** during Team Preview or live turns.
@@ -117,7 +118,7 @@ All frames below are captured directly from a real Android phone connected via U
 
 ### 快速上手（Windows 桌面版）
 
-1. **完整解压：** 将 `ChampLens-Desktop-Beta-win-x64.zip` 完整解压至普通本地目录（如 `D:\ChampLens`），切勿直接在压缩包预览内双击运行，以确保 **WGC 捕获**权限正常。
+1. **完整解压：** 将 `ChampLens-1.7.0-rc2-win-x64-scrcpy.zip` 完整解压至普通本地目录（如 `D:\ChampLens`），避免低权限目录引发 **WGC `0x80070005`**（必要时可在设置中切回 `PrintWindow`）。首次启动会自动安全单向迁移旧版 `%APPDATA%\RotomDesktop\` 数据至 `%APPDATA%\ChampLens\`（保留原目录）。
 2. **连接手机：** 安卓手机打开「开发者选项 → **USB 调试**」，使用数据线连接电脑并允许调试授权。
 3. **启动程序：** 运行 `ChampLens.exe` *（公测版暂未购买商业代码签名证书，首次启动如遇 Windows SmartScreen 提示，核对上方 SHA-256 无误后点击「更多信息 → 仍要运行」即可）*。
 4. **投屏与识别：** 点击 **启动 `scrcpy`** 自动贴边停靠双侧栏，点击「队伍」导入我方阵容，在选阵或对战画面按 **`F2`** 即可开始本地识别分析。

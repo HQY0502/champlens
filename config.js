@@ -9,8 +9,8 @@ window.CHAMPLENS_CONFIG = {
   kofiUrl: "https://ko-fi.com/champlens",
 
   // 3. Windows Desktop Companion & Android APK Downloads
-  desktopDownloadUrl: "https://github.com/HQY0502/champlens/releases/download/v0.9.0-beta.1/ChampLens-Desktop-Beta-win-x64.zip",
-  desktopReleaseUrl: "https://github.com/HQY0502/champlens/releases/tag/v0.9.0-beta.1",
+  desktopDownloadUrl: "https://github.com/HQY0502/champlens/releases/download/v1.7.0-rc2/ChampLens-1.7.0-rc2-win-x64-scrcpy.zip",
+  desktopReleaseUrl: "https://github.com/HQY0502/champlens/releases/tag/v1.7.0-rc2",
   apkDownloadUrl: "https://github.com/HQY0502/champlens/releases/download/android-v1.7.0/ChampLens-1.7.0-android-debug.apk",
   androidReleaseUrl: "https://github.com/HQY0502/champlens/releases/tag/android-v1.7.0",
   releaseNotesUrl: "https://github.com/HQY0502/champlens/releases",
