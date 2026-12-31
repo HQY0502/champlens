@@ -11,8 +11,8 @@ window.CHAMPLENS_CONFIG = {
   // 3. Windows Desktop Companion & Android APK Downloads
   desktopDownloadUrl: "https://github.com/HQY0502/champlens/releases/download/v1.7.0-rc2/ChampLens-1.7.0-rc2-win-x64-scrcpy.zip",
   desktopReleaseUrl: "https://github.com/HQY0502/champlens/releases/tag/v1.7.0-rc2",
-  apkDownloadUrl: "https://github.com/HQY0502/champlens/releases/download/android-v1.7.0/ChampLens-1.7.0-android-debug.apk",
-  androidReleaseUrl: "https://github.com/HQY0502/champlens/releases/tag/android-v1.7.0",
+  apkDownloadUrl: "https://github.com/HQY0502/champlens/releases/download/android-v1.7.2.1/ChampLens-1.7.2.1-android-debug.apk",
+  androidReleaseUrl: "https://github.com/HQY0502/champlens/releases/tag/android-v1.7.2.1",
   releaseNotesUrl: "https://github.com/HQY0502/champlens/releases",
 
   // 4. Optional China Cloud-Drive Mirror (e.g. 123pan / Lanzou / Quark)
